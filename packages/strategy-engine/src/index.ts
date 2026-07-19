@@ -1,7 +1,14 @@
 import type { MogulSlug } from '@moguls/moguls';
 
 export type StrategicSignal = { key: string; value: number; confidence: number; source: string };
-export type ProjectPriorityInput = { projectId: string; revenuePotential: number; strategicFit: number; urgency: number; risk: number; effort: number };
+export type ProjectPriorityInput = {
+  projectId: string;
+  revenuePotential: number;
+  strategicFit: number;
+  urgency: number;
+  risk: number;
+  effort: number;
+};
 
 export function scoreProject(input: ProjectPriorityInput): number {
   const positive = input.revenuePotential * 0.25 + input.strategicFit * 0.3 + input.urgency * 0.2;

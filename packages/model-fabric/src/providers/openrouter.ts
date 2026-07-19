@@ -11,21 +11,27 @@ export class OpenRouterProvider implements ModelProvider {
     private readonly apiKey = process.env.OPENROUTER_API_KEY ?? '',
     private readonly baseUrl = process.env.OPENROUTER_BASE_URL ?? 'https://openrouter.ai/api/v1',
     models = [process.env.OPENROUTER_DEFAULT_MODEL ?? 'openai/gpt-5.4'],
-  ) { this.models = models; }
+  ) {
+    this.models = models;
+  }
 
   async generate(request: ModelRequest, model: string): Promise<ModelResponse> {
     if (!this.apiKey) throw new Error('OPENROUTER_API_KEY is not configured.');
     const started = Date.now();
-    const payload = await requestJson<any>(`${this.baseUrl}/chat/completions`, {
-      method: 'POST',
-      headers: {
-        authorization: `Bearer ${this.apiKey}`,
-        'content-type': 'application/json',
-        'http-referer': process.env.MOGULS_PUBLIC_URL ?? 'http://localhost:3000',
-        'x-title': 'MOGULS OS',
+    const payload = await requestJson<any>(
+      `${this.baseUrl}/chat/completions`,
+      {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${this.apiKey}`,
+          'content-type': 'application/json',
+          'http-referer': process.env.MOGULS_PUBLIC_URL ?? 'http://localhost:3000',
+          'x-title': 'MOGULS OS',
+        },
+        body: JSON.stringify({ model, messages: request.messages, max_tokens: request.maxOutputTokens }),
       },
-      body: JSON.stringify({ model, messages: request.messages, max_tokens: request.maxOutputTokens }),
-    }, request.maxLatencyMs);
+      request.maxLatencyMs,
+    );
     return {
       provider: this.id,
       model,
@@ -39,6 +45,10 @@ export class OpenRouterProvider implements ModelProvider {
   }
 
   async healthCheck(): Promise<ProviderHealth> {
-    return { healthy: Boolean(this.apiKey), checkedAt: new Date().toISOString(), message: this.apiKey ? 'configured' : 'missing API key' };
+    return {
+      healthy: Boolean(this.apiKey),
+      checkedAt: new Date().toISOString(),
+      message: this.apiKey ? 'configured' : 'missing API key',
+    };
   }
 }

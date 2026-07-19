@@ -1,8 +1,4 @@
-export async function requestJson<T>(
-  url: string,
-  init: RequestInit,
-  timeoutMs: number,
-): Promise<T> {
+export async function requestJson<T>(url: string, init: RequestInit, timeoutMs: number): Promise<T> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -18,7 +14,5 @@ export async function requestJson<T>(
 }
 
 export function joinMessages(messages: Array<{ role: string; content: string }>) {
-  return messages
-    .map((message) => `${message.role.toUpperCase()}: ${message.content}`)
-    .join('\n\n');
+  return messages.map((message) => `${message.role.toUpperCase()}: ${message.content}`).join('\n\n');
 }

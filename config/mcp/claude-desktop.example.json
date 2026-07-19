@@ -2,13 +2,7 @@
   "mcpServers": {
     "moguls": {
       "command": "pnpm",
-      "args": [
-        "--dir",
-        "/absolute/path/to/moguls-os-v2",
-        "--filter",
-        "@moguls/mcp-gateway",
-        "start:stdio"
-      ],
+      "args": ["--dir", "/absolute/path/to/moguls-os-v2", "--filter", "@moguls/mcp-gateway", "start:stdio"],
       "env": {
         "DATABASE_URL": "${DATABASE_URL}",
         "MCP_BEARER_TOKEN": "${MCP_BEARER_TOKEN}"
@@ -34,20 +28,11 @@
     },
     "playwright": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@playwright/mcp@latest",
-        "--headless",
-        "--isolated"
-      ]
+      "args": ["-y", "@playwright/mcp@latest", "--headless", "--isolated"]
     },
     "filesystem": {
       "command": "npx",
-      "args": [
-        "-y",
-        "@modelcontextprotocol/server-filesystem",
-        "/absolute/path/to/approved/workspaces"
-      ]
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/absolute/path/to/approved/workspaces"]
     }
   }
 }

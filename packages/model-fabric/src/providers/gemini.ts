@@ -14,7 +14,8 @@ export class GeminiProvider implements ModelProvider {
 
   constructor(
     private readonly apiKey = process.env.GEMINI_API_KEY ?? '',
-    private readonly baseUrl = process.env.GEMINI_BASE_URL ?? 'https://generativelanguage.googleapis.com/v1beta',
+    private readonly baseUrl = process.env.GEMINI_BASE_URL ??
+      'https://generativelanguage.googleapis.com/v1beta',
     models = [process.env.GEMINI_DEFAULT_MODEL ?? 'gemini-3.5-flash'],
   ) {
     this.models = models;
@@ -49,10 +50,7 @@ export class GeminiProvider implements ModelProvider {
       },
       request.maxLatencyMs,
     );
-    const outputText =
-      payload.candidates?.[0]?.content?.parts
-        ?.map((part) => part.text ?? '')
-        .join('') ?? '';
+    const outputText = payload.candidates?.[0]?.content?.parts?.map((part) => part.text ?? '').join('') ?? '';
     return {
       provider: this.id,
       model,

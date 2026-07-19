@@ -8,7 +8,7 @@ rules:
   - server: filesystem
     allow_roots: ['${MOGULS_WORKSPACE_ROOT}']
     approval_required: [files.write]
-    deny_patterns: ['**/.ssh/**','**/.env','**/secrets/**','/etc/**','/root/**']
+    deny_patterns: ['**/.ssh/**', '**/.env', '**/secrets/**', '/etc/**', '/root/**']
   - server: postgres
     allow: [schema.read, select.safe, explain, rls.inspect, migrations.read]
     approval_required: [migration.draft]

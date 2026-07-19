@@ -22,7 +22,9 @@ export class AgentRegistry {
   }
 
   async loadDirectory(directory: string) {
-    const files = (await readdir(directory)).filter((name) => name.endsWith('.yaml') || name.endsWith('.yml'));
+    const files = (await readdir(directory)).filter(
+      (name) => name.endsWith('.yaml') || name.endsWith('.yml'),
+    );
     for (const file of files) {
       const raw = await readFile(join(directory, file), 'utf8');
       this.register(YAML.parse(raw));

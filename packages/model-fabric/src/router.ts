@@ -4,7 +4,10 @@ import type { ModelProvider, RoutingRule } from './types.js';
 export class ModelRouter {
   private readonly providers = new Map<string, ModelProvider>();
 
-  constructor(providers: ModelProvider[], private readonly rules: RoutingRule[]) {
+  constructor(
+    providers: ModelProvider[],
+    private readonly rules: RoutingRule[],
+  ) {
     for (const provider of providers) this.providers.set(provider.id, provider);
   }
 
@@ -23,7 +26,9 @@ export class ModelRouter {
         }
         return response;
       } catch (error) {
-        failures.push(`${candidate.provider}/${candidate.model}: ${error instanceof Error ? error.message : String(error)}`);
+        failures.push(
+          `${candidate.provider}/${candidate.model}: ${error instanceof Error ? error.message : String(error)}`,
+        );
       }
     }
     throw new Error(`No model route succeeded. ${failures.join(' | ')}`);
@@ -35,13 +40,21 @@ export class ModelRouter {
     }
     const matching = this.rules.filter((rule) => {
       const taskMatches = rule.taskTypes.includes('*') || rule.taskTypes.includes(request.taskType);
-      return taskMatches && rule.quality.includes(request.quality) && rule.dataClassifications.includes(request.dataClassification);
+      return (
+        taskMatches &&
+        rule.quality.includes(request.quality) &&
+        rule.dataClassifications.includes(request.dataClassification)
+      );
     });
-    const candidates = matching.flatMap((rule) => rule.providers.flatMap((provider, index) => ({
-      provider,
-      model: rule.models[index] ?? rule.models[0] ?? '',
-    })));
+    const candidates = matching.flatMap((rule) =>
+      rule.providers.flatMap((provider, index) => ({
+        provider,
+        model: rule.models[index] ?? rule.models[0] ?? '',
+      })),
+    );
     if (candidates.length > 0) return candidates;
-    return [...this.providers.values()].flatMap((provider) => provider.models.map((model) => ({ provider: provider.id, model })));
+    return [...this.providers.values()].flatMap((provider) =>
+      provider.models.map((model) => ({ provider: provider.id, model })),
+    );
   }
 }

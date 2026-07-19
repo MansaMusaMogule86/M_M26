@@ -10,7 +10,14 @@ export const websiteAuditRequestSchema = z.object({
 });
 
 export const auditFindingSchema = z.object({
-  layer: z.enum(['market_position', 'growth_engine', 'product_experience', 'operations_scale', 'capital_economics', 'governance_readiness']),
+  layer: z.enum([
+    'market_position',
+    'growth_engine',
+    'product_experience',
+    'operations_scale',
+    'capital_economics',
+    'governance_readiness',
+  ]),
   title: z.string(),
   description: z.string(),
   severity: z.enum(['info', 'low', 'medium', 'high', 'critical']),

@@ -26,7 +26,11 @@ paths:
                 companyId: { type: string, format: uuid }
                 projectId: { type: [string, 'null'], format: uuid }
                 intent: { type: string, minLength: 3 }
-                executionMode: { type: string, enum: [advisory, shadow, approval_required, low_risk_autonomous, scheduled_autonomous] }
+                executionMode:
+                  {
+                    type: string,
+                    enum: [advisory, shadow, approval_required, low_risk_autonomous, scheduled_autonomous],
+                  }
                 maxCostUsd: { type: number, minimum: 0 }
       responses:
         '202': { description: Mission accepted }

@@ -9,7 +9,9 @@ import { getPool } from './client.js';
 const migrationsDir = resolve(process.cwd(), '../../supabase/migrations');
 const files = (await readdir(migrationsDir)).filter((file) => file.endsWith('.sql')).sort();
 const pool = getPool();
-await pool.query('create table if not exists schema_migrations (filename text primary key, applied_at timestamptz not null default now())');
+await pool.query(
+  'create table if not exists schema_migrations (filename text primary key, applied_at timestamptz not null default now())',
+);
 for (const file of files) {
   const already = await pool.query('select 1 from schema_migrations where filename=$1', [file]);
   if (already.rowCount) continue;
@@ -24,6 +26,8 @@ for (const file of files) {
   } catch (error) {
     await client.query('rollback');
     throw error;
-  } finally { client.release(); }
+  } finally {
+    client.release();
+  }
 }
 await pool.end();

@@ -1,7 +1,16 @@
 import { z } from 'zod';
 import { dataClassificationSchema, jsonRecordSchema, uuidSchema } from './common.js';
 
-export const mogulSlugSchema = z.enum(['musa', 'kankou', 'sankore', 'griot', 'dendi', 'niani', 'gbara', 'segou']);
+export const mogulSlugSchema = z.enum([
+  'musa',
+  'kankou',
+  'sankore',
+  'griot',
+  'dendi',
+  'niani',
+  'gbara',
+  'segou',
+]);
 
 export const agentManifestSchema = z.object({
   id: z.string(),
@@ -9,7 +18,16 @@ export const agentManifestSchema = z.object({
   ownerMogul: mogulSlugSchema,
   team: z.string(),
   purpose: z.string(),
-  type: z.enum(['planner', 'researcher', 'builder', 'operator', 'reviewer', 'auditor', 'communicator', 'specialist']),
+  type: z.enum([
+    'planner',
+    'researcher',
+    'builder',
+    'operator',
+    'reviewer',
+    'auditor',
+    'communicator',
+    'specialist',
+  ]),
   skills: z.array(z.string()),
   allowedModels: z.array(z.string()),
   allowedTools: z.array(z.string()),

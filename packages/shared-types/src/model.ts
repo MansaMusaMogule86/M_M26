@@ -1,7 +1,10 @@
 import { z } from 'zod';
 import { dataClassificationSchema, jsonRecordSchema, uuidSchema } from './common.js';
 
-export const modelMessageSchema = z.object({ role: z.enum(['system', 'user', 'assistant']), content: z.string() });
+export const modelMessageSchema = z.object({
+  role: z.enum(['system', 'user', 'assistant']),
+  content: z.string(),
+});
 
 export const modelRequestSchema = z.object({
   organizationId: uuidSchema,

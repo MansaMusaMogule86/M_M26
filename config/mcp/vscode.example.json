@@ -26,11 +26,7 @@
     },
     "playwright": {
       "command": "npx",
-      "args": [
-        "@playwright/mcp@latest",
-        "--headless",
-        "--isolated"
-      ]
+      "args": ["@playwright/mcp@latest", "--headless", "--isolated"]
     },
     "moguls": {
       "url": "http://localhost:4100/mcp",

@@ -6,12 +6,7 @@
     "parent_brand": "Mansa Moguls",
     "status": "Founder Build / Pre-Product-Market-Fit",
     "last_updated": "2026-07-19",
-    "owners": [
-      "Founder",
-      "Product",
-      "Engineering",
-      "AI Systems"
-    ],
+    "owners": ["Founder", "Product", "Engineering", "AI Systems"],
     "source_revision": "Upgraded from PRD-MOGULS-OS-001",
     "truth_policy": "No simulated metric, agent activity, financial value, system health score, scan result, or autonomous action may be presented as live unless backed by a verifiable source."
   },
@@ -198,14 +193,7 @@
         "Deployments",
         "Architecture Memory"
       ],
-      "core_teams": [
-        "Product",
-        "Architecture",
-        "Engineering",
-        "QA",
-        "DevOps",
-        "Security Engineering"
-      ],
+      "core_teams": ["Product", "Architecture", "Engineering", "QA", "DevOps", "Security Engineering"],
       "success_metrics": [
         "Lead time to deploy",
         "Build success rate",
@@ -322,14 +310,7 @@
         "Security Findings",
         "Gbara Ledger"
       ],
-      "core_teams": [
-        "Legal",
-        "Compliance",
-        "Security",
-        "Data Governance",
-        "Intellectual Property",
-        "Audit"
-      ],
+      "core_teams": ["Legal", "Compliance", "Security", "Data Governance", "Intellectual Property", "Audit"],
       "success_metrics": [
         "Policy coverage",
         "Approval compliance",
@@ -353,14 +334,7 @@
         "Performance",
         "Onboarding"
       ],
-      "core_teams": [
-        "Human Resources",
-        "AI Workforce",
-        "Recruiting",
-        "Learning",
-        "Performance",
-        "Culture"
-      ],
+      "core_teams": ["Human Resources", "AI Workforce", "Recruiting", "Learning", "Performance", "Culture"],
       "success_metrics": [
         "Capacity utilization",
         "Skill coverage",
@@ -417,11 +391,7 @@
   },
   "business_audit_engine": {
     "name": "Mansa Command Audit",
-    "entry_modes": [
-      "Scan Website",
-      "Manual Calibration",
-      "Connect Existing Systems"
-    ],
+    "entry_modes": ["Scan Website", "Manual Calibration", "Connect Existing Systems"],
     "six_layers": [
       "Market Position",
       "Growth Engine",
@@ -577,17 +547,7 @@
     ]
   },
   "mission_runtime": {
-    "hierarchy": [
-      "Mission",
-      "Mogul",
-      "Team",
-      "Agent",
-      "Skill",
-      "Tool",
-      "Model",
-      "Execution",
-      "Outcome"
-    ],
+    "hierarchy": ["Mission", "Mogul", "Team", "Agent", "Skill", "Tool", "Model", "Execution", "Outcome"],
     "states": [
       "draft",
       "planning",
@@ -690,17 +650,7 @@
         "Stability",
         "Empire Pulse"
       ],
-      "Council": [
-        "Moguls Council",
-        "Musa",
-        "Kankou",
-        "Sankore",
-        "Griot",
-        "Dendi",
-        "Niani",
-        "Gbara",
-        "Segou"
-      ],
+      "Council": ["Moguls Council", "Musa", "Kankou", "Sankore", "Griot", "Dendi", "Niani", "Gbara", "Segou"],
       "Build": [
         "Projects",
         "Products",
@@ -732,14 +682,7 @@
         "Forecasts",
         "Opportunities"
       ],
-      "Knowledge": [
-        "Knowledge Vault",
-        "Documents",
-        "Research",
-        "SOPs",
-        "Decisions",
-        "Lessons"
-      ],
+      "Knowledge": ["Knowledge Vault", "Documents", "Research", "SOPs", "Decisions", "Lessons"],
       "Governance": [
         "Policies",
         "Permissions",
@@ -757,10 +700,7 @@
       "framework": "Next.js App Router",
       "language": "TypeScript",
       "ui": "React, Tailwind CSS, accessible component primitives",
-      "modes": [
-        "Standard Workspace",
-        "Command Mode"
-      ],
+      "modes": ["Standard Workspace", "Command Mode"],
       "requirements": [
         "Responsive",
         "WCAG 2.2 AA",
@@ -785,12 +725,7 @@
         "Notification Service"
       ],
       "runtime_pattern": "Event-driven jobs with durable queues and idempotent writes",
-      "api": [
-        "REST",
-        "Webhooks",
-        "MCP-compatible tool surface",
-        "Internal event bus"
-      ]
+      "api": ["REST", "Webhooks", "MCP-compatible tool surface", "Internal event bus"]
     },
     "data": {
       "primary_store": "PostgreSQL",
@@ -1041,32 +976,17 @@
       {
         "name": "Founder",
         "audience": "Solo founders and single ventures",
-        "includes": [
-          "1 company",
-          "Core council",
-          "Limited agents",
-          "Usage-based model costs"
-        ]
+        "includes": ["1 company", "Core council", "Limited agents", "Usage-based model costs"]
       },
       {
         "name": "Studio",
         "audience": "Agencies and multi-project builders",
-        "includes": [
-          "Multiple companies",
-          "Client workspaces",
-          "Foundry",
-          "Advanced execution"
-        ]
+        "includes": ["Multiple companies", "Client workspaces", "Foundry", "Advanced execution"]
       },
       {
         "name": "Business",
         "audience": "Operating companies",
-        "includes": [
-          "All founding Moguls",
-          "Company Twin",
-          "Governance",
-          "Native CRM and workflows"
-        ]
+        "includes": ["All founding Moguls", "Company Twin", "Governance", "Native CRM and workflows"]
       },
       {
         "name": "Enterprise",

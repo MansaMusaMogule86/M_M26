@@ -6,16 +6,16 @@ founding Moguls.
 
 ## Founding Moguls
 
-| Mogul | Domain |
-| --- | --- |
-| Musa | Strategy and alignment |
-| Kankou | Growth, sales, acquisition, and partnerships |
-| Sankore | Product, engineering, architecture, QA, and deployment |
-| Griot | Brand, content, narrative, and public relations |
-| Dendi | Operations, delivery, process, and automation |
-| Niani | Finance, revenue, runway, pricing, and capital allocation |
-| Gbara | Governance, legal, security, compliance, and IP |
-| Segou | Humans, AI workforce, skills, capacity, and culture |
+| Mogul   | Domain                                                    |
+| ------- | --------------------------------------------------------- |
+| Musa    | Strategy and alignment                                    |
+| Kankou  | Growth, sales, acquisition, and partnerships              |
+| Sankore | Product, engineering, architecture, QA, and deployment    |
+| Griot   | Brand, content, narrative, and public relations           |
+| Dendi   | Operations, delivery, process, and automation             |
+| Niani   | Finance, revenue, runway, pricing, and capital allocation |
+| Gbara   | Governance, legal, security, compliance, and IP           |
+| Segou   | Humans, AI workforce, skills, capacity, and culture       |
 
 ## Repository Structure
 
@@ -32,7 +32,6 @@ This repository is a production-oriented foundation, not a finished autonomous c
 provider accounts, customer data, deployment targets, and production policies must be configured before live use.
 No simulated metric may be represented as live.
 
-
 ## Expanded Native Engines
 
 The repository includes native foundations for all eight Moguls: `strategy-engine`, `crm`, `build-engine`, `content-engine`, `operations-engine`, `finance-engine`, `governance-engine`, and `workforce-engine`. It also includes Company Twin, audit, knowledge, Foundry, tool registry, connectors, encryption, storage, research, notifications, and canonical Mogul definitions.
@@ -45,7 +44,6 @@ python3 scripts/generate-manifest.py
 ```
 
 `COMPLETENESS_CHECKLIST.md` distinguishes what is included from what still requires credentials, external accounts, production policy, and implementation work.
-
 
 ## Repository Map
 

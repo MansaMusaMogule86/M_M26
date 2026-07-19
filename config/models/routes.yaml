@@ -1,6 +1,6 @@
 routes:
   - id: regulated-local
-    task_types: ["*"]
+    task_types: ['*']
     data_classifications: [regulated]
     chain: [ollama]
   - id: strategy-high
@@ -14,6 +14,6 @@ routes:
     task_types: [document_analysis, website_audit]
     chain: [gemini, anthropic, openai]
   - id: economy
-    task_types: [classification, extraction, tagging, "*"]
+    task_types: [classification, extraction, tagging, '*']
     quality: [economy, balanced]
     chain: [ollama, openrouter, gemini]

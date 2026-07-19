@@ -3,25 +3,10 @@
   "version": "2.1.0",
   "parent_brand": "Mansa Moguls",
   "generated_on": "2026-07-19",
-  "founding_moguls": [
-    "musa",
-    "kankou",
-    "sankore",
-    "griot",
-    "dendi",
-    "niani",
-    "gbara",
-    "segou"
-  ],
+  "founding_moguls": ["musa", "kankou", "sankore", "griot", "dendi", "niani", "gbara", "segou"],
   "teams": 48,
   "initial_agent_manifests": 32,
-  "applications": [
-    "web",
-    "orchestrator",
-    "worker",
-    "mcp-gateway",
-    "cli"
-  ],
+  "applications": ["web", "orchestrator", "worker", "mcp-gateway", "cli"],
   "services": [
     "browser-worker",
     "ollama-gateway",

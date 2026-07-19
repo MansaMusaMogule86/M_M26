@@ -2,8 +2,20 @@ import { z } from 'zod';
 import { jsonRecordSchema, uuidSchema } from './common.js';
 
 export const workflowStepTypeSchema = z.enum([
-  'sequence', 'parallel', 'condition', 'approval_gate', 'cost_gate', 'time_gate', 'retry', 'fallback',
-  'human_task', 'agent_task', 'webhook', 'schedule', 'event_trigger', 'compensating_action',
+  'sequence',
+  'parallel',
+  'condition',
+  'approval_gate',
+  'cost_gate',
+  'time_gate',
+  'retry',
+  'fallback',
+  'human_task',
+  'agent_task',
+  'webhook',
+  'schedule',
+  'event_trigger',
+  'compensating_action',
 ]);
 
 export const workflowStepSchema = z.object({

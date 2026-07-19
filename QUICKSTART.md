@@ -53,5 +53,4 @@ curl -X POST http://localhost:4000/v1/missions   -H 'content-type: application/j
 Do not expose PostgreSQL, Redis, MinIO, Ollama, worker dashboards, or internal MCP endpoints to the public internet.
 Use private networking and scoped service tokens.
 
-
 See `LOCKFILE_NOTICE.md` before the first dependency installation.

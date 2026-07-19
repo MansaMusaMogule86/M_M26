@@ -4,7 +4,31 @@ name: Portfolio Thirty Day Priority Plan
 execution_mode: advisory
 steps:
   - { id: portfolio-state, type: internal_query, tool: moguls.list_projects }
-  - { id: financial-state, type: agent_task, mogul: niani, agent: niani-portfolio-controller, depends_on: [portfolio-state] }
-  - { id: delivery-state, type: agent_task, mogul: dendi, agent: dendi-bottleneck-detector, depends_on: [portfolio-state] }
-  - { id: build-state, type: agent_task, mogul: sankore, agent: sankore-repository-auditor, depends_on: [portfolio-state] }
-  - { id: strategy, type: agent_task, mogul: musa, agent: musa-portfolio-prioritizer, depends_on: [financial-state, delivery-state, build-state] }
+  - {
+      id: financial-state,
+      type: agent_task,
+      mogul: niani,
+      agent: niani-portfolio-controller,
+      depends_on: [portfolio-state],
+    }
+  - {
+      id: delivery-state,
+      type: agent_task,
+      mogul: dendi,
+      agent: dendi-bottleneck-detector,
+      depends_on: [portfolio-state],
+    }
+  - {
+      id: build-state,
+      type: agent_task,
+      mogul: sankore,
+      agent: sankore-repository-auditor,
+      depends_on: [portfolio-state],
+    }
+  - {
+      id: strategy,
+      type: agent_task,
+      mogul: musa,
+      agent: musa-portfolio-prioritizer,
+      depends_on: [financial-state, delivery-state, build-state],
+    }

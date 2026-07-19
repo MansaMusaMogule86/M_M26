@@ -23,12 +23,18 @@ export type AuditFinding = {
 
 export function ownersForLayer(layer: AuditLayer): MogulSlug[] {
   switch (layer) {
-    case 'market_position': return ['musa', 'kankou', 'griot'];
-    case 'growth_engine': return ['kankou', 'griot'];
-    case 'product_experience': return ['sankore'];
-    case 'operations_scale': return ['dendi'];
-    case 'capital_economics': return ['niani'];
-    case 'governance_readiness': return ['gbara'];
+    case 'market_position':
+      return ['musa', 'kankou', 'griot'];
+    case 'growth_engine':
+      return ['kankou', 'griot'];
+    case 'product_experience':
+      return ['sankore'];
+    case 'operations_scale':
+      return ['dendi'];
+    case 'capital_economics':
+      return ['niani'];
+    case 'governance_readiness':
+      return ['gbara'];
   }
 }
 

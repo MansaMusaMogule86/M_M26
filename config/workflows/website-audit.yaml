@@ -5,9 +5,45 @@ trigger:
   type: manual
 steps:
   - { id: consent, type: human_task, name: Confirm public scan consent, dependsOn: [], config: {} }
-  - { id: crawl, type: agent_task, name: Crawl permitted public pages, dependsOn: [consent], config: { action: browser.scan } }
-  - { id: product, type: agent_task, name: Product and experience assessment, dependsOn: [crawl], config: { mogul: sankore } }
-  - { id: growth, type: agent_task, name: Growth and conversion assessment, dependsOn: [crawl], config: { mogul: kankou } }
-  - { id: governance, type: agent_task, name: Governance and trust assessment, dependsOn: [crawl], config: { mogul: gbara } }
-  - { id: synthesis, type: agent_task, name: Create draft Company Twin and first missions, dependsOn: [product, growth, governance], config: { mogul: musa } }
-  - { id: calibration, type: human_task, name: Founder confirms inferred values, dependsOn: [synthesis], config: {} }
+  - {
+      id: crawl,
+      type: agent_task,
+      name: Crawl permitted public pages,
+      dependsOn: [consent],
+      config: { action: browser.scan },
+    }
+  - {
+      id: product,
+      type: agent_task,
+      name: Product and experience assessment,
+      dependsOn: [crawl],
+      config: { mogul: sankore },
+    }
+  - {
+      id: growth,
+      type: agent_task,
+      name: Growth and conversion assessment,
+      dependsOn: [crawl],
+      config: { mogul: kankou },
+    }
+  - {
+      id: governance,
+      type: agent_task,
+      name: Governance and trust assessment,
+      dependsOn: [crawl],
+      config: { mogul: gbara },
+    }
+  - {
+      id: synthesis,
+      type: agent_task,
+      name: Create draft Company Twin and first missions,
+      dependsOn: [product, growth, governance],
+      config: { mogul: musa },
+    }
+  - {
+      id: calibration,
+      type: human_task,
+      name: Founder confirms inferred values,
+      dependsOn: [synthesis],
+      config: {},
+    }

@@ -10,8 +10,17 @@ export const executionModeSchema = z.enum([
 ]);
 
 export const missionStatusSchema = z.enum([
-  'draft', 'planning', 'awaiting_data', 'awaiting_approval', 'approved', 'running',
-  'blocked', 'failed', 'completed', 'verified', 'cancelled',
+  'draft',
+  'planning',
+  'awaiting_data',
+  'awaiting_approval',
+  'approved',
+  'running',
+  'blocked',
+  'failed',
+  'completed',
+  'verified',
+  'cancelled',
 ]);
 
 export const createMissionSchema = z.object({

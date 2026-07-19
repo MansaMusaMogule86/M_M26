@@ -254,6 +254,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 ## 13. Information Architecture
 
 ### Command
+
 - Mission Control
 - Portfolio Universe
 - Company Twin
@@ -265,6 +266,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 - Empire Pulse
 
 ### Council
+
 - Moguls Council
 - Musa
 - Kankou
@@ -276,6 +278,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 - Segou
 
 ### Build
+
 - Projects
 - Products
 - Repositories
@@ -287,6 +290,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 - Moguls Foundry
 
 ### Workforce
+
 - Moguls
 - Teams
 - Agents
@@ -297,6 +301,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 - Capacity
 
 ### Revenue
+
 - Revenue
 - Costs
 - Runway
@@ -307,6 +312,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 - Opportunities
 
 ### Knowledge
+
 - Knowledge Vault
 - Documents
 - Research
@@ -315,6 +321,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 - Lessons
 
 ### Governance
+
 - Policies
 - Permissions
 - Approvals
@@ -387,6 +394,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 **Goal:** Import owned ventures, client companies, and internal systems into one portfolio.
 
 **Deliverables:**
+
 - Organizations and companies
 - Projects and Project Twins
 - Repository and deployment links
@@ -399,6 +407,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 **Goal:** Turn founder commands into coordinated, reviewable recommendations.
 
 **Deliverables:**
+
 - Mogul profiles
 - Council collaboration
 - Musa synthesis
@@ -411,6 +420,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 **Goal:** Register Claude, OpenAI, Gemini, OpenRouter, Hermes, local models, and coding agents under controlled routing.
 
 **Deliverables:**
+
 - Agent manifests
 - Model routing
 - Cost controls
@@ -423,6 +433,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 **Goal:** Connect repositories, issues, builds, testing, and deployments.
 
 **Deliverables:**
+
 - GitHub integration
 - Repository map
 - Feature and issue tracking
@@ -435,6 +446,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 **Goal:** Deliver native CRM, workflow, and commercial intelligence.
 
 **Deliverables:**
+
 - Contacts and pipelines
 - Campaign and attribution foundation
 - Workflow builder
@@ -448,6 +460,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 **Goal:** Turn website scans, manual calibration, and connected systems into evidence-based Company Twins.
 
 **Deliverables:**
+
 - Website scan
 - Manual calibration
 - Evidence and confidence model
@@ -460,6 +473,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 **Goal:** Extract reusable assets from completed projects.
 
 **Deliverables:**
+
 - Foundry registry
 - Module standardization
 - Security review
@@ -472,6 +486,7 @@ Moguls Foundry converts successful work from client and internal projects into r
 **Goal:** Allow low-risk actions to execute automatically while high-risk actions remain governed.
 
 **Deliverables:**
+
 - Execution policies
 - Shadow mode
 - Low-risk autonomy
