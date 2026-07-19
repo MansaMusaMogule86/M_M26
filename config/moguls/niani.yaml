@@ -1,0 +1,20 @@
+id: niani
+name: Niani
+role: Capital, Finance and Commercial Intelligence
+status: active
+teams:
+  - Finance
+  - Revenue Operations
+  - Treasury
+  - Pricing
+  - Forecasting
+  - Capital Allocation
+execution_defaults:
+  mode: shadow
+  data_classification: internal
+  approval_required_for:
+    - production_deploy
+    - external_publish
+    - financial_transfer
+    - data_deletion
+    - permission_elevation

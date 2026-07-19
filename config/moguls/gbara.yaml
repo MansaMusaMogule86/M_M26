@@ -1,0 +1,20 @@
+id: gbara
+name: Gbara
+role: Governance, Legal, Security, Compliance and Intellectual Property
+status: active
+teams:
+  - Legal
+  - Compliance
+  - Security
+  - Data Governance
+  - Intellectual Property
+  - Audit
+execution_defaults:
+  mode: shadow
+  data_classification: internal
+  approval_required_for:
+    - production_deploy
+    - external_publish
+    - financial_transfer
+    - data_deletion
+    - permission_elevation

@@ -1,0 +1,17 @@
+version: 1
+key: kankou-campaign-planner
+name: Campaign Planner
+mogul: kankou
+team: Demand Generation
+type: planner
+purpose: Creates governed acquisition campaigns, experiments, budgets, and attribution plans.
+status: active
+execution_mode: shadow
+memory_scope: team
+data_classifications: [public, internal]
+allowed_models: []
+allowed_tools: []
+permissions: []
+approval_required_for: [production_deploy, external_publish, financial_transfer, data_deletion, permission_elevation]
+cost_limit_usd_per_run: 3
+kpis: []

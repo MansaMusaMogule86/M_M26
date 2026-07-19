@@ -1,0 +1,43 @@
+openapi: 3.1.0
+info:
+  title: MOGULS OS Orchestrator API
+  version: 2.1.0
+servers:
+  - url: http://localhost:4000
+paths:
+  /health:
+    get:
+      responses:
+        '200': { description: Healthy }
+  /v1/missions:
+    post:
+      summary: Create a mission
+      parameters:
+        - { in: header, name: x-organization-id, required: true, schema: { type: string, format: uuid } }
+        - { in: header, name: x-user-id, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [companyId, intent]
+              properties:
+                companyId: { type: string, format: uuid }
+                projectId: { type: [string, 'null'], format: uuid }
+                intent: { type: string, minLength: 3 }
+                executionMode: { type: string, enum: [advisory, shadow, approval_required, low_risk_autonomous, scheduled_autonomous] }
+                maxCostUsd: { type: number, minimum: 0 }
+      responses:
+        '202': { description: Mission accepted }
+        '400': { description: Invalid request }
+  /v1/missions/{id}:
+    get:
+      summary: Get mission state
+      parameters:
+        - { in: path, name: id, required: true, schema: { type: string, format: uuid } }
+        - { in: header, name: x-organization-id, required: true, schema: { type: string, format: uuid } }
+        - { in: header, name: x-user-id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Mission }
+        '404': { description: Not found }

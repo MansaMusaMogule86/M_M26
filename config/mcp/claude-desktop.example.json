@@ -1,0 +1,53 @@
+{
+  "mcpServers": {
+    "moguls": {
+      "command": "pnpm",
+      "args": [
+        "--dir",
+        "/absolute/path/to/moguls-os-v2",
+        "--filter",
+        "@moguls/mcp-gateway",
+        "start:stdio"
+      ],
+      "env": {
+        "DATABASE_URL": "${DATABASE_URL}",
+        "MCP_BEARER_TOKEN": "${MCP_BEARER_TOKEN}"
+      }
+    },
+    "github-readonly": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "-e",
+        "GITHUB_READ_ONLY=1",
+        "-e",
+        "GITHUB_TOOLSETS=repos,issues,pull_requests,actions,code_security",
+        "ghcr.io/github/github-mcp-server"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless",
+        "--isolated"
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/absolute/path/to/approved/workspaces"
+      ]
+    }
+  }
+}

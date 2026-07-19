@@ -1,0 +1,72 @@
+{
+  "name": "MOGULS OS",
+  "version": "2.1.0",
+  "parent_brand": "Mansa Moguls",
+  "generated_on": "2026-07-19",
+  "founding_moguls": [
+    "musa",
+    "kankou",
+    "sankore",
+    "griot",
+    "dendi",
+    "niani",
+    "gbara",
+    "segou"
+  ],
+  "teams": 48,
+  "initial_agent_manifests": 32,
+  "applications": [
+    "web",
+    "orchestrator",
+    "worker",
+    "mcp-gateway",
+    "cli"
+  ],
+  "services": [
+    "browser-worker",
+    "ollama-gateway",
+    "research-worker",
+    "scheduler",
+    "webhook-gateway",
+    "notification-worker"
+  ],
+  "core_packages": [
+    "shared-types",
+    "database",
+    "model-fabric",
+    "agent-runtime",
+    "workflow-engine",
+    "permissions",
+    "observability",
+    "ui",
+    "config",
+    "moguls",
+    "strategy-engine",
+    "crm",
+    "build-engine",
+    "content-engine",
+    "operations-engine",
+    "finance-engine",
+    "governance-engine",
+    "workforce-engine",
+    "company-twin",
+    "audit-engine",
+    "knowledge",
+    "foundry",
+    "tool-registry",
+    "connectors",
+    "crypto",
+    "storage",
+    "research",
+    "notifications"
+  ],
+  "database": "PostgreSQL with RLS and pgvector",
+  "execution_modes": [
+    "advisory",
+    "shadow",
+    "approval_required",
+    "low_risk_autonomous",
+    "scheduled_autonomous"
+  ],
+  "truth_boundary": "No simulated value is live without source, freshness, confidence, and verification state."
+}

@@ -1,0 +1,32 @@
+version: 1
+key: nightops-audit
+name: NightOps OS Product and Security Audit
+execution_mode: shadow
+steps:
+  - id: project-context
+    type: agent_task
+    mogul: musa
+    agent: musa-mission-planner
+  - id: repository-audit
+    type: agent_task
+    mogul: sankore
+    agent: sankore-repository-auditor
+    depends_on: [project-context]
+  - id: browser-audit
+    type: tool
+    tool: browser-worker.scan
+    depends_on: [project-context]
+  - id: security-review
+    type: agent_task
+    mogul: gbara
+    agent: gbara-security-reviewer
+    depends_on: [repository-audit, browser-audit]
+  - id: synthesis
+    type: agent_task
+    mogul: musa
+    agent: musa-strategic-synthesizer
+    depends_on: [security-review]
+  - id: founder-approval
+    type: approval_gate
+    action: mission.execute
+    depends_on: [synthesis]

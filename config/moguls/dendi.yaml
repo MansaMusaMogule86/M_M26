@@ -1,0 +1,20 @@
+id: dendi
+name: Dendi
+role: Operations, Delivery and Process
+status: active
+teams:
+  - Process Design
+  - Automation
+  - Client Delivery
+  - Resource Planning
+  - Quality Control
+  - Operational Intelligence
+execution_defaults:
+  mode: shadow
+  data_classification: internal
+  approval_required_for:
+    - production_deploy
+    - external_publish
+    - financial_transfer
+    - data_deletion
+    - permission_elevation

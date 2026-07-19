@@ -1,0 +1,22 @@
+{
+  "name": "@moguls/worker",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src --max-warnings=0"
+  },
+  "dependencies": {
+    "@moguls/database": "workspace:*",
+    "@moguls/model-fabric": "workspace:*",
+    "@moguls/observability": "workspace:*",
+    "@moguls/shared-types": "workspace:*",
+    "bullmq": "5.80.9",
+    "ioredis": "5.11.1"
+  }
+}

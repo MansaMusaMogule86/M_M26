@@ -1,0 +1,9 @@
+version: 1
+mogul: musa
+name: Mission Control
+slug: mission-control
+status: active
+default_execution_mode: shadow
+data_classifications: [public, internal]
+permission_policy: default-deny
+kpis: []

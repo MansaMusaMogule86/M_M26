@@ -1,0 +1,9 @@
+version: 1
+mogul: sankore
+name: DevOps
+slug: devops
+status: active
+default_execution_mode: shadow
+data_classifications: [public, internal]
+permission_policy: default-deny
+kpis: []

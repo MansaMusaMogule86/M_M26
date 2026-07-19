@@ -1,0 +1,21 @@
+providers:
+  openai:
+    base_url: ${OPENAI_BASE_URL}
+    credential_env: OPENAI_API_KEY
+    regulated_data: false
+  anthropic:
+    base_url: ${ANTHROPIC_BASE_URL}
+    credential_env: ANTHROPIC_API_KEY
+    regulated_data: false
+  gemini:
+    base_url: ${GEMINI_BASE_URL}
+    credential_env: GEMINI_API_KEY
+    regulated_data: false
+  openrouter:
+    base_url: ${OPENROUTER_BASE_URL}
+    credential_env: OPENROUTER_API_KEY
+    regulated_data: false
+  ollama:
+    base_url: ${OLLAMA_GATEWAY_URL}
+    credential_env: OLLAMA_GATEWAY_TOKEN
+    regulated_data: true

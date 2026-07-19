@@ -1,0 +1,26 @@
+policy_set: default
+default_effect: deny
+rules:
+  - id: allow-low-risk-read
+    action_pattern: data.read.*
+    effect: allow
+    risk_levels: [low]
+    data_classifications: [public, internal]
+  - id: allow-feature-branch
+    action_pattern: repo.write.feature_branch
+    effect: allow
+  - id: production-deploy
+    action_pattern: deployment.production
+    effect: require_approval
+  - id: external-publish
+    action_pattern: content.publish.external
+    effect: require_approval
+  - id: financial-transfer
+    action_pattern: finance.transfer.*
+    effect: require_approval
+  - id: destructive-action
+    action_pattern: data.delete.*
+    effect: require_approval
+  - id: permission-elevation
+    action_pattern: permission.elevate
+    effect: require_approval

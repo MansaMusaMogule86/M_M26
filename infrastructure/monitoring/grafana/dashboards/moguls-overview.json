@@ -1,0 +1,40 @@
+{
+  "title": "MOGULS OS Overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Missions",
+      "targets": [
+        {
+          "expr": "sum(moguls_missions_total)",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Task Duration",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(moguls_task_duration_seconds_bucket[5m])) by (le))",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 16,
+        "x": 8,
+        "y": 0
+      }
+    }
+  ]
+}

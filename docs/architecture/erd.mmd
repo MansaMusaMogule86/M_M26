@@ -1,0 +1,17 @@
+erDiagram
+  ORGANIZATIONS ||--o{ ORGANIZATION_MEMBERS : has
+  ORGANIZATIONS ||--o{ COMPANIES : owns
+  COMPANIES ||--o{ PROJECTS : contains
+  ORGANIZATIONS ||--o{ MOGULS : provisions
+  MOGULS ||--o{ TEAMS : contains
+  TEAMS ||--o{ AGENTS : employs
+  COMPANIES ||--o{ MISSIONS : receives
+  PROJECTS ||--o{ MISSIONS : scopes
+  MISSIONS ||--o{ MISSION_TASKS : decomposes
+  AGENTS ||--o{ AGENT_RUNS : executes
+  MISSIONS ||--o{ APPROVALS : gates
+  MISSIONS ||--o{ OUTCOMES : produces
+  COMPANIES ||--o{ COMPANY_TWIN_NODES : models
+  PROJECTS ||--o{ PROJECT_TWIN_NODES : models
+  ORGANIZATIONS ||--o{ KNOWLEDGE_ITEMS : remembers
+  ORGANIZATIONS ||--o{ AUDIT_EVENTS : records

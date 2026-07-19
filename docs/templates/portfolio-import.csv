@@ -1,0 +1,2 @@
+name,asset_type,company,client,repository_url,local_path,deployment_url,database_reference,status,contract_value,currency,revenue_received,outstanding_amount,monthly_cost,assigned_moguls,next_mission
+MOGULS OS Platform,venture,MOGULS OS,,,https://github.com/example/moguls-os,,https://app.example.com,Supabase,active,0,USD,0,0,0,"Musa|Sankore|Gbara","Complete foundation audit"

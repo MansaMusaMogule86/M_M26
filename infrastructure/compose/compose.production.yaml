@@ -1,0 +1,32 @@
+name: moguls-os-production
+services:
+  orchestrator:
+    image: ${MOGULS_ORCHESTRATOR_IMAGE}
+    restart: unless-stopped
+    env_file: ../../.env.production
+    networks: [private]
+  worker:
+    image: ${MOGULS_WORKER_IMAGE}
+    restart: unless-stopped
+    env_file: ../../.env.production
+    deploy: { replicas: 2 }
+    networks: [private]
+  mcp-gateway:
+    image: ${MOGULS_MCP_IMAGE}
+    restart: unless-stopped
+    env_file: ../../.env.production
+    networks: [private]
+  browser-worker:
+    image: ${MOGULS_BROWSER_IMAGE}
+    restart: unless-stopped
+    env_file: ../../.env.production
+    shm_size: 1gb
+    networks: [private]
+  redis:
+    image: redis:7-alpine
+    command: ['redis-server','--appendonly','yes','--requirepass','${REDIS_PASSWORD}']
+    restart: unless-stopped
+    volumes: [redis-data:/data]
+    networks: [private]
+networks: { private: { internal: true } }
+volumes: { redis-data: {} }

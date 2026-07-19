@@ -1,0 +1,22 @@
+version: 1
+default: deny
+rules:
+  - server: github
+    allow: [repos.read, issues.read, pull_requests.read, actions.read]
+    approval_required: [branches.write, pull_requests.create, deployments.preview]
+    deny: [repositories.delete, branches.protection.modify, secrets.read, pull_requests.merge]
+  - server: filesystem
+    allow_roots: ['${MOGULS_WORKSPACE_ROOT}']
+    approval_required: [files.write]
+    deny_patterns: ['**/.ssh/**','**/.env','**/secrets/**','/etc/**','/root/**']
+  - server: postgres
+    allow: [schema.read, select.safe, explain, rls.inspect, migrations.read]
+    approval_required: [migration.draft]
+    deny: [sql.unrestricted, data.delete, schema.apply]
+  - server: vercel
+    allow: [projects.read, deployments.read, logs.read, preview.create]
+    approval_required: [production.promote]
+    deny: [environment_values.read, project.delete]
+  - server: google-workspace
+    allow: [mail.search, mail.read, calendar.read, draft.create]
+    approval_required: [mail.send, calendar.create, calendar.update]

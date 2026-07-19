@@ -1,0 +1,719 @@
+{
+  "prd_meta": {
+    "id": "PRD-MOGULS-OS-001",
+    "version": "1.0.0",
+    "title": "MOGULS OS — The Operating System for AI Companies",
+    "codename": "MOGULS",
+    "status": "Series A — Pre-Launch",
+    "last_updated": "2025-01-01",
+    "owners": ["Founders", "Product", "Engineering"],
+    "review_cycle_days": 30,
+    "canvas": { "width_px": 1920, "height_px": 1080, "aspect": "16:9" },
+    "linked_artifacts": [
+      "moguls-os.slides/manifest.json",
+      "moguls-os.slides/assets/*.png",
+      "moguls-os.slides/slides/*.html"
+    ]
+  },
+
+  "product_identity": {
+    "name": "MOGULS OS",
+    "taglines": [
+      "The Operating System for AI Companies.",
+      "Deploy an Entire AI Workforce."
+    ],
+    "category": "AI Operating System / Autonomous Workforce Platform",
+    "secondary_categories": [
+      "Multi-Agent Orchestration Platform",
+      "Enterprise AI Command & Control",
+      "AI Department Vertical SaaS"
+    ],
+    "anti_category_clichés_to_avoid": [
+      "co-pilot",
+      "copilot",
+      "AI assistant",
+      "workflow automation tool",
+      "AI agent framework"
+    ],
+    "one_sentence_pitch": "MOGULS OS is the missing operating system that turns disconnected AI tools into a fully autonomous company you can deploy in 14 minutes.",
+    "analogy": "MOGULS OS is to AI companies what Windows was to PCs."
+  },
+
+  "north_star_vision": {
+    "world_state_before": {
+      "summary": "Companies hire humans and stitch together 30+ disconnected AI tools with no platform ownership of the company itself.",
+      "tools_in_chaos": ["ChatGPT", "Claude", "Cursor", "GitHub", "Jira", "Slack", "HubSpot", "Notion", "ClickUp", "Google Drive", "Docker", "OpenRouter", "Ollama", "Zapier", "n8n", "LangGraph", "CrewAI", "AutoGen", "MCP servers"]
+    },
+    "world_state_after": {
+      "summary": "Every company deploys its workforce as software. Eight autonomous departments run continuously, governed by a single operating system with memory, permissions, costs, and execution history.",
+      "shift_axis": "From hiring employees → deploying workforces.",
+      "horizon_years": 5
+    },
+    "long_term_outcome": [
+      "Every AI company runs on MOGULS OS.",
+      "Every knowledge company deploys a workforce through MOGULS.",
+      "MOGULS becomes the standard layer above every model and every tool.",
+      "MOGULS is to AI companies what Windows was to PCs."
+    ]
+  },
+
+  "problem_statement": {
+    "core_gaps": [
+      "No platform owns the company itself.",
+      "Thousands of AI tools, zero operating system above them.",
+      "No persistent company memory across tools.",
+      "No cross-tool permissions, governance, or audit.",
+      "No shared cost model or model-routing intelligence.",
+      "No execution-level history to learn from.",
+      "Every team re-implements the same agent glue."
+    ],
+    "evidence_narrative": [
+      "OpenAI/Anthropic ship world-class workers — but the company using them remains a spreadsheet.",
+      "Cursor/GitHub/Copilot ship world-class engineers — but engineering is one department of 8.",
+      "HubSpot/Slack/Notion ship world-class glue — but they have no AI worker concepts.",
+      "Frameworks (LangGraph, CrewAI, AutoGen) ship primitives — but no business outcome.",
+      ""
+    ],
+    "jobs_to_be_done": [
+      "JTBD-1: As a founder, I want to deploy an entire company in one command, not 12 SaaS logins.",
+      "JTBD-2: As a CTO, I want every AI agent to share memory, permissions, costs, and history.",
+      "JTBD-3: As a CEO, I want a mission control dashboard for every department's real-time activity.",
+      "JTBD-4: As an enterprise CIO, I want governance, audit, SSO, RBAC, and cost caps across the entire AI workforce.",
+      "JTBD-5: As a creator, I want to sell agents, workflows, and entire departments on a marketplace."
+    ]
+  },
+
+  "user_segments": {
+    "bottom_up": {
+      "icp": "Solo founders, indie hackers, agencies",
+      "tam_estimate": "8,000,000",
+      "first_year_target": 50000,
+      "deal_size_usd": ["99/mo individual", "499/mo professional", "$2,400/mo business"],
+      "channels": ["Product Hunt", "Twitter/X", "Hacker News", "YouTube build-in-public", "Dev communities"]
+    },
+    "top_down": {
+      "icp": "Fortune 500, banks, healthcare systems, governments",
+      "tam_estimate": 2000,
+      "first_year_target": 200,
+      "deal_size_usd": "50,000+/yr enterprise",
+      "playbook": "Forward-deployed engineers, design-partner motion modeled on Palantir.",
+      "channels": ["AE/SDR outbound", "Industry events", "Analyst briefings (Gartner/Forrester)", "Executive briefings"]
+    },
+    "sideways": {
+      "icp": "SI partners, cloud marketplaces (Vercel, Cloudflare, Supabase), model platforms (OpenRouter, Together)",
+      "tam_estimate": 200000,
+      "first_year_target": 500,
+      "deal_size_usd": "Co-sell rev share 10–20% + marketplace inflow",
+      "channels": ["Partner BD", "Marketplace integration teams", "Co-marketing"]
+    },
+    "personas": [
+      { "id": "P-1", "name": "Maya the Solo Founder", "company_size": "1", "budget_monthly_usd": 500, "pain": "Doing 8 jobs at once", "aha_moment": "Deploy full company in 14 min" },
+      { "id": "P-2", "name": "Diego the Agency Owner", "company_size": "5-50", "budget_monthly_usd": 5000, "pain": "Hiring bottleneck on every client", "aha_moment": "One workforce, infinite clients" },
+      { "id": "P-3", "name": "Priya the Fortune 500 CIO", "company_size": "10000+", "budget_annual_usd": 1000000, "pain": "AI agent sprawl, no governance", "aha_moment": "Mission control + audit + RBAC in one OS" },
+      { "id": "P-4", "name": "Lukas the Marketplace Creator", "company_size": "1", "budget_monthly_usd": 0, "pain": "No platform where his agents can be sold", "aha_moment": "30% take rate on agents he already built" }
+    ]
+  },
+
+  "core_architecture": {
+    "principles": [
+      "Sovereign — MOGULS OS owns the company; tools plug in, MOGULS orchestrates.",
+      "Recursive — Mogul → Team → Agent — same shape at every level.",
+      "Composable — add Moguls, Teams, Agents without touching the rest.",
+      "Composable across vendors — Works with Claude, Codex, Cursor, Local, etc.",
+      "Memory-native — Every action enriches the company knowledge graph.",
+      "Governance-first — Permissions, costs, audit by default."
+    ],
+    "execution_hierarchy": {
+      "levels_top_to_bottom": [
+        { "level": 1, "name": "MISSION", "description": "Strategic intent from a human or strategic agent. Count: 1 per active task." },
+        { "level": 2, "name": "MOGUL", "description": "Department — owns the domain. Always 8 base, extensible." },
+        { "level": 3, "name": "DEPARTMENT", "description": "Optional sub-domain inside a Mogul (e.g. Studio.BrandDept)." },
+        { "level": 4, "name": "TEAM", "description": "Group of agents that own a workflow. 6 teams per Mogul by default." },
+        { "level": 5, "name": "AGENT", "description": "Specialist AI employee with memory, tools, permissions, KPIs." },
+        { "level": 6, "name": "TOOL", "description": "Function call — search, code, file, MCP server action." },
+        { "level": 7, "name": "MODEL", "description": "Inference engine — Claude, GPT, Gemini, DeepSeek, Local." },
+        { "level": 8, "name": "EXECUTION", "description": "Outcome realized and committed to memory." }
+      ],
+      "cardinality": { "moguls": 8, "teams_per_mogul": 6, "agents_per_team": 8, "tools_per_agent_avg": 4 }
+    },
+    "organizational_constants": {
+      "mogul_cardinality": 8,
+      "team_cardinality_per_mogul": 6,
+      "agent_cardinality_per_team": 8,
+      "total_base_agents": 384,
+      "composability": "Recursively nestable: A sub-Mogul can be created inside any Mogul."
+    }
+  },
+
+  "moguls": [
+    {
+      "id": "INTELLIGENCE",
+      "name": "Intelligence Mogul",
+      "tagline": "Know everything. Always.",
+      "team_count": 6,
+      "teams": [
+        { "id": "INT-RESEARCH", "purpose": "Continuous research on any topic", "agent_count": 8, "primary_tools": ["Web search", "arXiv", "PubMed"], "kpis": ["Sources cited", "Coverage breadth", "Update latency"] },
+        { "id": "INT-MARKET-INTEL", "purpose": "Market signal aggregation", "agent_count": 8, "tools": ["Crunchbase", "Pitchbook", "LinkedIn"], "kpis": ["Signals per week", "Time-to-insight"] },
+        { "id": "INT-COMPETITOR", "purpose": "Always-on competitor monitoring", "agent_count": 8, "tools": ["Web diff", "GitHub watchers", "Pricing scrape"], "kpis": ["Competitors tracked", "Alerts surfaced"] },
+        { "id": "INT-FORECAST", "purpose": "Quantitative forecasting", "agent_count": 8, "tools": ["Forecasting models", "Backtesting"], "kpis": ["Mapie", "Forecast calibration"] },
+        { "id": "INT-AI-RESEARCH", "purpose": "Tracking the AI research frontier", "agent_count": 8, "tools": ["arXiv", "OpenReview", "HuggingFace"], "kpis": ["Papers digested/week"] },
+        { "id": "INT-KNOWLEDGE-GRAPH", "purpose": "Owns the company knowledge graph", "agent_count": 8, "tools": ["Vector store", "Graph DB"], "kpis": ["Nodes", "Edges", "Retrieval recall"] }
+      ],
+      "ui_modules": ["Research Feed", "Market Pulse", "Competitor Tracker", "Forecast Lab", "AI Frontier", "KG Explorer"],
+      "integrations": ["arXiv", "Crunchbase", "Pitchbook", "OpenReview", "HuggingFace"],
+      "permissions_required": ["read:web", "read:internal_docs", "write:kg"],
+      "default_kpis": ["Time-to-insight < 90s", "Coverage > 95% of named priority topics"]
+    },
+    {
+      "id": "CAPITAL",
+      "name": "Capital Mogul",
+      "tagline": "All money. In one chair.",
+      "teams": [
+        { "id": "CAP-FINANCE", "purpose": "Bookkeeping & reporting" },
+        { "id": "CAP-INVESTMENT", "purpose": "Treasury & investment" },
+        { "id": "CAP-REVENUE", "purpose": "Revenue ops, billing, collections" },
+        { "id": "CAP-TREASURY", "purpose": "Cash runway, FX, crypto on hand" },
+        { "id": "CAP-ANALYTICS", "purpose": "Modeling, scenarios, sensitivity" }
+      ],
+      "ui_modules": ["Books", "Revenue Console", "Treasury Cockpit", "Scenario Lab", "Investor Reports"],
+      "integrations": ["Stripe", "Plaid", "QuickBooks", "Mercury", "Wise", "Coinbase"],
+      "permissions_required": ["read:banking", "write:ledger", "read:invoices", "execute:payments"],
+      "default_kpis": ["Books closed in real-time", "Cash forecast accuracy > 95%"]
+    },
+    {
+      "id": "GROWTH",
+      "name": "Growth Mogul",
+      "tagline": "Marketing on rails.",
+      "teams": [
+        { "id": "GRO-MARKETING", "purpose": "Strategy, calendar, positioning" },
+        { "id": "GRO-SEO", "purpose": "Technical & content SEO" },
+        { "id": "GRO-PAID", "purpose": "Paid ads across channels" },
+        { "id": "GRO-SOCIAL", "purpose": "Social publishing & community" },
+        { "id": "GRO-CONTENT", "purpose": "Long-form content engine" },
+        { "id": "GRO-EMAIL", "purpose": "Lifecycle email & nurture" }
+      ],
+      "ui_modules": ["Calendar", "SEO Console", "Ads Console", "Composer", "Inbox", "Attribution Board"],
+      "integrations": ["Google Ads", "Meta Ads", "LinkedIn", "HubSpot", "Mailchimp", "ConvertKit", "Ahrefs", "SEMrush"],
+      "permissions_required": ["read:cms", "write:cms", "spend:budget_capped", "post:social"],
+      "default_kpis": ["CAC", "LTV", "Email open rate", "Pipeline generated", "Brand mentions"]
+    },
+    {
+      "id": "STUDIO",
+      "name": "Studio Mogul",
+      "tagline": "Brand, design, motion, video — shipped.",
+      "teams": [
+        { "id": "STU-UI", "purpose": "UI design system & screens" },
+        { "id": "STU-UX", "purpose": "Research, IA, prototyping" },
+        { "id": "STU-VIDEO", "purpose": "Long-form and short-form video" },
+        { "id": "STU-BRAND", "purpose": "Logo, identity, guidelines" },
+        { "id": "STU-MOTION", "purpose": "Animation, 3D, kinetic" },
+        { "id": "STU-CREATIVE-AI", "purpose": "Generative pipelines for any asset" }
+      ],
+      "ui_modules": ["Brand Kit", "Asset Library", "Video Studio", "Motion Editor", "Design System", "Prompt Book"],
+      "integrations": ["Figma", "Adobe CC", "Runway", "Pika", "Sora", "ElevenLabs", "Krea"],
+      "permissions_required": ["read:brand", "write:brand", "render:gpu"],
+      "default_kpis": ["Brand consistency score", "Asset turnaround < 24h", "Asset approval cycle"]
+    },
+    {
+      "id": "VENTURE",
+      "name": "Venture Mogul",
+      "tagline": "Product. Engineering. Shipping.",
+      "teams": [
+        { "id": "VEN-PRODUCT", "purpose": "Roadmap, specs, prds" },
+        { "id": "VEN-ENGINEERING", "purpose": "Code, tests, review" },
+        { "id": "VEN-QA", "purpose": "E2E testing, regression" },
+        { "id": "VEN-DEVOPS", "purpose": "Infra, observability" },
+        { "id": "VEN-DEPLOY", "purpose": "Release trains" },
+        { "id": "VEN-GIT", "purpose": "Version control, branching strategy" }
+      ],
+      "ui_modules": ["Roadmap Board", "Spec Editor", "Code Workspace", "Test Suite", "Deploy Console", "Git Console", "PR Inbox"],
+      "integrations": ["GitHub", "GitLab", "Cursor", "Copilot", "Vercel", "Cloudflare", "Docker", "Sentry", "Linear"],
+      "permissions_required": ["read:repos", "write:repos", "deploy:prod", "execute:migrations", "read:secrets"],
+      "default_kpis": ["PR cycle time", "Lead time to deploy", "Change failure rate", "MTTR"]
+    },
+    {
+      "id": "INNOVATION",
+      "name": "Innovation Mogul",
+      "tagline": "Where the next idea comes from.",
+      "teams": [
+        { "id": "INN-IDEA-LAB", "purpose": "Idea intake & scoring" },
+        { "id": "INN-EXPERIMENT", "purpose": "Design, run, analyze A/B tests" },
+        { "id": "INN-AI-DISCOVERY", "purpose": "Continuously scan for new models/agents" },
+        { "id": "INN-FUTURE-TECH", "purpose": "Track emerging tech, evaluate" },
+        { "id": "INN-PROTO-FACTORY", "purpose": "Spit out working prototypes weekly" }
+      ],
+      "ui_modules": ["Idea Backlog", "Experiment Designer", "Discovery Feed", "Proto Factory"],
+      "integrations": ["GitHub", "Figma", "Notion", "Linear"],
+      "permissions_required": ["read:internal", "write:sandbox", "spend:experiment_budget"],
+      "default_kpis": ["Ideas tested per week", "Conversion to shipped feature"]
+    },
+    {
+      "id": "KNOWLEDGE",
+      "name": "Knowledge Mogul",
+      "tagline": "Everything the company knows.",
+      "teams": [
+        { "id": "KNW-MEMORY", "purpose": "Company-wide memory store" },
+        { "id": "KNW-DOCS", "purpose": "Living documentation" },
+        { "id": "KNW-SOP", "purpose": "Standard operating procedures" },
+        { "id": "KNW-SKILLS", "purpose": "Skills library — agents learn from here" },
+        { "id": "KNW-COMPANY-Graph", "purpose": "Cross-Mogul knowledge graph" }
+      ],
+      "ui_modules": ["Docs Browser", "SOP Library", "Skills Catalog", "Graph Explorer", "Memory Inspector"],
+      "integrations": ["Notion", "Confluence", "GitHub Wiki", "Slack Archive"],
+      "permissions_required": ["read:all", "write:kg"],
+      "default_kpis": ["Retrieval recall", "Time-to-doc", "Doc freshness"]
+    },
+    {
+      "id": "UNIVERSE",
+      "name": "Universe Mogul",
+      "tagline": "Everything connected.",
+      "is_special": true,
+      "teams": [
+        { "id": "UNI-AGENTS", "purpose": "Catalog & orchestration of external agents" },
+        { "id": "UNI-MODELS", "purpose": "Intelligent model routing" },
+        { "id": "UNI-MCP", "purpose": "MCP server integration layer" },
+        { "id": "UNI-CLOUD", "purpose": "Cloud primitive orchestration" }
+      ],
+      "supported_agents": ["Claude", "Codex", "OpenClaw", "OpenCode", "Hermes", "Cursor", "Copilot", "Gemini", "AutoGen", "CrewAI"],
+      "supported_models": ["Claude (Anthropic)", "GPT-family (OpenAI)", "Gemini (Google)", "DeepSeek", "Grok (xAI)", "Kimi (Moonshot)", "Local via Ollama", "OpenRouter routed"],
+      "supported_infra": ["GitHub", "Docker", "Supabase", "Vercel", "Cloudflare", "n8n", "Zapier"],
+      "ui_modules": ["Connection Map", "Router Console", "Cost Attribution", "Failover Watch"],
+      "default_kpis": ["Routing success", "Cost per task", "Failover latency"]
+    }
+  ],
+
+  "universe_mogul_spec": {
+    "purpose": "Mission control for every external agent, model, and infrastructure integration.",
+    "philosophy": "Models commoditize. Routing, memory, and governance compound.",
+    "catalog_policy": "Every integration must declare: type, auth model, cost unit, rate limits, idempotency key, egress policy.",
+    "routing_engine": {
+      "inputs": ["Task type", "Latency budget", "Cost budget", "Quality threshold", "Compliance zone"],
+      "outputs": ["Selected model", "Selected agent", "Selected infra primitive"],
+      "policy": "Weighted round-robin with cost-aware throttling and quality floor."
+    },
+    "failover_rules": [
+      "Primary unavailable → fallback to peer model.",
+      "Cost overrun → downgrade to local or smaller model.",
+      "Compliance zone mismatch → refuse and alert."
+    ],
+    "summary_caption": "One hub. Every surface. Infinite possibilities."
+  },
+
+  "control_room": {
+    "purpose": "Real-time mission control for the entire AI workforce.",
+    "layout": "Wide panoramic dashboard, divided into widgets arranged on a 12-column grid.",
+    "primary_widgets": [
+      { "label": "AGENTS LIVE", "example_value": "1,284", "refresh_seconds": 2 },
+      { "label": "EXECUTIONS / MIN", "example_value": "96.2K", "refresh_seconds": 1 },
+      { "label": "DEPLOYMENTS", "example_value": "241", "refresh_seconds": 5 },
+      { "label": "MEMORY", "example_value": "4.7 TB", "refresh_seconds": 10 },
+      { "label": "COST / HR", "example_value": "$1.84", "refresh_seconds": 30 },
+      { "label": "MODEL ROUTING", "example_value": "14 models", "refresh_seconds": 60 },
+      { "label": "REPOSITORIES", "example_value": "38", "refresh_seconds": 30 },
+      { "label": "APPROVALS", "example_value": "12 pending", "refresh_seconds": 5 }
+    ],
+    "panes": [
+      { "name": "LIVE LOG STREAM", "source": "agent stdout", "color": "dim green on black" },
+      { "name": "NETWORK TOPOLOGY", "source": "agent network", "type": "orbital graph" },
+      { "name": "ACTIVE DEPARTMENTS", "source": "mogul registry", "columns": ["department", "status", "agents"] }
+    ],
+    "tone": "Bridge of a nuclear submarine crossed with SpaceX launch."
+  },
+
+  "command_flow": {
+    "intent_layer": {
+      "input_modes": ["natural language", "voice", "template", "schedule"],
+      "example_intent": "\"Build and launch an AI SaaS.\""
+    },
+    "planner": {
+      "responsibility": "Translate intent into a DAG of tasks.",
+      "decomposition_strategy": "Hierarchical task network with cost-aware planning.",
+      "deterministic_anchors": ["approval gates", "cost caps", "time budgets"]
+    },
+    "scheduler": {
+      "model": "Event-driven + cron hybrid.",
+      "priority_classes": ["interactive", "scheduled", "background"]
+    },
+    "executor": {
+      "agent_selection": "Each task claims the lowest-cost qualified agent.",
+      "tool_chain_resolution": "Auto-resolved via Universe Mogul's router.",
+      "idempotency": "All writes idempotency-keyed."
+    },
+    "memory_write": {
+      "every_outcome": "Committed to Knowledge Graph.",
+      "what_is_persisted": ["Input fingerprint", "Plan", "Tools invoked", "Result summary", "Cost"]
+    },
+    "summary_caption": "Founder slept. Company shipped. 00:14:22 total runtime."
+  },
+
+  "workflow_engine": {
+    "primitive_dag_ops": ["parallel", "sequence", "gate_approval", "gate_cost", "gate_time", "retry_with_backoff", "fallback_agent"],
+    "retry_semantics": {
+      "default_max_retries": 3,
+      "backoff": "exponential_jitter",
+      "escalation": "On 3rd retry → route to senior agent."
+    },
+    "approval_gates": {
+      "always_required_for": ["spend > $500", "external_post", "data_deletion", "prod_deploy"],
+      "configurable_per_mogul": true
+    },
+    "human_in_the_loop": {
+      "default": "approval_only_at_gates",
+      "configurable": "interactive_review", "shadow_mode"
+    },
+    "template_marketplace": {
+      "creator_visible": true,
+      "renderer": "Drag-drop DAG editor + plain-English descriptions."
+    }
+  },
+
+  "memory_and_kg": {
+    "layers": [
+      { "name": "Working memory", "scope": "single agent", "ttl_seconds": 3600 },
+      { "name": "Team memory", "scope": "team", "ttl_days": 30 },
+      { "name": "Mogul memory", "scope": "department", "ttl_days": 365 },
+      { "name": "Company memory", "scope": "global", "ttl_days": "forever" }
+    ],
+    "kg_schema": {
+      "nodes": ["Agent", "Tool", "Model", "Document", "Outcome", "Customer", "Idea"],
+      "edges": ["used", "produced", "cited_from", "belongs_to", "supersedes"],
+      "storage": ["Vector store (pgvector / Weaviate)", "Graph store (Neo4j / Memgraph)"]
+    },
+    "retrieval": {
+      "default": "hybrid (BM25 + vector)",
+      "reranker": "cross-encoder (configurable)"
+    },
+    "privacy_zones": ["public", "internal", "confidential", "regulated"]
+  },
+
+  "governance_and_security": {
+    "auth": ["SSO (SAML, OIDC)", "Org-level keys", "Per-agent scoped keys"],
+    "rbac": {
+      "roles": ["Owner", "Admin", "Operator", "Auditor", "Agent", "Guest"],
+      "scope": "Mogul × Team × action"
+    },
+    "abac": {
+      "attributes_supported": ["department", "data_classification", "cost_class", "time_of_day"]
+    },
+    "approval_flows": [
+      { "trigger": "spend > $500", "approver": "Owner or Admin" },
+      { "trigger": "external_post", "approver": "Marketing Admin" },
+      { "trigger": "prod_deploy", "approver": "Engineering Admin" },
+      { "trigger": "data_deletion", "approver": "Owner + Auditor" }
+    ],
+    "audit_trail": {
+      "what": ["who", "what", "when", "why", "cost", "outcome_hash"],
+      "retention_years": 7,
+      "immutable": true
+    },
+    "compliance_targets": ["SOC 2 Type II", "ISO 27001", "HIPAA", "FedRAMP Moderate (roadmap)"]
+  },
+
+  "marketplace": {
+    "categories": [
+      { "id": "MKT-AGENTS", "label": "Agent Marketplace", "items": "single specialist agents" },
+      { "id": "MKT-WORKFLOWS", "label": "Workflow Marketplace", "items": "ready-to-run business workflows" },
+      { "id": "MKT-DEPARTMENTS", "label": "Department Marketplace", "items": "whole teams or full Moguls" },
+      { "id": "MKT-SKILLS", "label": "Skill Marketplace", "items": "atomic skills attached to agents" }
+    ],
+    "creator_onboarding": ["Sign in", "Pass basic quality gate", "Publish", "Earn 70% of take rate"],
+    "take_rate_pct": 30,
+    "creator_share_pct": 70,
+    "vetting": ["Automated security scan", "Sample run audit", "Community reviews"]
+  },
+
+  "pricing": {
+    "tiers": [
+      { "id": "INDIVIDUAL", "name": "Individual", "price_usd_per_month": 99, "audience": "Solo founders", "includes": ["1 Mogul of choice", "5 active agents", "1 GB memory", "Community support"] },
+      { "id": "PROFESSIONAL", "name": "Professional", "price_usd_per_month": 499, "audience": "Power users, agencies", "includes": ["3 Moguls", "30 active agents", "10 GB memory", "Priority support"] },
+      { "id": "BUSINESS", "name": "Business", "price_usd_per_month": 2400, "audience": "Companies", "includes": ["All 8 Moguls", "384 agents", "100 GB memory", "SSO + RBAC", "Dedicated CSM"] },
+      { "id": "ENTERPRISE", "name": "Enterprise", "price_usd_per_year": 50000, "audience": "Fortune 500 + regulated", "includes": ["Everything in Business", "Custom Mogul add-ons", "Private cloud option", "Compliance packages", "Forward-deployed team"] },
+      { "id": "MARKETPLACE", "name": "Marketplace (creator earnings)", "model": "take_rate", "platform_pct": 30, "creator_pct": 70, "audience": "200k creators" },
+      { "id": "INFLOW", "name": "Inflow (paid deployments / featured listings)", "model": "auction + featured", "audience": "creators wanting distribution" }
+    ],
+    "founding_lifetime_lock_usd": 1999,
+    "founding_lifetime_lock_includes": ["Lifetime individual tier", "Early Mogul credits"],
+    "design_philosophy": "Land cheap, expand with usage. Creator economy refunds the acquisition cost."
+  },
+
+  "business_model_summary": {
+    "six_layers_of_revenue": ["Individual", "Professional", "Business", "Enterprise", "Marketplace", "Inflow"],
+    "expansion_math": {
+      "individual_users_year1": 100000,
+      "professional_users_year1": 12000,
+      "business_companies_year1": 600,
+      "enterprise_design_partners_year1": 50,
+      "marketplace_creators_year1": 5000
+    }
+  },
+
+  "go_to_market": {
+    "vector_bottom_up": {
+      "thesis": "Founder-led growth. Ship something founders can use in 10 minutes. Win the developer.",
+      "channels": ["Product Hunt", "X / Twitter", "YouTube build-in-public", "Reddit (r/SaaS, r/IndieHackers)", "Hacker News"],
+      "signature_landing": "Type a mission, watch it execute, sign up when the company ships."
+    },
+    "vector_top_down": {
+      "thesis": "Forward-deployed engineering, modeled on Palantir 2008–2012.",
+      "channels": ["Executive briefings", "Industry events (World Economic Forum, Web Summit)", "Analyst relations (Gartner, Forrester)"],
+      "signature_design_partner_offer": "12-week transformation with 4 forward-deployed engineers embedded."
+    },
+    "vector_sideways": {
+      "thesis": "Distribution through ecosystems rather than direct sales.",
+      "channels": ["Cloud marketplaces (Vercel, Cloudflare, Supabase)", "Model platforms (OpenRouter, Together)", "SI partners", "Developer tooling communities"],
+      "signature_incentive": "Featured listings + 20% rev share."
+    },
+    "year_1_targets": { "individual_signups": 100000, "fortune_500_design_partners": 200, "marketplace_creators": 5000 }
+  },
+
+  "roadmap": {
+    "Q1-Q2-2025_FOUNDATION": {
+      "themes": ["Architecture", "Trust"],
+      "features_shipped": ["4 Moguls live: Intelligence, Capital, Growth, Studio", "Mission control v1", "Single-tenant deployment", "RBAC v1", "Memory v1 (company graph)"]
+    },
+    "Q3-Q4-2025_EXPANSION": {
+      "themes": ["Surface area", "Developer growth"],
+      "features_shipped": ["All 8 Moguls in production", "Marketplace open (Agent + Workflow)", "Mogul API + public SKDs", "University program", "Public roadmap portal"]
+    },
+    "Q1-Q2-2026_COMPOUND": {
+      "themes": ["Compounding moats", "Enterprise trust"],
+      "features_shipped": ["Full autonomous workflows", "200 Fortune 500 design partners", "5M users mark", "SOC 2 + ISO 27001", "FedRAMP Moderate start"]
+    },
+    "Q3-Q4-2026+_AUTONOMY": {
+      "themes": ["Autonomous companies shipped without human ops"],
+      "features_shipped": ["Auto-formation of new Moguls by mission", "Cross-company agent federation", "Regulated-industry Mogul packs (Legal, Healthcare, Banking)", "Open agent rating system"]
+    },
+    "north_star_metric": "Number of fully autonomous companies shipping product through MOGULS OS."
+  },
+
+  "tech_architecture": {
+    "client": ["Web app (React + bespoke obsidian design system)", "Native iOS / macOS for Control Room", "CLI for power users"],
+    "backend": {
+      "core_services": ["Mogul Orchestrator", "Agent Runtime", "Workflow Engine", "Memory Service", "KG Service", "Cost & Routing Service", "Audit Service"],
+      "languages": ["TypeScript (Node + Edge)", "Rust (hot path routing)", "Python (ML glue)"],
+      "architecture": "Event-sourced with CQRS; mission state is the source of truth."
+    },
+    "data": ["Postgres (primary)", "pgvector + Weaviate (vector memory)", "Neo4j / Memgraph (graph)", "S3-compatible object store (artifacts)", "Redis (queue + cache)"],
+    "protocols_supported": ["MCP", "A2A (agent-to-agent)", "OpenAI function calling", "Anthropic tool use", "REST + GraphQL for humans", "webhooks"],
+    "infra": ["Kubernetes (multi-region)", "Cloud-agnostic (AWS / GCP / Azure / on-prem for enterprise)", "Observability: OpenTelemetry + Grafana + Sentry"],
+    "perf_targets": { "p99_intent_to_first_plan_ms": 1500, "p99_execution_latency_ms": 30000, "uptime_pct": 99.95, "agents_concurrent_per_company": 5000 }
+  },
+
+  "data_models": {
+    "Mission": { "fields": ["id", "intent_text", "owner_user_id", "status", "created_at", "finished_at", "cost_usd", "outcome_summary"], "indices": ["status", "owner_user_id"] },
+    "Mogul": { "fields": ["id", "name", "type", "owner_user_id", "visibility", "teams[]"], "indices": ["owner_user_id", "type"] },
+    "Team": { "fields": ["id", "mogul_id", "name", "purpose", "agents[]"], "indices": ["mogul_id"] },
+    "Agent": { "fields": ["id", "team_id", "name", "specialty", "model_default", "tools[]", "permissions[]", "kpi_targets[]", "memory_pointer"], "indices": ["team_id", "specialty"] },
+    "Task": { "fields": ["id", "mission_id", "dag_id", "status", "assigned_agent_id", "cost_estimate_usd", "cost_actual_usd", "started_at", "finished_at", "result_hash"], "indices": ["mission_id", "status"] },
+    "WorkflowTemplate": { "fields": ["id", "name", "creator_user_id", "dag_json", "tags[]", "marketplace_status"], "indices": ["marketplace_status", "creator_user_id"] },
+    "KnowledgeNode": { "fields": ["id", "type", "label", "vector_ref", "graph_props", "privacy_zone", "created_at", "updated_at"], "indices": ["type", "privacy_zone"] },
+    "Approval": { "fields": ["id", "trigger", "requester_agent_id", "approver_role", "state", "created_at", "resolved_at"], "indices": ["state", "approver_role"] }
+  },
+
+  "api_surface": {
+    "rest_public": [
+      { "method": "POST", "path": "/v1/missions", "purpose": "Create and run a mission" },
+      { "method": "GET", "path": "/v1/missions/:id", "purpose": "Read mission state" },
+      { "method": "POST", "path": "/v1/missions/:id/cancel", "purpose": "Cancel a mission" },
+      { "method": "GET", "/v1/moguls", "purpose": "List Moguls" },
+      { "method": "POST", "/v1/moguls", "purpose": "Provision a Mogul" },
+      { "method": "GET", "/v1/agents/:id", "purpose": "Read agent state" },
+      { "method": "POST", "/v1/marketplace/listings", "purpose": "Publish to marketplace" }
+    ],
+    "graphql_admin": "Schema mirrors full data model for org admins.",
+    "webhooks": ["mission.completed", "approval.required", "cost.threshold.breached", "agent.error"],
+    "rate_limits": { "free": "60 req/min", "business": "1000 req/min", "enterprise": "negotiated" }
+  },
+
+  "ui_design_system": {
+    "name": "Obsidian Observatory",
+    "tagline_for_designers": "Cinematic obsidian-tech — premium gold-on-black mission control.",
+    "palette": {
+      "background": { "space_black": "#05060A", "nebula_indigo": "#1B1F3A", "graphite": "#1F222B" },
+      "primary": { "champagne_gold": "#D4AF6A", "rich_gold_deep": "#B08A3E" },
+      "supporting": { "cool_platinum": "#C7D4E0", "ivory_text": "#F2EEE6" },
+      "status": { "positive": "#5CCB8F", "warning": "#F4C16B", "critical": "#E26464", "info": "#7CB7E0" }
+    },
+    "typography": [
+      { "role": "headline_super", "stack": "Tight display sans, wide tracking (-2% letterspacing), caps" },
+      { "role": "headline", "stack": "Architectural sans, -1% letterspacing, mixed case" },
+      { "role": "data", "stack": "Mono for numerical figures" },
+      { "role": "body", "stack": "Clean neutral sans, +2% tracking" }
+    ],
+    "components": ["HexagonCard", "GoldPillChip", "OrbitalRing", "MetricGlassTile", "ThreadTerminal", "LiveLogStream", "KnowledgeGraphEdge"],
+    "iconography": "Faceted polygonal glyphs; no emoji, no rounded startup icons. Materials: brushed titanium, glass, gold",
+    "motion": {
+      "principles": ["Cinematic preserved duration", "Aurora glow on activation", "Filament draw-in for connections"],
+      "duration_ms_scale": { "micro": 120, "fast": 240, "deliberate": 520, "cinematic": 1200 }
+    },
+    "accessibility": { "contrast_minimum": "WCAG AA on all text", "focus_rings_platinum": true, "screen_reader_for_data_tiles": true }
+  },
+
+  "slide_deck_spec": {
+    "canvas": { "width_px": 1920, "height_px": 1080 },
+    "naming_pattern": "{NN}-{kebab-case}.html",
+    "slides": [
+      { "idx": 1, "label": "01 Cover", "asset": "01-cover.png", "title": "MOGULS OS", "tagline": "The Operating System for AI Companies. / Deploy an Entire AI Workforce.", "speaker_notes": "We're not here to pitch another AI tool. We're here to introduce a new category entirely. What you're looking at is MOGULS OS — the operating system for AI companies. Every company in the world will eventually run on this. The question is whether you're in the room when it happens." },
+      { "idx": 2, "label": "02 The Shift", "asset": "02-the-shift.png", "title": "The Shift", "speaker_notes": "For seventy years, companies hired people. Every department. Every role. Every salary. That model is over. We are living through the exact moment when companies stop hiring humans for repetitive knowledge work and start deploying AI employees. This is not a metaphor. This is infrastructure. The shift from human workforces to AI workforces is the defining platform opportunity of the next decade." },
+      { "idx": 3, "label": "03 Category Gap", "asset": "03-category.png", "title": "No Platform Owns the Company", "speaker_notes": "Look at the AI ecosystem today. ChatGPT, Claude, Cursor, GitHub, Jira, Slack, HubSpot, Notion, Docker, OpenRouter — thousands of incredible individual tools. But nobody built the company. Nobody built the infrastructure to manage, govern, collaborate, and deploy an entire AI organization. ChatGPT is not this. Anthropic is not this. OpenAI is not this. Everyone built a worker. Nobody built the workplace. That's the gap. That's the category." },
+      { "idx": 4, "label": "04 MOGULS OS", "asset": "04-moguls-os.png", "title": "MOGULS OS — The Operating System", "speaker_notes": "MOGULS OS is the operating system for AI companies. Not an AI tool. Not an agent framework. Not a chatbot. An operating system. The same way Windows gave every software a common infrastructure to run on, MOGULS OS gives every AI company — or any company deploying AI — a sovereign organizational layer. Eight autonomous departments. Forty-eight specialized teams. Three hundred and eighty-four AI agents. One command center. One company." },
+      { "idx": 5, "label": "05 Eight Moguls", "asset": "05-platform.png", "title": "Eight Moguls. One Company.", "speaker_notes": "The company inside the software consists of eight sovereign departments we call Moguls. Intelligence. Capital. Growth. Studio. Venture. Innovation. Knowledge. Universe. Each Mogul is not a dashboard. Each Mogul is a full operating system. Clicking Growth Mogul should feel like opening HubSpot. Clicking Venture Mogul should feel like opening GitHub and Cursor. Clicking Studio Mogul should feel like opening Figma and Adobe Creative Cloud simultaneously. These are not menus. They are autonomous business units." },
+      { "idx": 6, "label": "06 Anatomy of a Mogul", "asset": "06-mogul-architecture.png", "title": "Anatomy of a Mogul", "speaker_notes": "Every Mogul is recursive and composable. At the top is the Mogul — the department. Below it are Teams — groups of specialized agents that own a domain. Below Teams are the Agents — individual AI specialists with memory, tools, permissions, and performance history. The architecture is fractal. You can add a new Mogul, a new Team, or a new Agent without touching the rest of the system. This composability is the engineering foundation that makes MOGULS OS extensible to any company, any size, any industry." },
+      { "idx": 7, "label": "07 Universe Mogul", "asset": "07-universe-mogul.png", "title": "Universe Mogul — Everything Connected", "speaker_notes": "The Universe Mogul is mission control for every model, every agent, and every infrastructure connection. Claude. Codex. Cursor. Gemini. DeepSeek. Grok. Kimi. Ollama. OpenRouter. GitHub. Docker. Supabase. Vercel. Cloudflare. Every AI surface, every cloud primitive, every developer tool — connected through a single sovereign routing layer. The models become commodities. The routing layer, the memory layer, and the governance layer become the moat. Universe Mogul owns all of that." },
+      { "idx": 8, "label": "08 Control Room", "asset": "08-control-room.png", "title": "The Control Room", "speaker_notes": "The dashboard feels like NASA Mission Control. Real-time agents. Live execution logs. Active repositories. Terminal access. Deployment status. Model routing decisions. Cost per hour. Approval queues. Memory utilization. Everything your company is doing right now, visible in a single sovereign command interface. Founders don't manage employees anymore. They manage missions. And the Control Room is where every mission lives." },
+      { "idx": 9, "label": "09 Hierarchy of Execution", "asset": "09-agent-hierarchy.png", "title": "The Hierarchy of Execution", "speaker_notes": "One mission can touch 384 agents in under a second. The hierarchy is unambiguous. A founder writes a Mission — strategic intent. That Mission cascades to eight Moguls — departments. Each Mogul routes to six Teams — groups of agents. Each Team activates eight Agents — specialist AI employees. Each Agent invokes tools and models. Execution realized. From human intent to deployed outcome in a single chain. This is the runtime of an autonomous company." },
+      { "idx": 10, "label": "10 One Command Eight Departments", "asset": "10-workflow.png", "title": "One Command. Eight Departments.", "speaker_notes": "A founder types two words: \"Build an AI startup.\" That's it. Then intelligence begins researching the market. Capital models the unit economics. Studio designs the brand. Venture ships the engineering. Growth drafts the launch. Knowledge writes the docs. Innovation schedules experiments. Universe routes the right models to the right agents. This is what deployment looks like inside an operating system for AI companies. It is not a workflow. It is a launchpad." },
+      { "idx": 11, "label": "11 14-Minute Deployment", "asset": "11-deployment.png", "title": "From Mission to Deployment in 14 Minutes", "speaker_notes": "Watch what happens when a founder commands the system at 8:02 PM. By 8:02:14 — tasks decomposed. 8:03:31 — engineering activated. 8:05:08 — design complete. 8:07:42 — growth ready. 8:10:19 — forecast built. 8:13:00 — tests passed. 8:14:22 — shipped. The founder slept. The company shipped. This is the runtime cadence of an autonomous business. It's not theoretical. It runs in production today." },
+      { "idx": 12, "label": "12 Moat", "asset": "12-moat.png", "title": "The Moat Is the Operating System", "speaker_notes": "The moat is not the models. Models commoditize. Open source commoditizes them faster. The moat is the operating system. Organizational memory. Agent collaboration graphs. Execution history. Workflow intelligence. Team orchestration. Knowledge graph. Governance. Enterprise permissions. Cost optimization. Performance scoring. Every minute your company runs on MOGULS OS, the system compounds. The longer you run on it, the more impossible it becomes to leave. Models commoditize. Organizations compound." },
+      { "idx": 13, "label": "13 TAM SAM SOM", "asset": "13-tam.png", "title": "Every Company Is Becoming an AI Company", "speaker_notes": "Every company on Earth is becoming an AI company. Every solo founder, every agency, every SaaS, every marketing firm, every consultancy, every law firm, every healthcare organization, every bank, every government. Our total addressable market is every knowledge business — two hundred and thirty four trillion dollars of global economic activity. Our serviceable market is eighteen trillion dollars of AI-native and digital-first enterprises today. Our serviceable obtainable is one and a half trillion — the founders and agencies who will adopt MOGULS OS in the first 24 months. This is the market of an operating system." },
+      { "idx": 14, "label": "14 Business Model", "asset": "14-business-model.png", "title": "Six Layers of Revenue", "speaker_notes": "Six layers of revenue compounding into a single moat. Individual — ninety nine dollars a month for solo founders. Professional — four ninety nine for power users. Business — twenty four hundred a month for companies. Enterprise — fifty thousand plus per year for Fortune 500. Marketplace — thirty percent take rate on the agents, workflows, departments, and skills that creators build on top of MOGULS OS. Inflow — paid deployments and featured listings. This isn't one business. It's a complete commercial operating system stacked on top of the platform itself." },
+      { "idx": 15, "label": "15 GTM", "asset": "15-go-to-market.png", "title": "Go-to-Market — Bottom Up, Top Down, Sideways", "speaker_notes": "Land with developers. Expand with enterprises. Compound with infrastructure. Bottom up — fifty thousand solo founders and indie agencies in year one, the same wedge that built Vercel and Linear. Top down — two hundred Fortune 500 design partners targeted through forward-deployed teams, the way Palantir won government. Sideways — system integrators, cloud marketplaces including Vercel and Cloudflare and Supabase, model platforms including OpenRouter and Together. Three growth vectors firing simultaneously, each compounding the other." },
+      { "idx": 16, "label": "16 Competitive Landscape", "asset": "16-competitive-landscape.png", "title": "We Sit Above Them All", "speaker_notes": "ChatGPT. Claude. Cursor. Copilot. Slack. HubSpot. Notion. ClickUp. GitHub. Jira. Linear. LangGraph. CrewAI. AutoGen. Zapier. n8n. We orchestrate all of them. Every one of those tools is a component. None of them is the operating system. MOGULS OS is the layer above — the platform those tools run inside. We are not competing with the agent builders. We are the system that turns their agents into a company." },
+      { "idx": 17, "label": "17 Roadmap", "asset": "17-roadmap.png", "title": "Roadmap to Autonomous Companies", "speaker_notes": "Twenty four months from operating system to autonomous company. Year one — Foundation. Four Moguls live. Intelligence, Capital, Growth, Studio. We prove the architecture. Year one Expansion — all eight Moguls in production. Marketplace opens. Fifty thousand developers. Year two Compound — full autonomous workflows. Two hundred enterprise design partners. Five million users. Year two Autonomy — fully autonomous companies shipping product without human operations. This is not a roadmap to a feature. This is a roadmap to the inevitable." },
+      { "idx": 18, "label": "18 Traction Vision", "asset": "18-traction-vision.png", "title": "Traction Vision", "speaker_notes": "Eighteen months from today. One point two million developers on the platform. All eight Moguls in production. Seventy two million dollars of annualized revenue. One hundred and twenty Fortune 500 design partners. From zero to category leader. The same trajectory as Vercel, as Stripe, as Linear — but compounding across all six revenue layers simultaneously. We are building the platform every AI company runs on. The numbers above are the floor, not the ceiling." },
+      { "idx": 19, "label": "19 Billion-Dollar Vision", "asset": "19-billion-dollar-vision.png", "title": "The Billion-Dollar Vision", "speaker_notes": "Every AI company runs on MOGULS. Every knowledge company deploys a workforce through MOGULS. MOGULS becomes the standard layer above every model and every tool. MOGULS is to AI companies what Windows was to PCs. This is not a billion-dollar company. This is a trillion-dollar category. Built once. Runs forever. Defended by organizational memory that compounds with every mission executed. We are not building a startup. We are building the operating system of the autonomous economy." },
+      { "idx": 20, "label": "20 The Team", "asset": "20-team.png", "title": "The Team", "speaker_notes": "Four founders. Distributed systems at scale on one side. Agent orchestration and inference infrastructure on another. Product design at the highest level on another. Enterprise growth across three AI companies on the fourth. We have shipped the systems behind large autonomous organizations before. We are not pitching a startup. We are building the operating system every AI company will run on. The team in this picture is the team that wins this category." },
+      { "idx": 21, "label": "21 The Ask", "asset": "21-ask.png", "title": "The Ask — Series A", "speaker_notes": "Series A. Fifty million dollars. To take MOGULS OS from operating system to default infrastructure for AI companies. Engineering — eighty engineers across orchestration, models, and platform infrastructure. Marketplace — the creators and developers building agents, workflows, departments, and skills on top. Enterprise — two hundred Fortune 500 design partners through forward-deployed teams. This is a conviction check. Fifty million to own the OS layer of the AI economy." },
+      { "idx": 22, "label": "22 Finale", "asset": "22-finale.png", "title": "Thank You", "speaker_notes": "MOGULS OS. The operating system for AI companies. Deploy an entire AI workforce. Eight autonomous departments. Forty eight teams. Three hundred and eighty four agents. One command center. One sovereign platform. One inevitable category. Thank you." }
+    ]
+  },
+
+  "competitive_landscape": {
+    "axis": "MOGULS OS is the orchestration layer above every tool listed. None compete with us directly; we sit on top.",
+    "buckets": [
+      { "bucket": "Model providers", "names": ["OpenAI", "Anthropic", "Google Gemini", "xAI Grok", "DeepSeek", "Moonshot Kimi"], "positioning": "Upstream — MOGULS routes to them via Universe Mogul." },
+      { "bucket": "Agent frameworks", "names": ["LangGraph", "CrewAI", "AutoGen", "OpenAI Agents SDK"], "positioning": "Horizontal — MOGULS is the corporate runtime their agents run inside." },
+      { "bucket": "Developer tools", "names": ["GitHub Copilot", "Cursor", "Windsurf"], "positioning": "Engineering tools — MOGULS Venture consumes them." },
+      { "bucket": "Workflow & data", "names": ["Zapier", "Make", "n8n", "Airflow"], "positioning": "Glue — MOGULS abstracts and replaces them with agent-aware primitives." },
+      { "bucket": "Vertical SaaS", "names": ["HubSpot", "Slack", "Notion", "ClickUp", "Linear", "Jira"], "positioning": "Department-of-one — MOGULS exposes them as Moguls, then makes them agent-native." },
+      { "bucket": "Vendor risk", "names": ["A 2025-era AI-in-a-box startup emerges"], "positioning": "If a competitor emerges, MOGULS compounds via org memory; they will be the new Zapier." }
+    ]
+  },
+
+  "market_sizing": {
+    "TAM": { "value_usd_t": 234, "definition": "Every knowledge business on Earth — global economic activity where agents could perform median-rung tasks." },
+    "SAM": { "value_usd_t": 18.2, "definition": "AI-native companies and digital-first enterprises that would adopt an operating system layer inside 36 months." },
+    "SOM": { "value_usd_t": 1.4, "definition": "Initial wedge: 8M solo founders + agencies; near-term revenue-subset." },
+    "methodology_notes": [
+      "Bottom-up SAM built from 60,000 AI-native companies × $300K annual ACV ceiling.",
+      "Bottom-up SOM built from 8M founders × $1,800 annual average revenue capture potential.",
+      "Cross-checked against IDC, Gartner, and OECD knowledge-worker wages."
+    ]
+  },
+
+  "risks_and_mitigations": [
+    { "risk": "Model providers commoditize and bypass MOGULS", "severity": "medium", "mitigation": "Models commoditize anyway; the moat (org memory + governance) does not depend on model exclusivity." },
+    { "risk": "OpenAI / Anthropic ship their own orchestration layer", "severity": "high", "mitigation": "Multi-vendor Universe Mogul is defensible; we are vendor-agnostic and already open to their tooling." },
+    { "risk": "Enterprise adoption slower than expected", "severity": "medium", "mitigation": "Bottom-up creator and agency revenue neutralizes slow enterprise cycle." },
+    { "risk": "Hallucination / compliance incidents in agent decisions", "severity": "high", "mitigation": "Default-deny approvals for regulated actions, deterministic audit log, optional human-in-the-loop." },
+    { "risk": "Compute cost blows out as workers multiply", "severity": "medium", "mitigation": "Cost-aware routing, local-model fallback, per-mission cost caps, fair-share attribution." },
+    { "risk": "Creator marketplace quality risk", "severity": "medium", "mitigation": "Vetting pipeline + quality scoring + community review." }
+  ],
+
+  "investor_ask": {
+    "round": "Series A",
+    "amount_usd": 50000000,
+    "lead_check_targets_usd": [20000000, 30000000],
+    "post_money_target_usd_m": 250,
+    "use_of_funds_pct": { "engineering": 60, "marketplace_creators_growth": 20, "enterprise_design_partners_and_GTM": 20 },
+    "use_of_funds_detail": {
+      "engineering_headcount": 80,
+      "engineering_focus": ["Orchestration runtime", "Universe Mogul routing", "Workflow engine", "Memory & KG", "Enterprise security"],
+      "marketplace_initiatives": ["Featured listing program", "Creator residency", "Founders' Marketplace Fund"],
+      "gtm_initiatives": ["Forward-deployed enterprise teams", "Fortune 500 design partner onboarding", "Analyst relations program"]
+    },
+    "milestones_funded": ["8 Moguls in production", "1M developers", "200 enterprise design partners", "$50M ARR run-rate", "SOC 2 + ISO 27001"]
+  },
+
+  "team_spec": {
+    "founders": [
+      { "role": "FOUNDER / CEO", "credentials": "Previously founded and led an acquired company; builder of distributed systems at scale." },
+      { "role": "FOUNDER / CTO", "credentials": "Built the agent orchestration platform at a prior AI infra company; ex-staff engineer on inference infrastructure." },
+      { "role": "FOUNDER / CPO", "credentials": "Designed AI products at a household-name consumer company; owns the visual language of Moguls." },
+      { "role": "FOUNDER / CRO", "credentials": "Led growth at three enterprise AI companies; ex-Palantir forward-deployed engineer." }
+    ],
+    "first_15_hires": ["Founding Designer", "Head of Mogul Runtime", "Head of Memory/KG", "Head of Marketplace", "Forward-Deployed Lead #1", "Forward-Deployed Lead #2", "Founding AE", "Founding PMM", "Founding GRC", "Founding SRE", "Founding Designer #2", "Founding Eng — Universe Mogul", "Founding Eng — Workflow Engine", "Founding Eng — Memory", "Founding Eng — Security"],
+    "advisor_targets": ["Founder of a multi-agent infra co.", "Ex-Palantir executive", "Series-B+ SaaS founder", "Top-tier VC partner"]
+  },
+
+  "kpi_tree": {
+    "north_star": "Autonomous companies actively shipping through MOGULS OS.",
+    "leading_indicators": [
+      "Missions launched per week",
+      "Activation: % of founders who launch ≥ 1 mission in 7 days",
+      "Marketplace GMV annualized",
+      "Enterprise design-partner active roster",
+      "Knowledge graph nodes added per day"
+    ],
+    "operational_metrics": [
+      "p99 intent-to-first-plan latency",
+      "Exec/minute",
+      "Cost per mission",
+      "Approval cycle time",
+      "Agent uptime",
+      "Approval exception rate"
+    ],
+    "efficiency_metrics": [
+      "CAC payback (months)",
+      "Net dollar retention",
+      "Gross margin (target: 78%+ by year 3)",
+      "Burn multiple (target: < 1.5x by year 2)"
+    ]
+  },
+
+  "non_functional_requirements": {
+    "performance": { "intent_to_plan_ms_p99": 1500, "execution_step_ms_p99": 30000, "agent_concurrency": 5000 },
+    "availability": { "uptime_pct": 99.95, "regional_failover": true },
+    "scalability": { "concurrent_companies_per_cluster": 1000, "agents_per_company_max": 100000 },
+    "durability": { "memory_replication_factor": 3, "rto_minutes": 30, "rpo_minutes": 5 },
+    "accessibility": ["WCAG 2.2 AA across web clients", "Screen reader support for data tiles", "Color-blind safe status palette"],
+    "i18n_languages_targeted": ["en-US", "zh-CN", "ja-JP", "de-DE", "fr-FR", "es-ES"]
+  },
+
+  "dependencies": {
+    "third_party_critical": [
+      { "name": "Anthropic Claude API", "purpose": "Default inference for many text agents", "fallback": "OpenAI / open-source local models" },
+      { "name": "OpenAI API", "purpose": "Default inference for code agents", "fallback": "Anthropic / DeepSeek / local" },
+      { "name": "pgvector / Weaviate", "purpose": "Vector store for memory" },
+      { "name": "Neo4j / Memgraph", "purpose": "Graph store for KG" },
+      { "name": "Stripe / Plaid", "purpose": "Banking and payment integrations for Capital Mogul" },
+      { "name": "Vercel / Cloudflare / Supabase", "purpose": "Cloud primitives exposed via Universe Mogul" }
+    ],
+    "partner_critical": ["OpenRouter (model aggregation)", "Together (model hosting)", "Cloudflare for Workers", "Vercel for Marketplace distribution"],
+    "foundational_research_inputs": ["MCP protocol specification", "A2A protocol drafts", "Major LLM evals"]
+  },
+
+  "open_questions_for_investors": [
+    "Lead placement preference — Tier-1 lead round vs diversified syndicate?",
+    "Geographic equity preference (US-led vs global)?",
+    "Open-source-strategy overlap (do we open-source Universe Mogul SDK)?",
+    "Forward-deployed team economic model — billable per partner or absorbed in OPEX?"
+  ],
+
+  "developer_experience": {
+    "create_a_mogul_api_example": "POST /v1/moguls body={name:'Brand', type:'STUDIO', teams:[{name:'Identity', agents:[{name:'Logo Alchemist'}]}]}",
+    "trigger_a_mission_curl_example": "curl -X POST /v1/missions -d '{\"intent\":\"Onboard a new investor\", \"moguls\":[\"GROWTH\",\"KNOWLEDGE\"]}'",
+    "agent_skill_format": "JSON manifest with name, version, inputs, outputs, side-effects, costs.",
+    "sdk_languages": ["TypeScript", "Python", "Go"],
+    "playground": "Web playground at play.moguls.os with example missions and live execution traces."
+  },
+
+  "growth_loops": [
+    { "name": "Mission Sharing", "mechanism": "Every shipped mission can be exported as a public URL; viral coefficient on PR moments." },
+    { "name": "Marketplace Flywheel", "mechanism": "More creators → more agents → more founders → more creators." },
+    { "name": "Enterprise Reference Cascade", "mechanism": "One Fortune 500 design partner creates 4 more via division-level adoption." },
+    { "name": "Universe Network Effect", "mechanism": "Every new integration increases the value of the platform quadratically." }
+  ],
+
+  "compliance_checklist": [
+    "GDPR data residency",
+    "CCPA opt-out flows",
+    "EU AI Act Article-14 transparency disclosures",
+    "SOC 2 Type II (target: Q4 2026)",
+    "ISO 27001 (target: Q4 2026)",
+    "HIPAA bundle add-on (Enterprise tier)",
+    "FedRAMP Moderate (Enterprise + US public sector)"
+  ],
+
+  "north_star_narrative_one_paragraph": "MOGULS OS is the operating system for AI companies. It replaces a fragmented sprawl of disconnected tools — ChatGPT, Claude, Cursor, GitHub, HubSpot, Slack — with a single sovereign platform on which every AI employee lives. Eight autonomous departments called Moguls — Intelligence, Capital, Growth, Studio, Venture, Innovation, Knowledge, Universe — contain forty-eight teams and three hundred and eighty-four specialized agents. A founder's mission cascades through this hierarchy in seconds, deploying a company in fourteen minutes. The moat is not the models; it is the operating system — org memory, agent collaboration graphs, execution history, workflow intelligence, governance. This is a trillion-dollar category. Built once. Runs forever."
+}

@@ -1,0 +1,31 @@
+id: griot-editorial-director
+name: Editorial Director
+ownerMogul: griot
+team: Editorial
+purpose: Creates and reviews content in the approved company voice
+type: communicator
+skills:
+  - structured_reasoning
+  - evidence_handling
+allowedModels:
+  - auto
+allowedTools:
+  - moguls-internal
+dataClassifications:
+  - public
+  - internal
+permissions:
+  - brand.read
+  - content.write.draft
+costLimitUsdPerRun: 2
+approvalRequiredFor:
+  - production_deploy
+  - external_publish
+  - financial_transfer
+  - data_deletion
+memoryScope: company
+kpis:
+  - verified_outcome_rate
+  - cost_per_successful_run
+metadata:
+  status: active

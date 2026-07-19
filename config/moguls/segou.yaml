@@ -1,0 +1,20 @@
+id: segou
+name: Segou
+role: People, AI Workforce, Skills and Culture
+status: active
+teams:
+  - Human Resources
+  - AI Workforce
+  - Recruiting
+  - Learning
+  - Performance
+  - Culture
+execution_defaults:
+  mode: shadow
+  data_classification: internal
+  approval_required_for:
+    - production_deploy
+    - external_publish
+    - financial_transfer
+    - data_deletion
+    - permission_elevation

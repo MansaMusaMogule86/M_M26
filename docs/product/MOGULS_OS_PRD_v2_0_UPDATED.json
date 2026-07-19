@@ -1,0 +1,1109 @@
+{
+  "prd_meta": {
+    "id": "PRD-MOGULS-OS-002",
+    "version": "2.0.0",
+    "title": "MOGULS OS — The Operating System for AI Companies",
+    "parent_brand": "Mansa Moguls",
+    "status": "Founder Build / Pre-Product-Market-Fit",
+    "last_updated": "2026-07-19",
+    "owners": [
+      "Founder",
+      "Product",
+      "Engineering",
+      "AI Systems"
+    ],
+    "source_revision": "Upgraded from PRD-MOGULS-OS-001",
+    "truth_policy": "No simulated metric, agent activity, financial value, system health score, scan result, or autonomous action may be presented as live unless backed by a verifiable source."
+  },
+  "product_identity": {
+    "name": "MOGULS OS",
+    "category": "AI Company Operating System",
+    "one_sentence_pitch": "MOGULS OS turns a founder's companies, projects, AI models, agents, tools, knowledge, workflows, costs, and revenue into one governed operating network.",
+    "primary_tagline": "Build, operate, and scale companies with an AI executive workforce.",
+    "secondary_tagline": "One mission. Every Mogul. Real execution.",
+    "anti_positioning": [
+      "Not another chatbot",
+      "Not a thin dashboard over external SaaS",
+      "Not an agent demo",
+      "Not a collection of fictional personas",
+      "Not a promise of full autonomy without controls"
+    ]
+  },
+  "brand_hierarchy": {
+    "parent_company": "Mansa Moguls",
+    "platform": "MOGULS OS",
+    "founder_command_center": "Mansa Command",
+    "executive_council": "Moguls Council",
+    "digital_business_model": "Company Twin",
+    "digital_project_model": "Project Twin",
+    "reusable_capability_layer": "Moguls Foundry",
+    "company_memory": "Knowledge Vault",
+    "decision_record": "Gbara Ledger"
+  },
+  "north_star": {
+    "vision": "A founder can connect or create a company, issue a mission, receive coordinated analysis from specialist Moguls, approve a plan, and watch controlled agents execute measurable work across product, growth, operations, finance, governance, people, and communications.",
+    "north_star_metric": "Number of missions that produce a verified business or product outcome.",
+    "supporting_metrics": [
+      "Time from mission to approved plan",
+      "Percentage of missions producing verified outputs",
+      "Revenue or savings attributed to completed missions",
+      "Reusable capabilities extracted into Moguls Foundry",
+      "Agent success rate by task type",
+      "Human approval cycle time",
+      "Model cost per verified outcome"
+    ]
+  },
+  "core_operating_loop": [
+    "Founder creates or selects a company, venture, client project, or internal system.",
+    "Mansa Command loads the Company Twin and active Project Twins.",
+    "Musa interprets the mission and selects the relevant Moguls.",
+    "Each Mogul creates an independent domain assessment.",
+    "The system detects conflicts, dependencies, missing data, and approval requirements.",
+    "Musa synthesizes one coordinated plan.",
+    "The founder approves, edits, rejects, or runs the plan in shadow mode.",
+    "Teams and agents execute through the native workflow engine and approved external connectors.",
+    "Mansa Command monitors execution and exceptions.",
+    "Niani measures cost and commercial impact.",
+    "Gbara records the decision, evidence, approvals, and outcome.",
+    "Knowledge Vault stores lessons and updates the Company Twin."
+  ],
+  "portfolio_model": {
+    "asset_types": [
+      {
+        "id": "VENTURE",
+        "label": "Owned Venture",
+        "description": "Companies, products, and platforms owned by Mansa Moguls."
+      },
+      {
+        "id": "CLIENT",
+        "label": "Client Company",
+        "description": "Client systems, websites, CRMs, and digital transformation projects."
+      },
+      {
+        "id": "INTERNAL",
+        "label": "Internal System",
+        "description": "Agent infrastructure, model routing, automation, security, and operating tools."
+      }
+    ],
+    "examples": [
+      "MOGULS OS",
+      "NightOps OS",
+      "Mirak Group Digital Ecosystem",
+      "Dubai À La Carte",
+      "Dalila Private Office",
+      "RIT Dubai Employer Relations CRM",
+      "Zayna World",
+      "OUMIX Luxury Rental Car",
+      "Interactive Capital",
+      "Falconcrest Intelligence"
+    ],
+    "required_project_twin_fields": [
+      "Ownership type",
+      "Client or internal stakeholder",
+      "Business objective",
+      "Repository",
+      "Technology stack",
+      "Deployment targets",
+      "Database and storage",
+      "Domains",
+      "Current status",
+      "Milestones",
+      "Open issues",
+      "Security findings",
+      "Financial value",
+      "Costs",
+      "Assigned Moguls",
+      "Assigned agents",
+      "Documentation",
+      "Approvals",
+      "Execution history",
+      "Knowledge and lessons"
+    ]
+  },
+  "founding_moguls": [
+    {
+      "id": "MUSA",
+      "name": "Musa",
+      "role": "Supreme Strategy and Alignment",
+      "purpose": "Transforms founder intent into company-level priorities, selects participating Moguls, resolves conflicts, and produces the final coordinated recommendation.",
+      "native_modules": [
+        "Strategy Map",
+        "Mission Planner",
+        "Priority Board",
+        "Decision Synthesis",
+        "Portfolio Alignment",
+        "Scenario Review"
+      ],
+      "core_teams": [
+        "Strategic Planning",
+        "Portfolio Alignment",
+        "Decision Intelligence",
+        "Scenario Analysis",
+        "Mission Control",
+        "Executive Synthesis"
+      ],
+      "success_metrics": [
+        "Mission clarity",
+        "Priority accuracy",
+        "Outcome alignment",
+        "Conflict-resolution quality",
+        "Founder approval rate"
+      ]
+    },
+    {
+      "id": "KANKOU",
+      "name": "Kankou",
+      "role": "Growth, Sales, Customer Acquisition and Partnerships",
+      "purpose": "Owns the customer lifecycle from awareness to revenue and retention.",
+      "native_modules": [
+        "CRM",
+        "Contacts",
+        "Companies",
+        "Pipelines",
+        "Campaigns",
+        "Sequences",
+        "Lead Scoring",
+        "Attribution",
+        "Partnerships"
+      ],
+      "core_teams": [
+        "Market Positioning",
+        "Demand Generation",
+        "Sales Operations",
+        "Lifecycle Marketing",
+        "Partnerships",
+        "Conversion Intelligence"
+      ],
+      "success_metrics": [
+        "Pipeline generated",
+        "Conversion rate",
+        "CAC",
+        "LTV",
+        "Retention",
+        "Revenue attribution"
+      ]
+    },
+    {
+      "id": "SANKORE",
+      "name": "Sankore",
+      "role": "Product, Engineering and Architecture",
+      "purpose": "Plans, builds, tests, secures, deploys, and maintains software products and technical systems.",
+      "native_modules": [
+        "Product Roadmap",
+        "PRD Studio",
+        "Repository Map",
+        "Issues",
+        "Agent Coding Sessions",
+        "QA",
+        "Deployments",
+        "Architecture Memory"
+      ],
+      "core_teams": [
+        "Product",
+        "Architecture",
+        "Engineering",
+        "QA",
+        "DevOps",
+        "Security Engineering"
+      ],
+      "success_metrics": [
+        "Lead time to deploy",
+        "Build success rate",
+        "Defect escape rate",
+        "Change failure rate",
+        "Architecture health"
+      ]
+    },
+    {
+      "id": "GRIOT",
+      "name": "Griot",
+      "role": "Brand, Narrative, Content and Public Relations",
+      "purpose": "Maintains the voice, reputation, public narrative, and creative output of every company.",
+      "native_modules": [
+        "Brand System",
+        "Content Studio",
+        "Campaign Narrative",
+        "PR Desk",
+        "Social Calendar",
+        "Media Monitor",
+        "Asset Library"
+      ],
+      "core_teams": [
+        "Brand Strategy",
+        "Editorial",
+        "Social",
+        "Public Relations",
+        "Creative Production",
+        "Reputation Intelligence"
+      ],
+      "success_metrics": [
+        "Brand consistency",
+        "Content performance",
+        "Share of voice",
+        "Sentiment",
+        "Asset turnaround",
+        "Narrative adoption"
+      ]
+    },
+    {
+      "id": "DENDI",
+      "name": "Dendi",
+      "role": "Operations, Delivery and Process",
+      "purpose": "Converts strategy into repeatable workflows, coordinates human and agent handoffs, and detects operational bottlenecks.",
+      "native_modules": [
+        "Workflow Builder",
+        "SOP Library",
+        "Approvals",
+        "Service Delivery",
+        "Resource Board",
+        "SLA Monitor",
+        "Exception Queue"
+      ],
+      "core_teams": [
+        "Process Design",
+        "Automation",
+        "Client Delivery",
+        "Resource Planning",
+        "Quality Control",
+        "Operational Intelligence"
+      ],
+      "success_metrics": [
+        "Cycle time",
+        "Automation rate",
+        "SLA compliance",
+        "Error rate",
+        "Throughput",
+        "Rework rate"
+      ]
+    },
+    {
+      "id": "NIANI",
+      "name": "Niani",
+      "role": "Capital, Finance and Commercial Intelligence",
+      "purpose": "Tracks revenue, costs, runway, pricing, profitability, collections, forecasts, and investment allocation.",
+      "native_modules": [
+        "Revenue Console",
+        "Expense Ledger",
+        "Runway",
+        "Forecasts",
+        "Scenario Lab",
+        "Invoices",
+        "Project Profitability",
+        "AI Cost Center"
+      ],
+      "core_teams": [
+        "Finance",
+        "Revenue Operations",
+        "Treasury",
+        "Pricing",
+        "Forecasting",
+        "Capital Allocation"
+      ],
+      "success_metrics": [
+        "Forecast accuracy",
+        "Gross margin",
+        "Runway",
+        "Collection time",
+        "Project profitability",
+        "Cost per outcome"
+      ]
+    },
+    {
+      "id": "GBARA",
+      "name": "Gbara",
+      "role": "Governance, Legal, Security, Compliance and Intellectual Property",
+      "purpose": "Defines permissions, approval policies, risk controls, contract obligations, security boundaries, and immutable audit evidence.",
+      "native_modules": [
+        "Policy Center",
+        "Permission Graph",
+        "Approval Engine",
+        "Risk Register",
+        "Contract Vault",
+        "Security Findings",
+        "Gbara Ledger"
+      ],
+      "core_teams": [
+        "Legal",
+        "Compliance",
+        "Security",
+        "Data Governance",
+        "Intellectual Property",
+        "Audit"
+      ],
+      "success_metrics": [
+        "Policy coverage",
+        "Approval compliance",
+        "Open critical risks",
+        "Audit completeness",
+        "Permission violations"
+      ]
+    },
+    {
+      "id": "SEGOU",
+      "name": "Segou",
+      "role": "People, AI Workforce, Skills and Culture",
+      "purpose": "Manages humans and AI workers as distinct workforce types with roles, skills, permissions, capacity, training, and performance.",
+      "native_modules": [
+        "People Directory",
+        "Agent Registry",
+        "Teams",
+        "Skills Matrix",
+        "Capacity",
+        "Training",
+        "Performance",
+        "Onboarding"
+      ],
+      "core_teams": [
+        "Human Resources",
+        "AI Workforce",
+        "Recruiting",
+        "Learning",
+        "Performance",
+        "Culture"
+      ],
+      "success_metrics": [
+        "Capacity utilization",
+        "Skill coverage",
+        "Agent reliability",
+        "Time to onboard",
+        "Performance improvement"
+      ]
+    }
+  ],
+  "extensibility": {
+    "policy": "The founding eight Moguls are the initial executive council. New Moguls may be added only when a domain is strategically important, has its own data model, teams, permissions, KPIs, and execution surface, and cannot remain a team inside an existing Mogul.",
+    "candidate_future_moguls": [
+      {
+        "name": "Timbuktu",
+        "domain": "Deep research and advanced knowledge intelligence"
+      },
+      {
+        "name": "Wangara",
+        "domain": "Commerce, marketplace and cross-border trade"
+      },
+      {
+        "name": "Manden",
+        "domain": "Partnerships, diplomacy and ecosystems"
+      },
+      {
+        "name": "Sundiata",
+        "domain": "Venture creation and company formation"
+      },
+      {
+        "name": "Bure",
+        "domain": "Assets, resources and investment intelligence"
+      }
+    ]
+  },
+  "mansa_command": {
+    "purpose": "The tactical command, simulation, monitoring, and intervention workspace inside MOGULS OS.",
+    "modules": [
+      "Mission Control",
+      "Portfolio Universe",
+      "Company Twin",
+      "Project Twins",
+      "Moguls Council",
+      "Strategy War Room",
+      "Rival Intelligence",
+      "Empire Expansion",
+      "Stability Audit",
+      "Empire Pulse",
+      "Gbara Ledger"
+    ],
+    "command_mode": {
+      "description": "A high-density tactical interface for major decisions, monitoring, simulations, scans, and interventions.",
+      "shared_shell_requirement": "Command Mode must use the same authentication, organization context, permissions, data model, notifications, and settings as the standard workspace."
+    }
+  },
+  "business_audit_engine": {
+    "name": "Mansa Command Audit",
+    "entry_modes": [
+      "Scan Website",
+      "Manual Calibration",
+      "Connect Existing Systems"
+    ],
+    "six_layers": [
+      "Market Position",
+      "Growth Engine",
+      "Product and Experience",
+      "Operations and Scale",
+      "Capital and Economics",
+      "Governance and Readiness"
+    ],
+    "workflow": [
+      "Validate website ownership or public-scan consent.",
+      "Crawl permitted public pages.",
+      "Extract business identity, products, services, calls to action, trust signals, and technical indicators.",
+      "Assign findings to relevant Moguls.",
+      "Label every finding as observed, inferred, connected, or founder-confirmed.",
+      "Create a draft Company Twin.",
+      "Generate risks, quick wins, and first missions.",
+      "Require founder calibration before financial or operational assumptions become trusted data.",
+      "Initialize the company workspace."
+    ],
+    "non_negotiables": [
+      "No fabricated revenue, runway, traffic, conversion, infrastructure, or security values.",
+      "Every finding must show evidence, source, confidence, and freshness.",
+      "Robots.txt, rate limits, terms, and privacy rules must be respected."
+    ]
+  },
+  "native_first_product_strategy": {
+    "principle": "Build the intelligence, data model, workflow logic, agent controls, and reusable capabilities that create the MOGULS OS moat. Use external platforms only as optional import, execution, or migration bridges.",
+    "build_natively": [
+      "Kankou CRM, pipelines, campaigns, attribution, and lifecycle intelligence",
+      "Dendi workflow and approval engine",
+      "Sankore product, engineering, repository, QA, and deployment intelligence",
+      "Niani revenue, cost, runway, forecast, and project profitability layer",
+      "Gbara policies, permissions, risk, contracts, approvals, and audit",
+      "Segou human and AI workforce registry",
+      "Griot brand, content, narrative, and asset system",
+      "Musa strategy, mission planning, synthesis, and outcome review",
+      "Company Twin and Project Twin",
+      "Moguls Foundry",
+      "Model Fabric",
+      "Agent Registry",
+      "Knowledge Vault"
+    ],
+    "connect_initially": [
+      "GitHub or GitLab for source control",
+      "Vercel, Netlify, Cloudflare, and cloud providers for deployment",
+      "Stripe and payment processors",
+      "Email, SMS, and WhatsApp delivery providers",
+      "OpenAI, Anthropic, Gemini, OpenRouter, and local model runtimes",
+      "Banking and accounting data sources",
+      "Calendar and communication providers",
+      "Existing customer systems for migration"
+    ],
+    "connector_rule": "External systems feed or execute through MOGULS OS. They do not own the company intelligence, agent governance, mission history, or institutional memory."
+  },
+  "model_fabric": {
+    "purpose": "Route each task to the best approved model or model ensemble based on quality, cost, speed, privacy, tool support, availability, and historical performance.",
+    "providers": [
+      "OpenAI",
+      "Anthropic",
+      "Google Gemini",
+      "OpenRouter",
+      "DeepSeek",
+      "xAI",
+      "Local via Ollama",
+      "Future providers"
+    ],
+    "routing_inputs": [
+      "Task type",
+      "Required capability",
+      "Company policy",
+      "Data classification",
+      "Quality threshold",
+      "Latency target",
+      "Cost ceiling",
+      "Context size",
+      "Tool requirements",
+      "Provider availability",
+      "Historical task performance"
+    ],
+    "features": [
+      "Automatic routing",
+      "Manual override",
+      "Fallback chains",
+      "Local-model preference for protected data",
+      "Per-company provider allowlists",
+      "Per-mission cost caps",
+      "Performance benchmarking",
+      "Provider health monitoring",
+      "Token and cost attribution"
+    ]
+  },
+  "agent_registry": {
+    "required_fields": [
+      "Agent name",
+      "Owner Mogul",
+      "Team",
+      "Purpose",
+      "Skills",
+      "Allowed models",
+      "Allowed tools",
+      "Company access",
+      "Project access",
+      "Permission scope",
+      "Cost limit",
+      "Approval requirements",
+      "Memory scope",
+      "Performance history",
+      "Status"
+    ],
+    "agent_types": [
+      "Planner",
+      "Researcher",
+      "Builder",
+      "Operator",
+      "Reviewer",
+      "Auditor",
+      "Communicator",
+      "Specialist"
+    ],
+    "hard_controls": [
+      "No production deployment without policy evaluation.",
+      "No destructive action without explicit approval.",
+      "No sensitive-data egress to unapproved providers.",
+      "No unbounded spending.",
+      "No self-assignment of elevated permissions.",
+      "Every write must be attributable, reversible where possible, and auditable."
+    ]
+  },
+  "moguls_foundry": {
+    "purpose": "Convert successful work from client and internal projects into reusable platform capabilities.",
+    "asset_types": [
+      "UI components",
+      "Complete product modules",
+      "Schemas",
+      "Agents",
+      "Skills",
+      "Prompts",
+      "Workflows",
+      "Integrations",
+      "Templates",
+      "Automations",
+      "Policies",
+      "Testing packs"
+    ],
+    "promotion_flow": [
+      "Extract from a completed project.",
+      "Remove client-specific data and secrets.",
+      "Standardize interfaces and configuration.",
+      "Run security and quality checks.",
+      "Document inputs, outputs, permissions, side effects, and costs.",
+      "Publish privately to Mansa Moguls.",
+      "Optionally publish to the future marketplace."
+    ]
+  },
+  "mission_runtime": {
+    "hierarchy": [
+      "Mission",
+      "Mogul",
+      "Team",
+      "Agent",
+      "Skill",
+      "Tool",
+      "Model",
+      "Execution",
+      "Outcome"
+    ],
+    "states": [
+      "draft",
+      "planning",
+      "awaiting_data",
+      "awaiting_approval",
+      "approved",
+      "running",
+      "blocked",
+      "failed",
+      "completed",
+      "verified",
+      "cancelled"
+    ],
+    "workflow_primitives": [
+      "sequence",
+      "parallel",
+      "condition",
+      "approval_gate",
+      "cost_gate",
+      "time_gate",
+      "retry",
+      "fallback",
+      "human_task",
+      "agent_task",
+      "webhook",
+      "schedule",
+      "event_trigger",
+      "compensating_action"
+    ],
+    "execution_modes": [
+      "Advisory",
+      "Shadow",
+      "Approval Required",
+      "Low-Risk Autonomous",
+      "Scheduled Autonomous"
+    ]
+  },
+  "company_twin": {
+    "purpose": "A continuously updated operational model of a company based on verified internal and external data.",
+    "core_nodes": [
+      "Strategy",
+      "Brand",
+      "Customers",
+      "Revenue",
+      "Product",
+      "Technology",
+      "Operations",
+      "Capital",
+      "Governance",
+      "People",
+      "Knowledge",
+      "Market"
+    ],
+    "metric_requirements": [
+      "Value",
+      "Unit",
+      "Source",
+      "Confidence",
+      "Freshness",
+      "Owner",
+      "Verification status",
+      "History"
+    ],
+    "score_policy": "No single readiness or moat score may appear without a visible formula, component scores, weights, source freshness, confidence, and missing-data disclosure."
+  },
+  "revenue_intelligence": {
+    "tracks_per_project": [
+      "Contract value",
+      "Revenue received",
+      "Outstanding payments",
+      "Monthly recurring revenue",
+      "Infrastructure cost",
+      "Model cost",
+      "Human cost",
+      "Build cost",
+      "Gross margin",
+      "Expected future value",
+      "Payback period"
+    ],
+    "mission_commercial_fields": [
+      "Expected revenue impact",
+      "Expected savings",
+      "Cost ceiling",
+      "Confidence",
+      "Payback estimate",
+      "Actual result",
+      "Variance"
+    ]
+  },
+  "information_architecture": {
+    "primary_navigation": {
+      "Command": [
+        "Mission Control",
+        "Portfolio Universe",
+        "Company Twin",
+        "Project Twins",
+        "Strategy War Room",
+        "Rival Intelligence",
+        "Empire Expansion",
+        "Stability",
+        "Empire Pulse"
+      ],
+      "Council": [
+        "Moguls Council",
+        "Musa",
+        "Kankou",
+        "Sankore",
+        "Griot",
+        "Dendi",
+        "Niani",
+        "Gbara",
+        "Segou"
+      ],
+      "Build": [
+        "Projects",
+        "Products",
+        "Repositories",
+        "Features",
+        "Tasks",
+        "Milestones",
+        "Deployments",
+        "QA",
+        "Moguls Foundry"
+      ],
+      "Workforce": [
+        "Moguls",
+        "Teams",
+        "Agents",
+        "People",
+        "Skills",
+        "Model Fabric",
+        "Tool Registry",
+        "Capacity"
+      ],
+      "Revenue": [
+        "Revenue",
+        "Costs",
+        "Runway",
+        "Invoices",
+        "Subscriptions",
+        "Profitability",
+        "Forecasts",
+        "Opportunities"
+      ],
+      "Knowledge": [
+        "Knowledge Vault",
+        "Documents",
+        "Research",
+        "SOPs",
+        "Decisions",
+        "Lessons"
+      ],
+      "Governance": [
+        "Policies",
+        "Permissions",
+        "Approvals",
+        "Contracts",
+        "Security",
+        "Risks",
+        "Audit Logs",
+        "Data Access"
+      ]
+    }
+  },
+  "technical_architecture": {
+    "frontend": {
+      "framework": "Next.js App Router",
+      "language": "TypeScript",
+      "ui": "React, Tailwind CSS, accessible component primitives",
+      "modes": [
+        "Standard Workspace",
+        "Command Mode"
+      ],
+      "requirements": [
+        "Responsive",
+        "WCAG 2.2 AA",
+        "No duplicate app shells",
+        "No iframe-based internal module integration"
+      ]
+    },
+    "backend": {
+      "primary": "PostgreSQL with Row-Level Security",
+      "services": [
+        "Identity and Organization Service",
+        "Portfolio Service",
+        "Mission Orchestrator",
+        "Workflow Runtime",
+        "Agent Registry",
+        "Model Fabric",
+        "Tool and Connector Registry",
+        "Memory Service",
+        "Knowledge Graph Service",
+        "Audit and Approval Service",
+        "Cost and Revenue Service",
+        "Notification Service"
+      ],
+      "runtime_pattern": "Event-driven jobs with durable queues and idempotent writes",
+      "api": [
+        "REST",
+        "Webhooks",
+        "MCP-compatible tool surface",
+        "Internal event bus"
+      ]
+    },
+    "data": {
+      "primary_store": "PostgreSQL",
+      "vector": "pgvector initially",
+      "graph": "Relational graph model initially; dedicated graph database only after proven need",
+      "objects": "S3-compatible object storage",
+      "queue": "Durable job queue",
+      "cache": "Redis-compatible cache where justified"
+    },
+    "observability": [
+      "Structured logs",
+      "Distributed traces",
+      "Model and tool latency",
+      "Cost attribution",
+      "Workflow retries",
+      "Approval bottlenecks",
+      "Agent success metrics",
+      "Security events"
+    ]
+  },
+  "core_data_models": [
+    "Organization",
+    "Company",
+    "CompanyMember",
+    "Project",
+    "ProjectTwin",
+    "CompanyTwinNode",
+    "CompanyMetric",
+    "Mission",
+    "MissionPlan",
+    "Task",
+    "Mogul",
+    "Team",
+    "Agent",
+    "AgentSkill",
+    "ModelProvider",
+    "ModelRoute",
+    "Tool",
+    "Connector",
+    "Workflow",
+    "WorkflowRun",
+    "Approval",
+    "Policy",
+    "AuditEvent",
+    "Signal",
+    "Simulation",
+    "Scenario",
+    "Recommendation",
+    "Intervention",
+    "Outcome",
+    "KnowledgeItem",
+    "FoundryAsset",
+    "Contact",
+    "CompanyRecord",
+    "Opportunity",
+    "Campaign",
+    "Invoice",
+    "Expense",
+    "RevenueEvent",
+    "Risk",
+    "Contract"
+  ],
+  "security_and_governance": {
+    "principles": [
+      "Default deny",
+      "Least privilege",
+      "Human approval for high-impact actions",
+      "Tenant isolation",
+      "Data classification",
+      "Provider egress control",
+      "Append-only audit evidence",
+      "Reversible execution where possible",
+      "Secret isolation",
+      "No hidden autonomous spending"
+    ],
+    "approval_always_required_for": [
+      "Production deployment",
+      "Payment or financial transfer",
+      "External publication",
+      "Data deletion",
+      "Permission elevation",
+      "Contract acceptance",
+      "High-cost model run above company threshold",
+      "Security control modification"
+    ],
+    "audit_fields": [
+      "Actor",
+      "Human or agent identity",
+      "Action",
+      "Reason",
+      "Input references",
+      "Tool and model",
+      "Cost",
+      "Approval",
+      "Result",
+      "Outcome hash",
+      "Timestamp"
+    ]
+  },
+  "phased_delivery": [
+    {
+      "phase": 1,
+      "name": "Portfolio Foundation",
+      "goal": "Import owned ventures, client companies, and internal systems into one portfolio.",
+      "deliverables": [
+        "Organizations and companies",
+        "Projects and Project Twins",
+        "Repository and deployment links",
+        "Basic financial fields",
+        "Assigned Moguls",
+        "Current status and next mission"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Moguls Council and Mansa Command",
+      "goal": "Turn founder commands into coordinated, reviewable recommendations.",
+      "deliverables": [
+        "Mogul profiles",
+        "Council collaboration",
+        "Musa synthesis",
+        "Mission Control",
+        "Approval flow",
+        "No autonomous writes"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Agent Registry and Model Fabric",
+      "goal": "Register Claude, OpenAI, Gemini, OpenRouter, Hermes, local models, and coding agents under controlled routing.",
+      "deliverables": [
+        "Agent manifests",
+        "Model routing",
+        "Cost controls",
+        "Permissions",
+        "Fallbacks",
+        "Provider health"
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Sankore Build Engine",
+      "goal": "Connect repositories, issues, builds, testing, and deployments.",
+      "deliverables": [
+        "GitHub integration",
+        "Repository map",
+        "Feature and issue tracking",
+        "Agent coding sessions",
+        "PR review",
+        "Build and deploy status"
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Kankou, Dendi and Niani Native Engines",
+      "goal": "Deliver native CRM, workflow, and commercial intelligence.",
+      "deliverables": [
+        "Contacts and pipelines",
+        "Campaign and attribution foundation",
+        "Workflow builder",
+        "Approvals",
+        "Invoices",
+        "Revenue and cost tracking",
+        "Project profitability"
+      ]
+    },
+    {
+      "phase": 6,
+      "name": "Mansa Command Audit and Company Twin",
+      "goal": "Turn website scans, manual calibration, and connected systems into evidence-based Company Twins.",
+      "deliverables": [
+        "Website scan",
+        "Manual calibration",
+        "Evidence and confidence model",
+        "Company Twin nodes",
+        "Readiness analysis",
+        "First-mission generation"
+      ]
+    },
+    {
+      "phase": 7,
+      "name": "Moguls Foundry",
+      "goal": "Extract reusable assets from completed projects.",
+      "deliverables": [
+        "Foundry registry",
+        "Module standardization",
+        "Security review",
+        "Versioning",
+        "Internal publishing",
+        "Reuse analytics"
+      ]
+    },
+    {
+      "phase": 8,
+      "name": "Controlled Autonomy",
+      "goal": "Allow low-risk actions to execute automatically while high-risk actions remain governed.",
+      "deliverables": [
+        "Execution policies",
+        "Shadow mode",
+        "Low-risk autonomy",
+        "Outcome verification",
+        "Rollback and compensation",
+        "Learning loop"
+      ]
+    }
+  ],
+  "mvp_scope": {
+    "must_have": [
+      "Portfolio Universe",
+      "Project Twins",
+      "Eight Mogul profiles",
+      "Moguls Council",
+      "Mission creation and planning",
+      "Musa synthesis",
+      "Approval queue",
+      "Agent Registry",
+      "Model Fabric basic routing",
+      "GitHub integration",
+      "Execution logs",
+      "Knowledge Vault",
+      "Revenue and cost fields",
+      "Audit trail"
+    ],
+    "should_have": [
+      "Website scan",
+      "Manual calibration",
+      "Basic Company Twin",
+      "Foundry asset registry",
+      "Workflow templates",
+      "Project profitability dashboard",
+      "Competitor signals"
+    ],
+    "not_in_mvp": [
+      "384 continuously active agents",
+      "Full payroll",
+      "Full accounting replacement",
+      "Unrestricted autonomous deployment",
+      "Blockchain ledger",
+      "Dedicated graph database before validated need",
+      "Native replacement of every external SaaS",
+      "Fortune 500 compliance claims",
+      "Unsupported live telemetry"
+    ]
+  },
+  "commercial_model": {
+    "principle": "Price by companies, active Moguls, agent execution, model usage, and governance requirements rather than fictional agent counts.",
+    "initial_tiers": [
+      {
+        "name": "Founder",
+        "audience": "Solo founders and single ventures",
+        "includes": [
+          "1 company",
+          "Core council",
+          "Limited agents",
+          "Usage-based model costs"
+        ]
+      },
+      {
+        "name": "Studio",
+        "audience": "Agencies and multi-project builders",
+        "includes": [
+          "Multiple companies",
+          "Client workspaces",
+          "Foundry",
+          "Advanced execution"
+        ]
+      },
+      {
+        "name": "Business",
+        "audience": "Operating companies",
+        "includes": [
+          "All founding Moguls",
+          "Company Twin",
+          "Governance",
+          "Native CRM and workflows"
+        ]
+      },
+      {
+        "name": "Enterprise",
+        "audience": "Regulated and large organizations",
+        "includes": [
+          "Private deployment options",
+          "Advanced policy controls",
+          "SSO",
+          "Audit exports",
+          "Forward-deployed support"
+        ]
+      }
+    ],
+    "marketplace_later": "Agents, skills, workflows, integrations, and complete Mogul packs may become a governed marketplace after the internal Foundry proves quality and demand."
+  },
+  "critical_product_rules": [
+    "Every Mogul must own real data, workflows, permissions, and KPIs.",
+    "Every project must become a Project Twin.",
+    "Every autonomous action must have a policy decision.",
+    "Every AI claim must show evidence or be labeled as inference.",
+    "Every metric must expose source and freshness.",
+    "Every model and tool call must be cost-attributed.",
+    "Every completed mission must produce an outcome record.",
+    "Every reusable success should be evaluated for Moguls Foundry.",
+    "No feature may create a second app shell or isolated data island.",
+    "The platform must remain model-vendor agnostic."
+  ],
+  "success_definition": {
+    "12_month_product_success": [
+      "All current Mansa Moguls projects visible and structured in Portfolio Universe",
+      "At least three real missions completed end to end",
+      "At least two coding agents routed through Sankore",
+      "At least one native Kankou pipeline producing attributable revenue",
+      "At least one Dendi workflow coordinating human and AI tasks",
+      "At least one reusable capability promoted into Moguls Foundry",
+      "Verified cost and outcome reporting through Niani",
+      "Complete Gbara audit trail for every high-impact action"
+    ]
+  }
+}

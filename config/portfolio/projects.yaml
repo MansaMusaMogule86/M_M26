@@ -1,0 +1,45 @@
+version: 1
+projects:
+  - name: MOGULS OS
+    type: venture
+    status: active
+    assigned_moguls: [musa, sankore, dendi, niani, gbara, segou]
+    next_mission: Build the governed mission-to-outcome runtime.
+  - name: NightOps OS
+    type: venture
+    status: active
+    assigned_moguls: [musa, sankore, kankou, niani, gbara]
+    next_mission: Audit routes, data truth, security, and incomplete product modules.
+  - name: Mirak Group Digital Ecosystem
+    type: client
+    status: active
+    assigned_moguls: [musa, sankore, griot, kankou, dendi]
+    next_mission: Compare the live experience with the intended product architecture.
+  - name: Dubai A La Carte
+    type: venture
+    status: planning
+    assigned_moguls: [musa, kankou, griot, niani]
+  - name: Dalila Private Office
+    type: client
+    status: active
+    assigned_moguls: [kankou, dendi, gbara, sankore]
+  - name: RIT Dubai Employer Relations CRM
+    type: client
+    status: active
+    assigned_moguls: [kankou, dendi, sankore, gbara]
+  - name: Zayna World
+    type: venture
+    status: planning
+    assigned_moguls: [griot, kankou, sankore]
+  - name: OUMIX Luxury Rental Car
+    type: venture
+    status: planning
+    assigned_moguls: [kankou, griot, niani]
+  - name: Interactive Capital
+    type: internal
+    status: planning
+    assigned_moguls: [niani, musa, gbara]
+  - name: Falconcrest Intelligence
+    type: internal
+    status: planning
+    assigned_moguls: [musa, gbara, sankore]

@@ -1,0 +1,9 @@
+version: 1
+mogul: gbara
+name: Intellectual Property
+slug: intellectual-property
+status: active
+default_execution_mode: shadow
+data_classifications: [public, internal]
+permission_policy: default-deny
+kpis: []

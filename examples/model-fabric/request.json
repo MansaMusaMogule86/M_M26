@@ -1,0 +1,12 @@
+{
+  "organizationId": "00000000-0000-0000-0000-000000000001",
+  "companyId": "00000000-0000-0000-0000-000000000101",
+  "missionId": "replace-with-mission-id",
+  "agentId": "replace-with-agent-id",
+  "taskType": "code_review",
+  "dataClassification": "internal",
+  "quality": "high",
+  "maxCostUsd": 2,
+  "maxLatencyMs": 120000,
+  "toolsRequired": ["github"]
+}

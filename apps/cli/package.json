@@ -1,0 +1,20 @@
+{
+  "name": "@moguls/cli",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "moguls": "dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src --max-warnings=0"
+  },
+  "dependencies": {
+    "zod": "4.4.3"
+  },
+  "devDependencies": {}
+}

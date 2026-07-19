@@ -1,0 +1,14 @@
+name: Sankore Feature Delivery
+version: 1
+ownerMogul: sankore
+trigger:
+  type: manual
+steps:
+  - { id: inspect, type: agent_task, name: Inspect repository and issue, dependsOn: [], config: { action: repo.read.audit } }
+  - { id: plan, type: agent_task, name: Create implementation plan, dependsOn: [inspect], config: { action: project.write.plan } }
+  - { id: branch, type: agent_task, name: Create feature branch, dependsOn: [plan], config: { action: repo.write.feature_branch } }
+  - { id: implement, type: agent_task, name: Implement change, dependsOn: [branch], config: { action: repo.write.feature_branch } }
+  - { id: verify, type: agent_task, name: Run lint, typecheck, tests, and Playwright, dependsOn: [implement], config: { action: ci.run } }
+  - { id: pull-request, type: agent_task, name: Open pull request, dependsOn: [verify], config: { action: repo.pr.create } }
+  - { id: deploy-approval, type: approval_gate, name: Approve deployment, dependsOn: [pull-request], config: { required_role: engineering_admin } }
+  - { id: preview, type: agent_task, name: Deploy preview, dependsOn: [deploy-approval], config: { action: deployment.preview } }

@@ -1,0 +1,37 @@
+name: New Client Onboarding
+version: 1
+ownerMogul: dendi
+trigger:
+  type: event
+  event: client.approved
+steps:
+  - id: create-company
+    type: agent_task
+    name: Create company workspace
+    dependsOn: []
+    config: { action: company.create }
+  - id: create-project
+    type: agent_task
+    name: Create first project
+    dependsOn: [create-company]
+    config: { action: project.create }
+  - id: assign-moguls
+    type: agent_task
+    name: Assign Moguls
+    dependsOn: [create-project]
+    config: { action: workforce.assign }
+  - id: run-audit
+    type: agent_task
+    name: Run website audit
+    dependsOn: [create-company]
+    config: { action: audit.website }
+  - id: approval
+    type: approval_gate
+    name: Founder approval
+    dependsOn: [assign-moguls, run-audit]
+    config: { required_role: owner }
+  - id: first-mission
+    type: agent_task
+    name: Generate first mission
+    dependsOn: [approval]
+    config: { action: mission.create }

@@ -1,0 +1,10 @@
+version: 1
+key: mirak-experience-audit
+name: Mirak Experience and Architecture Audit
+execution_mode: shadow
+steps:
+  - { id: website-scan, type: tool, tool: browser-worker.scan }
+  - { id: technical-review, type: agent_task, mogul: sankore, agent: sankore-product-architect, depends_on: [website-scan] }
+  - { id: narrative-review, type: agent_task, mogul: griot, agent: griot-brand-strategist, depends_on: [website-scan] }
+  - { id: conversion-review, type: agent_task, mogul: kankou, agent: kankou-conversion-auditor, depends_on: [website-scan] }
+  - { id: plan, type: agent_task, mogul: musa, agent: musa-strategic-synthesizer, depends_on: [technical-review, narrative-review, conversion-review] }

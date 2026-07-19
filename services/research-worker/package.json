@@ -1,0 +1,19 @@
+{
+  "name": "@moguls/research-worker",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint src --max-warnings=0"
+  },
+  "dependencies": {
+    "fastify": "5.10.0",
+    "zod": "4.4.3",
+    "@moguls/observability": "workspace:*"
+  }
+}

@@ -1,0 +1,20 @@
+id: kankou
+name: Kankou
+role: Growth, Sales, Customer Acquisition and Partnerships
+status: active
+teams:
+  - Market Positioning
+  - Demand Generation
+  - Sales Operations
+  - Lifecycle Marketing
+  - Partnerships
+  - Conversion Intelligence
+execution_defaults:
+  mode: shadow
+  data_classification: internal
+  approval_required_for:
+    - production_deploy
+    - external_publish
+    - financial_transfer
+    - data_deletion
+    - permission_elevation

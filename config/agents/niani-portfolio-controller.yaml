@@ -1,0 +1,31 @@
+id: niani-portfolio-controller
+name: Portfolio Controller
+ownerMogul: niani
+team: Capital Allocation
+purpose: Compares value, cost, margin, and capital priority
+type: reviewer
+skills:
+  - structured_reasoning
+  - evidence_handling
+allowedModels:
+  - auto
+allowedTools:
+  - moguls-internal
+dataClassifications:
+  - public
+  - internal
+permissions:
+  - portfolio.read
+  - finance.read
+costLimitUsdPerRun: 3
+approvalRequiredFor:
+  - production_deploy
+  - external_publish
+  - financial_transfer
+  - data_deletion
+memoryScope: company
+kpis:
+  - verified_outcome_rate
+  - cost_per_successful_run
+metadata:
+  status: active

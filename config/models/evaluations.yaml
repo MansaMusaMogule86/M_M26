@@ -1,0 +1,14 @@
+version: 1
+evaluation_dimensions:
+  - correctness
+  - evidence_quality
+  - policy_compliance
+  - tool_success
+  - latency
+  - cost
+  - outcome_quality
+minimum_samples_before_routing_change: 30
+protected_task_requirements:
+  security_review: { minimum_score: 0.90, human_review: true }
+  financial_decision: { minimum_score: 0.90, human_review: true }
+  external_publication: { minimum_score: 0.85, human_review: true }

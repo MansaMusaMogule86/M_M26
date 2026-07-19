@@ -1,0 +1,5 @@
+* @mansa-moguls
+/supabase/ @mansa-moguls
+/packages/permissions/ @mansa-moguls
+/apps/mcp-gateway/ @mansa-moguls
+/infrastructure/ @mansa-moguls

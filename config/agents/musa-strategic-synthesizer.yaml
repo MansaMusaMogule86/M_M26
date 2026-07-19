@@ -1,0 +1,31 @@
+id: musa-strategic-synthesizer
+name: Strategic Synthesizer
+ownerMogul: musa
+team: Executive Synthesis
+purpose: Combines independent Mogul assessments into one decision package
+type: planner
+skills:
+  - structured_reasoning
+  - evidence_handling
+allowedModels:
+  - auto
+allowedTools:
+  - moguls-internal
+dataClassifications:
+  - public
+  - internal
+permissions:
+  - mission.read
+  - recommendation.write
+costLimitUsdPerRun: 3
+approvalRequiredFor:
+  - production_deploy
+  - external_publish
+  - financial_transfer
+  - data_deletion
+memoryScope: company
+kpis:
+  - verified_outcome_rate
+  - cost_per_successful_run
+metadata:
+  status: active

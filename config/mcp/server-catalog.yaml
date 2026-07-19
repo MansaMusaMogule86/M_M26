@@ -1,0 +1,57 @@
+version: 1
+servers:
+  moguls-internal:
+    purpose: Company, project, mission, agent, approval, outcome, and knowledge operations
+    transport: streamable_http_or_stdio
+    endpoint: ${MOGULS_MCP_URL}
+    owner: Gbara
+    risk: high
+    production_ready: foundation
+  github:
+    purpose: Repositories, issues, pull requests, actions, and code security
+    implementation: ghcr.io/github/github-mcp-server
+    default_mode: read_only
+    owner: Sankore
+    risk: high
+  filesystem:
+    purpose: Controlled project file access under explicit roots
+    implementation: '@modelcontextprotocol/server-filesystem'
+    default_mode: read_only
+    owner: Sankore
+    risk: critical
+  git:
+    purpose: Local repository history and feature branch operations
+    default_mode: read_only
+    owner: Sankore
+    risk: high
+  playwright:
+    purpose: Browser audits, UI testing, screenshots, and authenticated test flows
+    implementation: '@playwright/mcp'
+    default_mode: isolated_headless
+    owner: Sankore
+    risk: high
+  postgres:
+    purpose: Schema inspection, safe SELECT, EXPLAIN, migrations, and RLS review
+    default_mode: read_only
+    owner: Gbara
+    risk: critical
+  supabase:
+    purpose: Project configuration, logs, schema, RLS, storage, and migration drafts
+    default_mode: read_only
+    owner: Sankore
+    risk: critical
+  vercel:
+    purpose: Projects, deployments, build logs, previews, and approved promotion
+    default_mode: read_only
+    owner: Sankore
+    risk: high
+  google-workspace:
+    purpose: Gmail and Calendar search, drafts, approvals, and scheduled reviews
+    default_mode: read_only
+    owner: Dendi
+    risk: high
+  web-research:
+    purpose: Cited public research with source, freshness, and evidence capture
+    default_mode: read_only
+    owner: Musa
+    risk: medium

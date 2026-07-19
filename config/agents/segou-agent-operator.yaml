@@ -1,0 +1,31 @@
+id: segou-agent-operator
+name: Agent Workforce Operator
+ownerMogul: segou
+team: AI Workforce
+purpose: Manages agent availability, capacity, permissions, and reliability
+type: operator
+skills:
+  - structured_reasoning
+  - evidence_handling
+allowedModels:
+  - auto
+allowedTools:
+  - moguls-internal
+dataClassifications:
+  - public
+  - internal
+permissions:
+  - agent.read
+  - agent.configure.draft
+costLimitUsdPerRun: 2
+approvalRequiredFor:
+  - production_deploy
+  - external_publish
+  - financial_transfer
+  - data_deletion
+memoryScope: company
+kpis:
+  - verified_outcome_rate
+  - cost_per_successful_run
+metadata:
+  status: active

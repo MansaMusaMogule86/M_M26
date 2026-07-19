@@ -1,0 +1,37 @@
+{
+  "name": "moguls-os",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.15.0",
+  "engines": {
+    "node": ">=20.9.0",
+    "pnpm": ">=11.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev --parallel",
+    "build": "turbo build",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "lint": "turbo lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
+    "db:migrate": "pnpm --filter @moguls/database migrate",
+    "db:seed": "pnpm --filter @moguls/database seed",
+    "dev:infra": "docker compose up -d postgres redis minio minio-init otel-collector prometheus grafana",
+    "dev:down": "docker compose down",
+    "clean": "turbo clean && find . -name dist -type d -prune -exec rm -rf {} + && find . -name .next -type d -prune -exec rm -rf {} +",
+    "validate:static": "python3 scripts/validate-repository.py",
+    "manifest": "python3 scripts/generate-manifest.py"
+  },
+  "devDependencies": {
+    "@types/node": "22.8.7",
+    "eslint": "9.39.2",
+    "prettier": "3.9.5",
+    "tsx": "4.23.1",
+    "turbo": "2.10.5",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  }
+}

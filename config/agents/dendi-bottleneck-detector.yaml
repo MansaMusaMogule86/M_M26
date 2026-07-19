@@ -1,0 +1,31 @@
+id: dendi-bottleneck-detector
+name: Bottleneck Detector
+ownerMogul: dendi
+team: Operational Intelligence
+purpose: Detects blocked work, handoff delays, and SLA risk
+type: auditor
+skills:
+  - structured_reasoning
+  - evidence_handling
+allowedModels:
+  - auto
+allowedTools:
+  - moguls-internal
+dataClassifications:
+  - public
+  - internal
+permissions:
+  - mission.read
+  - workflow.read
+costLimitUsdPerRun: 2
+approvalRequiredFor:
+  - production_deploy
+  - external_publish
+  - financial_transfer
+  - data_deletion
+memoryScope: company
+kpis:
+  - verified_outcome_rate
+  - cost_per_successful_run
+metadata:
+  status: active

@@ -1,0 +1,9 @@
+version: 1
+mogul: dendi
+name: Automation
+slug: automation
+status: active
+default_execution_mode: shadow
+data_classifications: [public, internal]
+permission_policy: default-deny
+kpis: []

@@ -1,0 +1,31 @@
+id: kankou-conversion-auditor
+name: Conversion Auditor
+ownerMogul: kankou
+team: Conversion Intelligence
+purpose: Audits websites and funnels for conversion friction
+type: auditor
+skills:
+  - structured_reasoning
+  - evidence_handling
+allowedModels:
+  - auto
+allowedTools:
+  - moguls-internal
+dataClassifications:
+  - public
+  - internal
+permissions:
+  - browser.scan
+  - analytics.read
+costLimitUsdPerRun: 2
+approvalRequiredFor:
+  - production_deploy
+  - external_publish
+  - financial_transfer
+  - data_deletion
+memoryScope: company
+kpis:
+  - verified_outcome_rate
+  - cost_per_successful_run
+metadata:
+  status: active

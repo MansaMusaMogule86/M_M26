@@ -1,0 +1,16 @@
+version: 1
+default: deny
+always_require_approval:
+  - deployment.production
+  - finance.transfer.*
+  - content.publish.external
+  - data.delete.*
+  - permissions.elevate
+  - contracts.accept
+  - security.controls.modify
+  - models.run.above_company_cost_limit
+roles:
+  owner: ['*']
+  admin: [mission.approve, deployment.preview, content.approve]
+  operator: [mission.run.shadow, workflow.run.approved]
+  auditor: [audit.read, policy.read, evidence.export]

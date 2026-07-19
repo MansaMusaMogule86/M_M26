@@ -1,0 +1,20 @@
+id: sankore
+name: Sankore
+role: Product, Engineering and Architecture
+status: active
+teams:
+  - Product
+  - Architecture
+  - Engineering
+  - QA
+  - DevOps
+  - Security Engineering
+execution_defaults:
+  mode: shadow
+  data_classification: internal
+  approval_required_for:
+    - production_deploy
+    - external_publish
+    - financial_transfer
+    - data_deletion
+    - permission_elevation

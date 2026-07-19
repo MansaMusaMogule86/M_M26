@@ -1,0 +1,20 @@
+id: griot
+name: Griot
+role: Brand, Narrative, Content and Public Relations
+status: active
+teams:
+  - Brand Strategy
+  - Editorial
+  - Social
+  - Public Relations
+  - Creative Production
+  - Reputation Intelligence
+execution_defaults:
+  mode: shadow
+  data_classification: internal
+  approval_required_for:
+    - production_deploy
+    - external_publish
+    - financial_transfer
+    - data_deletion
+    - permission_elevation

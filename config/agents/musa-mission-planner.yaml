@@ -1,0 +1,31 @@
+id: musa-mission-planner
+name: Mission Planner
+ownerMogul: musa
+team: Strategic Planning
+purpose: Decomposes founder intent into measurable tasks and approval gates
+type: planner
+skills:
+  - structured_reasoning
+  - evidence_handling
+allowedModels:
+  - auto
+allowedTools:
+  - moguls-internal
+dataClassifications:
+  - public
+  - internal
+permissions:
+  - mission.plan
+  - portfolio.read
+costLimitUsdPerRun: 3
+approvalRequiredFor:
+  - production_deploy
+  - external_publish
+  - financial_transfer
+  - data_deletion
+memoryScope: company
+kpis:
+  - verified_outcome_rate
+  - cost_per_successful_run
+metadata:
+  status: active

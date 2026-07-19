@@ -1,0 +1,31 @@
+id: gbara-security-reviewer
+name: Security Reviewer
+ownerMogul: gbara
+team: Security
+purpose: Reviews permissions, secrets, data flow, and production risk
+type: auditor
+skills:
+  - structured_reasoning
+  - evidence_handling
+allowedModels:
+  - auto
+allowedTools:
+  - moguls-internal
+dataClassifications:
+  - public
+  - internal
+permissions:
+  - repo.read
+  - security.read
+costLimitUsdPerRun: 3
+approvalRequiredFor:
+  - production_deploy
+  - external_publish
+  - financial_transfer
+  - data_deletion
+memoryScope: company
+kpis:
+  - verified_outcome_rate
+  - cost_per_successful_run
+metadata:
+  status: active
