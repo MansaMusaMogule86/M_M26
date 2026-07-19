@@ -17,6 +17,9 @@
     "@moguls/observability": "workspace:*",
     "dotenv": "17.4.2"
   },
+  "devDependencies": {
+    "@types/pg": "8.15.6"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

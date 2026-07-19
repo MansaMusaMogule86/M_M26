@@ -2,3 +2,10 @@ packages:
   - apps/*
   - packages/*
   - services/*
+allowBuilds:
+  esbuild: true
+  msgpackr-extract: true
+  sharp: true
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - bullmq@5.80.9

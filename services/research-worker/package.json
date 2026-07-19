@@ -14,6 +14,7 @@
   "dependencies": {
     "fastify": "5.10.0",
     "zod": "4.4.3",
-    "@moguls/observability": "workspace:*"
+    "@moguls/observability": "workspace:*",
+    "@moguls/config": "workspace:*"
   }
 }

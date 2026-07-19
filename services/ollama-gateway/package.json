@@ -15,6 +15,7 @@
     "@fastify/rate-limit": "11.1.0",
     "@moguls/observability": "workspace:*",
     "fastify": "5.10.0",
-    "zod": "4.4.3"
+    "zod": "4.4.3",
+    "@moguls/config": "workspace:*"
   }
 }

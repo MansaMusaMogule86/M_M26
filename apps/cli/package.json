@@ -14,7 +14,8 @@
     "lint": "eslint src --max-warnings=0"
   },
   "dependencies": {
-    "zod": "4.4.3"
+    "zod": "4.4.3",
+    "@moguls/config": "workspace:*"
   },
   "devDependencies": {}
 }

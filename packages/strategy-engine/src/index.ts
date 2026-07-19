@@ -16,7 +16,7 @@ export function selectMoguls(intent: string): MogulSlug[] {
   if (/build|code|product|repository|deploy|architecture|bug/.test(text)) selected.add('sankore');
   if (/brand|content|press|social|narrative|reputation/.test(text)) selected.add('griot');
   if (/workflow|process|delivery|operations|onboard|sla/.test(text)) selected.add('dendi');
-  if (/revenue|cost|runway|budget|invoice|profit|pricing/.test(text)) selected.add('niani');
+  if (/revenue|cost|runway|budget|invoice|profit|pricing|monetiz/.test(text)) selected.add('niani');
   if (/hire|people|agent|skill|capacity|culture/.test(text)) selected.add('segou');
   return [...selected];
 }

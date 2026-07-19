@@ -27,7 +27,10 @@ create index audit_events_org_time_idx on audit_events(organization_id, created_
 create index signals_company_time_idx on signals(company_id, created_at desc);
 create index recommendations_mission_idx on recommendations(mission_id);
 create index knowledge_items_owner_idx on knowledge_items(organization_id, company_id, project_id, item_type);
-create index knowledge_items_embedding_idx on knowledge_items using hnsw (embedding vector_cosine_ops) where embedding is not null;
+-- HNSW embedding index intentionally deferred: pgvector cannot index a dimension-less
+-- vector column. Add it with a pinned dimension once embeddings are configured, e.g.
+--   alter table knowledge_items alter column embedding type vector(1536);
+--   create index knowledge_items_embedding_idx on knowledge_items using hnsw (embedding vector_cosine_ops) where embedding is not null;
 create index contacts_email_idx on contacts(organization_id, email);
 create index opportunities_stage_idx on opportunities(organization_id, stage, expected_close_date);
 create index repositories_project_idx on repositories(project_id);

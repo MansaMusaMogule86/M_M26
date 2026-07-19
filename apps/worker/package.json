@@ -17,6 +17,7 @@
     "@moguls/observability": "workspace:*",
     "@moguls/shared-types": "workspace:*",
     "bullmq": "5.80.9",
-    "ioredis": "5.11.1"
+    "ioredis": "5.11.1",
+    "@moguls/config": "workspace:*"
   }
 }

@@ -59,6 +59,8 @@ services:
       context: .
       dockerfile: infrastructure/docker/web.Dockerfile
     env_file: .env
+    environment:
+      MOGULS_API_URL: http://orchestrator:4000
     ports: ["3000:3000"]
     depends_on: [orchestrator]
 
@@ -67,6 +69,9 @@ services:
       context: .
       dockerfile: infrastructure/docker/orchestrator.Dockerfile
     env_file: .env
+    environment:
+      DATABASE_URL: postgresql://moguls:moguls@postgres:5432/moguls
+      REDIS_URL: redis://redis:6379
     ports: ["4000:4000"]
     depends_on:
       postgres: { condition: service_healthy }
@@ -77,6 +82,9 @@ services:
       context: .
       dockerfile: infrastructure/docker/worker.Dockerfile
     env_file: .env
+    environment:
+      DATABASE_URL: postgresql://moguls:moguls@postgres:5432/moguls
+      REDIS_URL: redis://redis:6379
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
@@ -86,6 +94,8 @@ services:
       context: .
       dockerfile: infrastructure/docker/mcp-gateway.Dockerfile
     env_file: .env
+    environment:
+      DATABASE_URL: postgresql://moguls:moguls@postgres:5432/moguls
     ports: ["127.0.0.1:4100:4100"]
     depends_on:
       postgres: { condition: service_healthy }
@@ -127,6 +137,8 @@ services:
       context: .
       dockerfile: infrastructure/docker/scheduler.Dockerfile
     env_file: .env
+    environment:
+      REDIS_URL: redis://redis:6379
     ports: ["127.0.0.1:4500:4500"]
     depends_on:
       redis: { condition: service_healthy }

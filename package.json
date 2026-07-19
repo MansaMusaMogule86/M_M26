@@ -21,9 +21,9 @@
     "db:seed": "pnpm --filter @moguls/database seed",
     "dev:infra": "docker compose up -d postgres redis minio minio-init otel-collector prometheus grafana",
     "dev:down": "docker compose down",
-    "clean": "turbo clean && find . -name dist -type d -prune -exec rm -rf {} + && find . -name .next -type d -prune -exec rm -rf {} +",
-    "validate:static": "python3 scripts/validate-repository.py",
-    "manifest": "python3 scripts/generate-manifest.py"
+    "clean": "find . -name dist -type d -prune -exec rm -rf {} + && find . -name .next -type d -prune -exec rm -rf {} +",
+    "validate:static": "python scripts/validate-repository.py",
+    "manifest": "python scripts/generate-manifest.py"
   },
   "devDependencies": {
     "@types/node": "22.8.7",

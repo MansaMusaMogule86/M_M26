@@ -1,3 +1,4 @@
+import '@moguls/config/load-env';
 import Fastify from 'fastify';import{z}from'zod';import{createHash}from'node:crypto';
 const app=Fastify({logger:true});
 app.get('/health',async()=>({service:'research-worker',status:'ok',time:new Date().toISOString()}));

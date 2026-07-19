@@ -10,6 +10,7 @@
     "lint": "eslint src --max-warnings=0"
   },
   "dependencies": {
+    "dotenv": "17.4.2",
     "zod": "4.4.3"
   },
   "main": "./dist/index.js",
@@ -18,6 +19,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./load-env": {
+      "types": "./dist/load-env.d.ts",
+      "import": "./dist/load-env.js"
     }
   },
   "files": [

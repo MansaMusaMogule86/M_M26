@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+import '@moguls/config/load-env';
+
 const [command, ...args] = process.argv.slice(2);
 const api = process.env.MOGULS_API_URL ?? 'http://localhost:4000';
 
