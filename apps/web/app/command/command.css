@@ -1745,3 +1745,122 @@
   background: rgba(6, 7, 7, 0.5);
   font-size: 12px;
 }
+
+/* Command Intelligence — Think & Suggest, plan, approval card */
+.intel-rec-reasons {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.intel-rec-reasons li {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.intel-rec-reasons strong {
+  color: var(--champagne);
+}
+.intel-plan-list {
+  margin-top: 10px;
+}
+.intel-plan-list ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.intel-plan-list li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text);
+}
+.intel-plan-list li svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+.intel-plan-input {
+  flex: 1;
+  background: rgba(6, 7, 7, 0.4);
+  border: 1px solid var(--graph-line, #2a2f2f);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.intel-plan-input:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+.intel-approval-card {
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid var(--critical, #c0392b);
+  border-radius: 12px;
+  background: rgba(192, 57, 43, 0.08);
+}
+.intel-approval-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.intel-approval-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--critical, #c0392b);
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.intel-approval-reason {
+  margin: 6px 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.intel-approval-actions {
+  display: flex;
+  gap: 10px;
+}
+.intel-approve,
+.intel-reject {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.intel-approve {
+  background: var(--operational, #1f9d6b);
+  color: #fff;
+}
+.intel-reject {
+  background: transparent;
+  border-color: var(--critical, #c0392b);
+  color: var(--critical, #c0392b);
+}
+.intel-approve:disabled,
+.intel-reject:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.intel-approval-result {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--operational, #1f9d6b);
+}

@@ -9,6 +9,7 @@ import {
   listApprovals,
   listMissions,
   listProjects,
+  type Approval,
   type Mission,
   type MissionEvent,
   type MissionTask,
@@ -62,6 +63,7 @@ export default async function MissionControlPage({
   let activeMission: Mission | null = null;
   let activeMissionTasks: MissionTask[] | null = null;
   let activeMissionEvents: MissionEvent[] | null = null;
+  let activeApproval: Approval | null = null;
 
   if (focusMissionId && missions) {
     const missionDetail = await getMission(focusMissionId);
@@ -83,6 +85,11 @@ export default async function MissionControlPage({
         activeMissionEvents = eventsRes?.events ?? null;
       }
     }
+  }
+  if (activeMission && pendingApprovals) {
+    activeApproval = (pendingApprovals as unknown as { mission_id?: string }[]).find(
+      (a) => a.mission_id === activeMission!.id,
+    ) as Approval | null;
   }
 
   const lastActivity =
@@ -136,6 +143,8 @@ export default async function MissionControlPage({
         <IntelligenceCanvas
           projects={projects ?? null}
           activeMission={activeMission}
+          activeApproval={activeApproval}
+          tasks={activeMissionTasks}
           events={activeMissionEvents}
           defaultCompanyId={DEFAULT_COMPANY_ID}
         />

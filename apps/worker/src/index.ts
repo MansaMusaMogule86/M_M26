@@ -4,6 +4,7 @@ import { insertMissionEvent, withTenant } from '@moguls/database';
 import { createLogger, activeWorkers } from '@moguls/observability';
 import { connection } from './connection.js';
 import { insertPlan } from './planning.js';
+import { executeMission } from './execute.js';
 const log = createLogger('worker');
 const missionQueue = process.env.MISSION_QUEUE_NAME ?? 'moguls-missions';
 const worker = new Worker(
@@ -48,6 +49,14 @@ const worker = new Worker(
           });
           return { missionId, taskCount: tasks.length };
         });
+      }
+      if (job.name === 'execute-mission') {
+        const { organizationId, userId, missionId } = job.data as Record<string, string | undefined>;
+        if (!organizationId || !userId || !missionId)
+          throw new Error('execute-mission job requires organizationId, userId, missionId');
+        return withTenant({ organizationId, userId, serviceRole: true }, async (client) =>
+          executeMission(client, { organizationId, userId, missionId }),
+        );
       }
       return { ignored: true };
     } finally {

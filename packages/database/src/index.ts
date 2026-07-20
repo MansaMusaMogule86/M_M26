@@ -7,5 +7,6 @@ export * from './repositories/moguls.js';
 export * from './repositories/agents.js';
 export * from './repositories/approvals.js';
 export * from './repositories/events.js';
+export * from './repositories/runtime.js';
 export * from './repositories/summary.js';
 export * from './repositories/audit.js';

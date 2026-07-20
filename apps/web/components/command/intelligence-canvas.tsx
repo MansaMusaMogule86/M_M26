@@ -19,15 +19,17 @@ import {
 } from 'lucide-react';
 import { CompanyGraph } from '@/components/company-graph';
 import { moguls } from '@/lib/moguls';
-import type { Project, Mission, MissionEvent } from '@/lib/orchestrator';
+import { recommendMoguls, type MogulRecommendation } from '@/lib/think';
+import type { Project, Mission, MissionEvent, MissionTask, Approval } from '@/lib/orchestrator';
 import { PageTransition, StaggerReveal, TextReveal } from '@/components/motion';
 
 interface IntelligenceCanvasProps {
   projects: Project[] | null;
   activeMission: Mission | null;
+  activeApproval: Approval | null;
+  tasks: MissionTask[] | null;
   events: MissionEvent[] | null;
   defaultCompanyId: string;
-  isStreaming?: boolean;
 }
 
 interface Message {
@@ -41,20 +43,32 @@ interface Message {
 export function IntelligenceCanvas({
   projects,
   activeMission,
+  activeApproval,
+  tasks,
   events,
   defaultCompanyId,
-  isStreaming = false,
 }: IntelligenceCanvasProps) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
   const [selectedProject, setSelectedProject] = useState('');
   const [selectedMoguls, setSelectedMoguls] = useState<string[]>([]);
+  const [recommendations, setRecommendations] = useState<MogulRecommendation[] | null>(null);
   const [executionMode, setExecutionMode] = useState('shadow');
   const [budget, setBudget] = useState(10);
   const [showOptions, setShowOptions] = useState(false);
   const [phase, setPhase] = useState<'idle' | 'submitting' | 'error'>('idle');
+  const [planTasks, setPlanTasks] = useState<string[]>([]);
+  const [approving, setApproving] = useState(false);
+  const [approvalResult, setApprovalResult] = useState<string | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+
+  // Seed the editable plan from the active mission's real tasks.
+  useEffect(() => {
+    if (tasks && tasks.length > 0) {
+      setPlanTasks(tasks.map((t) => String(t.title ?? t.id)));
+    }
+  }, [tasks]);
 
   // Auto-scroll to bottom
   useEffect(() => {
@@ -91,6 +105,8 @@ export function IntelligenceCanvas({
     setMessages((prev) => [...prev, userMessage]);
     setInput('');
     setPhase('submitting');
+    // Think & Suggest: explainable Mogul recommendation from intent.
+    setRecommendations(recommendMoguls(trimmed));
 
     // Map the canvas UI label to a server-accepted execution mode.
     const executionModeValue =
@@ -160,7 +176,59 @@ export function IntelligenceCanvas({
     setSelectedMoguls((prev) => (prev.includes(slug) ? prev.filter((m) => m !== slug) : [...prev, slug]));
   };
 
-  const suggestedMoguls = moguls.slice(0, 3); // AI would recommend these
+  // Pending approval -> governed execution. Calls the live decision endpoint.
+  const handleApproval = async (decision: 'approved' | 'rejected') => {
+    if (!activeApproval?.id || approving) return;
+    setApproving(true);
+    setApprovalResult(null);
+    try {
+      const response = await fetch(`/api/approvals/${activeApproval.id}/decision`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ decision, reason: decision === 'approved' ? 'Approved from Command Intelligence' : 'Rejected from Command Intelligence' }),
+      });
+      const result: unknown = await response.json().catch(() => null);
+      if (!response.ok) {
+        const message =
+          typeof result === 'object' && result !== null && 'error' in result
+            ? String((result as { error: unknown }).error)
+            : `Approval failed (HTTP ${response.status})`;
+        throw new Error(message);
+      }
+      setApprovalResult(decision === 'approved' ? 'Approved — execution queued.' : 'Rejected.');
+      router.refresh();
+    } catch (error) {
+      setApprovalResult(error instanceof Error ? error.message : 'Approval failed.');
+    } finally {
+      setApproving(false);
+    }
+  };
+
+  // Stop -> cancel the in-flight mission (governed state control).
+  const handleCancel = async () => {
+    if (!activeMission?.id) return;
+    setApproving(true);
+    try {
+      const response = await fetch(`/api/missions/${activeMission.id}`, {
+        method: 'PATCH',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ action: 'cancel' }),
+      });
+      if (response.ok) {
+        setApprovalResult('Mission cancelled.');
+        router.refresh();
+      } else {
+        setApprovalResult('Cancel failed.');
+      }
+    } catch {
+      setApprovalResult('Cancel failed.');
+    } finally {
+      setApproving(false);
+    }
+  };
+
+  const tasksForPlan = (tasks ?? []).map((t) => String(t.title ?? t.id));
+  const editablePlan = planTasks.length > 0 ? planTasks : tasksForPlan;
 
   return (
     <PageTransition className="intel-canvas">
@@ -269,23 +337,57 @@ export function IntelligenceCanvas({
                   )}
                   <p>{message.content}</p>
 
-                  {/* Mogul recommendation cards */}
-                  {message.type === 'plan' && (
+                  {/* Think & Suggest Moguls — explainable recommendations */}
+                  {recommendations && recommendations.length > 0 && (
                     <div className="intel-mogul-suggestions">
-                      <p className="intel-suggestions-title">Recommended Moguls:</p>
+                      <p className="intel-suggestions-title">Think &amp; Suggest Moguls:</p>
                       <div className="intel-mogul-chips">
-                        {suggestedMoguls.map((mogul) => (
+                        {recommendations.map((rec) => (
                           <button
-                            key={mogul.slug}
-                            className={`intel-mogul-chip ${selectedMoguls.includes(mogul.slug) ? 'selected' : ''}`}
-                            onClick={() => toggleMogul(mogul.slug)}
+                            key={rec.slug}
+                            type="button"
+                            title={rec.reason}
+                            className={`intel-mogul-chip ${selectedMoguls.includes(rec.slug) ? 'selected' : ''}`}
+                            onClick={() => toggleMogul(rec.slug)}
                           >
-                            <span className="intel-mogul-glyph">{mogul.glyph}</span>
-                            <span>{mogul.name}</span>
-                            {selectedMoguls.includes(mogul.slug) && <Check size={12} />}
+                            <span className="intel-mogul-glyph">{rec.glyph}</span>
+                            <span>{rec.name}</span>
+                            {selectedMoguls.includes(rec.slug) && <Check size={12} />}
                           </button>
                         ))}
                       </div>
+                      <ul className="intel-rec-reasons">
+                        {recommendations.map((rec) => (
+                          <li key={rec.slug}>
+                            <strong>{rec.name}:</strong> {rec.reason}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {/* Editable execution plan derived from real mission tasks */}
+                  {editablePlan.length > 0 && (
+                    <div className="intel-plan-list">
+                      <p className="intel-suggestions-title">Execution Plan:</p>
+                      <ul>
+                        {editablePlan.map((taskTitle, i) => (
+                          <li key={`${taskTitle}-${i}`}>
+                            <Edit3 size={12} />
+                            <input
+                              type="text"
+                              className="intel-plan-input"
+                              value={taskTitle}
+                              aria-label={`Plan task ${i + 1}`}
+                              onChange={(e) => {
+                                const next = [...editablePlan];
+                                next[i] = e.target.value;
+                                setPlanTasks(next);
+                              }}
+                            />
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   )}
 
@@ -310,6 +412,43 @@ export function IntelligenceCanvas({
         </StaggerReveal>
         <div ref={messagesEndRef} />
       </div>
+
+      {/* Governed approval card — pending approval for the active mission */}
+      {activeApproval && (activeApproval.state ?? '') === 'pending' && (
+        <div className="intel-approval-card" role="group" aria-label="Pending approval">
+          <div className="intel-approval-head">
+            <span className="intel-approval-dot" />
+            <span>
+              Approval required:{' '}
+              {typeof activeApproval.action === 'string' ? activeApproval.action : 'mission.execute'}
+            </span>
+          </div>
+          <p className="intel-approval-reason">
+            {typeof activeApproval.reason === 'string'
+              ? activeApproval.reason
+              : 'Review the generated mission plan before live execution.'}
+          </p>
+          <div className="intel-approval-actions">
+            <button
+              type="button"
+              className="intel-approve"
+              disabled={approving}
+              onClick={() => handleApproval('approved')}
+            >
+              <Check size={14} /> Approve &amp; execute
+            </button>
+            <button
+              type="button"
+              className="intel-reject"
+              disabled={approving}
+              onClick={() => handleApproval('rejected')}
+            >
+              Reject
+            </button>
+          </div>
+          {approvalResult && <p className="intel-approval-result">{approvalResult}</p>}
+        </div>
+      )}
 
       {/* Composer */}
       <div className="intel-composer">
@@ -359,8 +498,13 @@ export function IntelligenceCanvas({
             </div>
 
             <div className="intel-toolbar-right">
-              {isStreaming ? (
-                <button className="intel-send intel-send-stop" onClick={() => {}} title="Stop generation">
+              {activeMission && ['planning', 'awaiting_approval', 'approved', 'queued', 'running'].includes(activeMission.status ?? '') ? (
+                <button
+                  className="intel-send intel-send-stop"
+                  onClick={handleCancel}
+                  disabled={approving}
+                  title="Cancel mission"
+                >
                   <StopCircle size={16} />
                   <span>Stop</span>
                 </button>

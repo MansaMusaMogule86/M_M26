@@ -16,9 +16,12 @@ import {
   listMoguls,
   listPortfolioProjects,
   updateMissionStatus,
+  getMissionUsage,
+  transitionMission,
   withTenant,
 } from '@moguls/database';
 import { submitMission } from './mission-service.js';
+import { enqueueExecute } from './queue.js';
 import {
   approvalDecisionSchema,
   listApprovalsQuerySchema,
@@ -148,6 +151,9 @@ export async function buildApp() {
         if (approval.action === 'mission.execute' && approval.mission_id) {
           missionStatus = input.decision === 'approved' ? 'approved' : 'cancelled';
           await updateMissionStatus(client, approval.mission_id, missionStatus);
+          if (input.decision === 'approved') {
+            await enqueueExecute(approval.mission_id, ctx);
+          }
         }
         await insertMissionEvent(client, {
           organizationId: ctx.organizationId,
@@ -185,6 +191,46 @@ export async function buildApp() {
     try {
       const ctx = context(req.headers as Record<string, unknown>);
       return await withTenant(ctx, (client) => getMissionControlSummary(client));
+    } catch (error) {
+      reply.code(400);
+      return { error: errorMessage(error) };
+    }
+  });
+  // Phase 4: governed mission state controls.
+  const stateAction = (next: string, eventType: string) =>
+    async (req: import('fastify').FastifyRequest, reply: import('fastify').FastifyReply) => {
+      try {
+        const ctx = context(req.headers as Record<string, unknown>);
+        const id = (req.params as { id: string }).id;
+        const result = await withTenant(ctx, async (client) => {
+          const moved = await transitionMission(client, id, next);
+          if (!moved) {
+            reply.code(409);
+            return { error: `Illegal transition to "${next}" from current state.` };
+          }
+          await insertMissionEvent(client, {
+            organizationId: ctx.organizationId,
+            missionId: id,
+            eventType,
+            message: `Mission state changed to ${next}.`,
+          });
+          return moved;
+        });
+        return result;
+      } catch (error) {
+        reply.code(400);
+        return { error: errorMessage(error) };
+      }
+    };
+  app.post('/v1/missions/:id/pause', stateAction('paused', 'mission.paused'));
+  app.post('/v1/missions/:id/resume', stateAction('running', 'mission.resumed'));
+  app.post('/v1/missions/:id/cancel', stateAction('cancelled', 'mission.cancelled'));
+  app.get('/v1/missions/:id/usage', async (req, reply) => {
+    try {
+      const ctx = context(req.headers as Record<string, unknown>);
+      const id = (req.params as { id: string }).id;
+      const usage = await withTenant(ctx, (client) => getMissionUsage(client, id));
+      return { usage };
     } catch (error) {
       reply.code(400);
       return { error: errorMessage(error) };
