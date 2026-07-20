@@ -24,6 +24,20 @@ export async function createMission(
   return result.rows[0];
 }
 
+export async function listMissions(
+  client: PoolClient,
+  options: { status?: string | undefined; limit?: number | undefined } = {},
+) {
+  const limit = Math.min(Math.max(options.limit ?? 50, 1), 200);
+  const result = options.status
+    ? await client.query('select * from missions where status = $1 order by created_at desc limit $2', [
+        options.status,
+        limit,
+      ])
+    : await client.query('select * from missions order by created_at desc limit $1', [limit]);
+  return result.rows;
+}
+
 export async function getMission(client: PoolClient, id: string) {
   const mission = await client.query('select * from missions where id = $1', [id]);
   const tasks = await client.query('select * from mission_tasks where mission_id = $1 order by created_at', [

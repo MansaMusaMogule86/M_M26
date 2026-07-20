@@ -1,17 +1,51 @@
 @import 'tailwindcss';
 
+/* ---------------------------------------------------------------------------
+   Obsidian Command Core — Tailwind v4 theme tokens.
+   Exposes utilities: bg-obsidian / bg-panel / bg-panel-raised / bg-gold /
+   bg-gold-luminous / bg-ivory / bg-muted / bg-teal / bg-green / bg-red,
+   plus text-*, border-* variants of the same, and font-body / font-display.
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-obsidian: #040505;
+  --color-panel: #0b0d0e;
+  --color-panel-raised: #111416;
+  --color-gold: #d6ad55;
+  --color-gold-luminous: #f1d184;
+  --color-ivory: #f3efe5;
+  --color-muted: #898b88;
+  --color-teal: #43e4c8;
+  --color-green: #62d88c;
+  --color-red: #e26464;
+  --font-body: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
+}
+
 :root {
-  --bg: #06070b;
-  --panel: #0f1118;
-  --panel-2: #151824;
-  --line: rgba(255, 255, 255, 0.1);
-  --text: #f4efe4;
-  --muted: #9ca3b5;
-  --gold: #d4af6a;
+  /* Core palette (existing variable names preserved, values remapped) */
+  --bg: #040505;
+  --panel: #0b0d0e;
+  --panel-2: #111416;
+  --panel-raised: #111416;
+  --line: rgba(243, 239, 229, 0.08);
+  --line-metal: rgba(214, 173, 85, 0.24);
+  --text: #f3efe5;
+  --muted: #898b88;
+  --gold: #d6ad55;
+  --gold-luminous: #f1d184;
   --gold-deep: #8d6d34;
-  --green: #5ccb8f;
+  --green: #62d88c;
   --red: #e26464;
+  --teal: #43e4c8;
   --blue: #7cb7e0;
+
+  /* Typography (wired to next/font in app/layout.tsx) */
+  --font-body: var(--font-inter), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-playfair), Georgia, 'Times New Roman', serif;
+
+  /* Restrained elevation */
+  --shadow-raised: inset 0 1px 0 rgba(243, 239, 229, 0.03), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-overlay: 0 16px 48px rgba(0, 0, 0, 0.5);
 }
 * {
   box-sizing: border-box;
@@ -23,8 +57,11 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(circle at 80% 0%, rgba(65, 55, 34, 0.25), transparent 30%), var(--bg);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Subtle radial light field: champagne falloff top-right, faint teal base */
+  background:
+    radial-gradient(900px 520px at 80% -10%, rgba(214, 173, 85, 0.07), transparent 60%),
+    radial-gradient(720px 520px at 8% 110%, rgba(67, 228, 200, 0.035), transparent 60%), var(--bg);
+  font-family: var(--font-body);
 }
 a {
   color: inherit;
@@ -35,6 +72,19 @@ textarea,
 input {
   font: inherit;
 }
+:where(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--gold-luminous);
+  outline-offset: 2px;
+}
+
+/* Fine metallic border hook for premium surfaces */
+.edge-metal {
+  border: 1px solid var(--line-metal);
+}
+
+/* ---------------------------------------------------------------------------
+   App shell
+   --------------------------------------------------------------------------- */
 .app-shell {
   min-height: 100vh;
   display: grid;
@@ -42,7 +92,7 @@ input {
 }
 .sidebar {
   border-right: 1px solid var(--line);
-  background: rgba(5, 6, 10, 0.94);
+  background: rgba(4, 5, 5, 0.94);
   padding: 24px 18px;
   display: flex;
   flex-direction: column;
@@ -50,6 +100,14 @@ input {
   position: sticky;
   top: 0;
   height: 100vh;
+}
+.sidebar nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 .brand {
   display: flex;
@@ -61,19 +119,27 @@ input {
 .brand-mark {
   width: 38px;
   height: 38px;
+  flex: 0 0 38px;
   border: 1px solid var(--gold);
   display: grid;
   place-items: center;
   color: var(--gold);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 22px;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
 }
-.brand div {
+.brand:hover .brand-mark {
+  color: var(--gold-luminous);
+  border-color: var(--gold-luminous);
+}
+.brand-text {
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
-.brand small {
+.brand-text small {
   color: var(--muted);
 }
 .nav-group {
@@ -82,35 +148,99 @@ input {
   gap: 4px;
   margin-bottom: 18px;
 }
-.nav-group p {
-  color: #666e80;
+.nav-group-label {
+  margin: 0;
+  color: #6f7268;
   text-transform: uppercase;
   font-size: 10px;
   letter-spacing: 0.18em;
-  padding: 0 10px;
+  padding: 0 12px 4px;
 }
-.nav-group a {
-  padding: 9px 10px;
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 12px;
   border: 1px solid transparent;
-  color: #bdc2cf;
+  color: #b9bcb4;
   font-size: 13px;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease;
 }
-.nav-group a:hover {
+.nav-link:hover {
   border-color: var(--line);
   background: var(--panel);
-  color: white;
+  color: var(--text);
+}
+.nav-link.active {
+  background: linear-gradient(90deg, rgba(214, 173, 85, 0.12), rgba(214, 173, 85, 0.02));
+  border-color: var(--line-metal);
+  color: var(--gold-luminous);
+}
+.nav-link-icon {
+  flex: 0 0 auto;
+}
+.nav-section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  background: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: #6f7268;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  transition: color 0.18s ease;
+}
+.nav-section-toggle:hover {
+  color: var(--text);
+}
+.nav-chevron {
+  transition: transform 0.18s ease;
+}
+.nav-chevron.open {
+  transform: rotate(180deg);
+}
+.nav-section-items {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 .sidebar-footer {
   margin-top: auto;
-  color: var(--muted);
+  color: var(--green);
   font-size: 12px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
+.sidebar-footer-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sidebar-footer-label small {
+  color: var(--muted);
+  font-size: 10px;
+}
+.sidebar-footer.offline {
+  color: var(--red);
+}
+.sidebar-footer.offline .status-dot {
+  background: var(--red);
+  box-shadow: 0 0 12px rgba(226, 100, 100, 0.65);
+}
 .status-dot {
   width: 7px;
   height: 7px;
+  flex: 0 0 7px;
   border-radius: 50%;
   background: var(--green);
   box-shadow: 0 0 12px var(--green);
@@ -125,7 +255,7 @@ input {
   align-items: center;
   justify-content: space-between;
   padding: 0 32px;
-  background: rgba(6, 7, 11, 0.76);
+  background: rgba(4, 5, 5, 0.76);
   backdrop-filter: blur(14px);
   position: sticky;
   top: 0;
@@ -147,6 +277,59 @@ input {
   align-items: center;
   gap: 12px;
 }
+.topbar-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  transition: border-color 0.18s ease;
+}
+.topbar-search:focus-within {
+  border-color: var(--line-metal);
+}
+.topbar-search input {
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: var(--text);
+  font-size: 12px;
+  width: 180px;
+}
+.topbar-icon-btn {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+.topbar-icon-btn:hover {
+  color: var(--text);
+  border-color: var(--line-metal);
+}
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #15120b;
+  font-size: 9px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
 kbd,
 .status-pill {
   border: 1px solid var(--line);
@@ -154,6 +337,15 @@ kbd,
   padding: 7px 10px;
   color: var(--muted);
   font-size: 11px;
+}
+a.status-pill {
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+a.status-pill:hover {
+  color: var(--gold-luminous);
+  border-color: var(--line-metal);
 }
 .avatar {
   width: 34px;
@@ -170,6 +362,10 @@ main {
   max-width: 1600px;
   margin: 0 auto;
 }
+
+/* ---------------------------------------------------------------------------
+   Page primitives (existing contracts — do not rename)
+   --------------------------------------------------------------------------- */
 .page-stack {
   display: flex;
   flex-direction: column;
@@ -179,7 +375,7 @@ main {
   max-width: 900px;
 }
 .page-header h1 {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-weight: 400;
   font-size: 42px;
   margin: 8px 0 10px;
@@ -197,12 +393,16 @@ main {
 .metric-card,
 .mm-card {
   border: 1px solid var(--line);
-  background: linear-gradient(145deg, rgba(22, 25, 35, 0.95), rgba(10, 12, 18, 0.95));
+  background: linear-gradient(145deg, rgba(17, 20, 22, 0.95), rgba(7, 8, 9, 0.95));
   padding: 18px;
   min-height: 132px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+.mm-card-raised {
+  background: var(--panel-raised);
+  box-shadow: var(--shadow-raised);
 }
 .metric-card span {
   color: var(--muted);
@@ -211,7 +411,7 @@ main {
   font-size: 10px;
 }
 .metric-card strong {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 30px;
   font-weight: 400;
 }
@@ -234,7 +434,7 @@ main {
 }
 .panel {
   border: 1px solid var(--line);
-  background: rgba(14, 16, 23, 0.9);
+  background: rgba(11, 13, 14, 0.9);
   padding: 22px;
 }
 .panel h2 {
@@ -276,7 +476,9 @@ main {
   display: flex;
   gap: 14px;
   min-height: 180px;
-  transition: 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 .mogul-card:hover {
   border-color: var(--gold-deep);
@@ -290,8 +492,8 @@ main {
   display: grid;
   place-items: center;
   color: var(--gold);
-  font-family: Georgia, serif;
-  font-size: 22px;
+  font-family: var(--font-display);
+  font-size: 20px;
 }
 .mogul-card div:last-child {
   display: flex;
@@ -312,7 +514,7 @@ main {
 }
 .command-box {
   border: 1px solid var(--gold-deep);
-  background: linear-gradient(145deg, rgba(31, 26, 16, 0.5), rgba(11, 12, 18, 0.95));
+  background: linear-gradient(145deg, rgba(31, 26, 16, 0.5), rgba(9, 10, 12, 0.95));
   padding: 22px;
   display: flex;
   flex-direction: column;
@@ -324,7 +526,7 @@ main {
 }
 .command-box textarea {
   min-height: 110px;
-  background: #08090d;
+  background: #060707;
   border: 1px solid var(--line);
   color: var(--text);
   padding: 14px;
@@ -349,6 +551,23 @@ main {
   padding: 11px 16px;
   font-weight: 700;
   cursor: pointer;
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+.command-row button:hover,
+.mm-button:hover {
+  background: var(--gold-luminous);
+}
+.mm-button-ghost {
+  background: transparent;
+  border: 1px solid var(--line-metal);
+  color: var(--gold);
+}
+.mm-button-ghost:hover {
+  background: rgba(214, 173, 85, 0.08);
+  color: var(--gold-luminous);
 }
 .command-row button:disabled {
   opacity: 0.55;
@@ -375,7 +594,7 @@ main {
 }
 .empty-state strong {
   color: var(--text);
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 24px;
   font-weight: 400;
 }
@@ -436,6 +655,7 @@ td strong {
   color: var(--muted);
   border: 1px solid var(--line);
   padding: 9px 12px;
+  cursor: pointer;
 }
 .tabs button.active {
   color: var(--gold);
@@ -447,7 +667,7 @@ td strong {
   gap: 12px;
 }
 .form-grid input {
-  background: #08090d;
+  background: #060707;
   color: var(--text);
   border: 1px solid var(--line);
   padding: 12px;
@@ -456,7 +676,91 @@ td strong {
   background: var(--gold);
   border: 0;
   font-weight: 700;
+  cursor: pointer;
 }
+
+/* ---------------------------------------------------------------------------
+   Status tone badges — dot + label, never color alone.
+   Shape carries meaning: circle = flowing, square = halted, diamond = decision,
+   hollow = simulated. `live` pulses (disabled under reduced motion).
+   --------------------------------------------------------------------------- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--line);
+  padding: 5px 10px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.status-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.status-active {
+  color: var(--teal);
+}
+.status-active::before {
+  background: var(--teal);
+  box-shadow: 0 0 8px rgba(67, 228, 200, 0.55);
+}
+.status-ready {
+  color: var(--green);
+}
+.status-ready::before {
+  background: var(--green);
+}
+.status-blocked {
+  color: var(--red);
+}
+.status-blocked::before {
+  background: var(--red);
+  border-radius: 1px;
+}
+.status-approval {
+  color: var(--gold);
+}
+.status-approval::before {
+  background: var(--gold);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.status-live {
+  color: var(--green);
+}
+.status-live::before {
+  background: var(--green);
+  animation: status-pulse 2s ease-out infinite;
+}
+.status-demo {
+  color: var(--muted);
+  border-style: dashed;
+}
+.status-demo::before {
+  background: transparent;
+  border: 1px solid var(--muted);
+}
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(98, 216, 140, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(98, 216, 140, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(98, 216, 140, 0);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Responsive
+   --------------------------------------------------------------------------- */
 @media (max-width: 1100px) {
   .metric-grid,
   .mogul-grid {
@@ -465,27 +769,56 @@ td strong {
   .grid-2 {
     grid-template-columns: 1fr;
   }
+  /* Icon rail: labels are visually hidden (kept in the accessibility tree),
+     not zero-sized — 44px touch targets stay intact. */
   .app-shell {
-    grid-template-columns: 78px 1fr;
+    grid-template-columns: 76px 1fr;
   }
   .sidebar {
-    padding: 20px 10px;
+    padding: 20px 12px;
+    align-items: center;
   }
-  .brand div,
-  .nav-group p,
-  .nav-group a,
-  .sidebar-footer {
-    font-size: 0;
+  .sidebar nav {
+    align-items: center;
+    width: 100%;
   }
-  .nav-group a {
-    height: 34px;
-    padding: 0;
+  .nav-group {
+    align-items: center;
+    width: 100%;
   }
   .brand {
     justify-content: center;
+    padding: 0 0 18px;
+    width: 100%;
   }
   .brand-mark {
     width: 36px;
+    flex-basis: 36px;
+  }
+  .nav-link,
+  .nav-section-toggle {
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+  .nav-section-items {
+    align-items: center;
+  }
+  .brand-text,
+  .nav-group-label,
+  .nav-label,
+  .sidebar-footer-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
   .sidebar-footer {
     justify-content: center;
@@ -498,6 +831,9 @@ td strong {
   .topbar {
     padding: 0 16px;
   }
+  .topbar-search input {
+    width: 110px;
+  }
   .metric-grid,
   .mogul-grid {
     grid-template-columns: 1fr;
@@ -507,5 +843,20 @@ td strong {
   }
   .form-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: all transitions/animations defined above collapse to
+   near-instant so the interface never relies on motion.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

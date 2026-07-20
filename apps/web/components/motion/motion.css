@@ -1,0 +1,121 @@
+/* ---------------------------------------------------------------------------
+   Motion primitives — Obsidian Command Core. Scoped with the `.mo-` prefix.
+   Uses the global design tokens from app/globals.css. The global reduced-motion
+   guard covers these animations too; JS-driven motion also checks it directly.
+   --------------------------------------------------------------------------- */
+
+.mo-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* TextReveal — masked line reveal */
+.mo-mask {
+  display: block;
+  overflow: hidden;
+}
+.mo-mask-line {
+  display: block;
+  will-change: transform;
+}
+
+/* PulseIndicator — status dot, shape + color (never color alone) */
+.mo-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.mo-pulse-active {
+  background: var(--teal);
+  box-shadow: 0 0 8px rgba(67, 228, 200, 0.5);
+}
+.mo-pulse-ready {
+  background: var(--green);
+}
+.mo-pulse-blocked {
+  background: var(--red);
+  border-radius: 1px;
+}
+.mo-pulse-approval {
+  background: var(--gold);
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+.mo-pulse-live {
+  background: var(--green);
+}
+.mo-pulse-demo {
+  background: transparent;
+  border: 1px solid var(--muted);
+}
+.mo-pulse-pulsing {
+  animation: mo-pulse-ring 2s ease-out infinite;
+}
+@keyframes mo-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(98, 216, 140, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(98, 216, 140, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(98, 216, 140, 0);
+  }
+}
+
+/* SignalPath — connection line + traveling dot */
+.mo-signal-path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-opacity: 0.22;
+  stroke-width: 1;
+}
+.mo-signal-active {
+  stroke: var(--teal);
+  stroke-opacity: 0.45;
+}
+.mo-signal-ready {
+  stroke: var(--green);
+  stroke-opacity: 0.4;
+}
+.mo-signal-approval {
+  stroke: var(--gold);
+  stroke-opacity: 0.45;
+}
+.mo-signal-blocked {
+  stroke: var(--red);
+  stroke-opacity: 0.35;
+  stroke-dasharray: 3 5;
+}
+.mo-signal-dot-active {
+  fill: var(--teal);
+}
+.mo-signal-dot-ready {
+  fill: var(--green);
+}
+.mo-signal-dot-approval {
+  fill: var(--gold-luminous);
+}
+.mo-signal-dot-blocked {
+  fill: var(--red);
+}
+.mo-signal-dot-idle {
+  fill: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mo-pulse-pulsing {
+    animation: none;
+  }
+}

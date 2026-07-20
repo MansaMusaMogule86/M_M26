@@ -7,7 +7,7 @@ export async function appendAuditEvent(
     actorType: string;
     actorId: string;
     action: string;
-    reason?: string;
+    reason?: string | undefined;
     entityType?: string;
     entityId?: string;
     missionId?: string;

@@ -1,6 +1,6 @@
 import '@moguls/config/load-env';
 import { Worker } from 'bullmq';
-import { withTenant } from '@moguls/database';
+import { insertMissionEvent, withTenant } from '@moguls/database';
 import { createLogger, activeWorkers } from '@moguls/observability';
 import { connection } from './connection.js';
 import { insertPlan } from './planning.js';
@@ -20,12 +20,32 @@ const worker = new Worker(
             "update missions set status='planning',started_at=coalesce(started_at,now()) where id=$1",
             [missionId],
           );
+          await insertMissionEvent(client, {
+            organizationId,
+            missionId,
+            eventType: 'mission.planning.started',
+            message: 'Mission planning started.',
+          });
           const tasks = await insertPlan(client, missionId, intent);
+          await insertMissionEvent(client, {
+            organizationId,
+            missionId,
+            eventType: 'mission.plan.created',
+            message: `Mission plan created with ${tasks.length} tasks.`,
+            payload: { taskCount: tasks.length },
+          });
           await client.query("update missions set status='awaiting_approval' where id=$1", [missionId]);
           await client.query(
             `insert into approvals(organization_id,mission_id,action,state,requested_by_type,requested_by_id,required_role,reason,payload) values($1,$2,'mission.execute','pending','system','mission-planner','owner','Review the generated mission plan before live execution.',$3)`,
             [organizationId, missionId, JSON.stringify({ taskCount: tasks.length })],
           );
+          await insertMissionEvent(client, {
+            organizationId,
+            missionId,
+            eventType: 'mission.awaiting_approval',
+            message: 'Mission is awaiting owner approval before execution.',
+            payload: { taskCount: tasks.length },
+          });
           return { missionId, taskCount: tasks.length };
         });
       }

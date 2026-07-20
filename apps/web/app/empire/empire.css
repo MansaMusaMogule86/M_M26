@@ -1,0 +1,571 @@
+/* ---------------------------------------------------------------------------
+   Empire Portfolio surfaces — route-scoped styles for /empire, /moguls,
+   /agents, /approvals, /workflows, /memory, /integrations, /analytics,
+   /settings. Prefixed `ep-` to stay clear of the global shell contracts in
+   app/globals.css (owned by another workstream). Tokens come from :root.
+   --------------------------------------------------------------------------- */
+
+.ep-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+}
+.ep-stat {
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(17, 20, 22, 0.95), rgba(7, 8, 9, 0.95));
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 96px;
+}
+.ep-stat span {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+}
+.ep-stat strong {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--text);
+}
+.ep-stat small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* Filter bars */
+.ep-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.ep-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ep-filter-label {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 10px;
+  margin-right: 2px;
+}
+.ep-filter-chip {
+  min-height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease,
+    background-color 0.18s ease;
+}
+.ep-filter-chip:hover {
+  color: var(--text);
+  border-color: var(--line-metal);
+}
+.ep-filter-chip[aria-pressed='true'] {
+  color: var(--gold-luminous);
+  border-color: var(--gold-deep);
+  background: linear-gradient(90deg, rgba(214, 173, 85, 0.12), rgba(214, 173, 85, 0.02));
+}
+.ep-filter-chip .ep-count {
+  font-size: 10px;
+  color: var(--muted);
+}
+a.ep-filter-chip {
+  text-decoration: none;
+}
+
+/* Project cards */
+.ep-project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.ep-project-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 240px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.ep-project-card:hover {
+  border-color: var(--gold-deep);
+  transform: translateY(-2px);
+}
+.ep-project-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ep-project-card-head h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ep-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.ep-project-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ep-kv-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 12px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+.ep-kv-row:first-child {
+  border-top: 0;
+}
+.ep-kv-row dt {
+  color: var(--muted);
+  margin: 0;
+  flex: 0 0 auto;
+}
+.ep-kv-row dd {
+  margin: 0;
+  color: var(--text);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.ep-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ep-progress-track {
+  height: 6px;
+  border: 1px solid var(--line);
+  background: #060707;
+  position: relative;
+}
+.ep-progress-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+}
+.ep-progress-note {
+  color: var(--muted);
+  font-size: 11px;
+}
+.ep-card-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ep-next-action {
+  font-size: 11px;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.ep-text-link {
+  color: var(--gold);
+  font-size: 12px;
+  border-bottom: 1px solid transparent;
+  transition:
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+.ep-text-link:hover {
+  color: var(--gold-luminous);
+  border-color: var(--gold-luminous);
+}
+
+/* Table / card responsive pair for /empire/projects */
+.ep-table-view {
+  display: none;
+}
+.ep-cards-view {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (min-width: 1100px) {
+  .ep-table-view {
+    display: block;
+  }
+  .ep-cards-view {
+    display: none;
+  }
+}
+.ep-sort-link {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+.ep-sort-link:hover,
+.ep-sort-link[aria-current='true'] {
+  color: var(--gold-luminous);
+}
+
+/* Readiness meter (mogul command) */
+.ep-readiness {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ep-readiness-track {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+.ep-readiness-seg {
+  height: 6px;
+  border: 1px solid var(--line);
+  background: #060707;
+}
+.ep-readiness-seg.done {
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+  border-color: var(--gold-deep);
+}
+.ep-readiness-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+.ep-readiness-label strong {
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Mogul cards extend the global .mogul-grid look with richer bodies */
+.ep-mogul-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 260px;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.ep-mogul-card:hover {
+  border-color: var(--gold-deep);
+  transform: translateY(-2px);
+}
+.ep-mogul-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.ep-mogul-head h3 {
+  margin: 0;
+  font-size: 16px;
+}
+.ep-mogul-head p {
+  margin: 2px 0 0;
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ep-mogul-summary {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 12px;
+  margin: 0;
+}
+.ep-limitation {
+  border-left: 2px solid var(--gold-deep);
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Inline notice (honest staged/blocked states) */
+.ep-notice {
+  border: 1px solid var(--line-metal);
+  background: linear-gradient(145deg, rgba(31, 26, 16, 0.5), rgba(9, 10, 12, 0.95));
+  padding: 16px 18px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.ep-notice p {
+  margin: 0;
+}
+.ep-notice small {
+  display: block;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.ep-notice-marker {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  margin-top: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.ep-notice-muted {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--muted);
+}
+.ep-notice-muted .ep-notice-marker {
+  background: var(--muted);
+}
+
+/* Forms (intake foundation, memory search) */
+.ep-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ep-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ep-field label {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 10px;
+}
+.ep-field input,
+.ep-field select,
+.ep-field textarea {
+  background: #060707;
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 12px;
+  min-height: 44px;
+  outline: none;
+  font-size: 13px;
+  width: 100%;
+}
+.ep-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.ep-field input:focus,
+.ep-field select:focus,
+.ep-field textarea:focus {
+  border-color: var(--gold);
+}
+.ep-field input:disabled,
+.ep-field select:disabled,
+.ep-field textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.ep-field small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.ep-search-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+/* Layout helpers */
+.ep-grid-2 {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 16px;
+  align-items: start;
+}
+.ep-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.ep-section-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ep-panel-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.ep-panel-sub {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+.ep-muted {
+  color: var(--muted);
+}
+.ep-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.ep-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ep-list {
+  display: flex;
+  flex-direction: column;
+}
+.ep-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.ep-list-row:first-child {
+  border-top: 0;
+}
+.ep-list-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ep-list-row-main small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.ep-glyph-lg {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 30px;
+}
+.ep-header-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.ep-header-row h1 {
+  margin: 0;
+}
+.ep-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.ep-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.ep-actions-row .mm-button,
+.ep-actions-row .mm-button-ghost {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.ep-mm-disabled,
+.mm-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.mm-button:disabled:hover {
+  background: var(--gold);
+}
+
+/* Provider / integration grid */
+.ep-provider-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.ep-provider-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 140px;
+}
+.ep-provider-card h3 {
+  margin: 0;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .ep-stat-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ep-project-grid,
+  .ep-provider-grid,
+  .ep-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ep-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .ep-stat-strip,
+  .ep-project-grid,
+  .ep-cards-view,
+  .ep-provider-grid,
+  .ep-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .ep-search-row {
+    grid-template-columns: 1fr;
+  }
+  .ep-kv-row dd {
+    max-width: 60%;
+  }
+}

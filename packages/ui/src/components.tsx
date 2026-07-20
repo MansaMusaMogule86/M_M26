@@ -3,10 +3,14 @@ import type { ButtonHTMLAttributes, HTMLAttributes, PropsWithChildren } from 're
 export function Card({
   children,
   className = '',
+  raised = false,
   ...props
-}: PropsWithChildren<HTMLAttributes<HTMLDivElement>>) {
+}: PropsWithChildren<HTMLAttributes<HTMLDivElement> & { raised?: boolean }>) {
   return (
-    <section className={`mm-card ${className}`} {...props}>
+    <section
+      className={`mm-card${raised ? ' mm-card-raised' : ''}${className ? ` ${className}` : ''}`}
+      {...props}
+    >
       {children}
     </section>
   );
@@ -15,10 +19,12 @@ export function Card({
 export function Button({
   children,
   className = '',
+  variant = 'primary',
   ...props
-}: PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement>>) {
+}: PropsWithChildren<ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'ghost' }>) {
+  const variantClass = variant === 'ghost' ? ' mm-button-ghost' : '';
   return (
-    <button className={`mm-button ${className}`} {...props}>
+    <button className={`mm-button${variantClass}${className ? ` ${className}` : ''}`} {...props}>
       {children}
     </button>
   );
@@ -27,6 +33,7 @@ export function Button({
 export function StatusChip({
   children,
   tone = 'neutral',
-}: PropsWithChildren<{ tone?: 'neutral' | 'positive' | 'warning' | 'critical' }>) {
-  return <span className={`mm-chip mm-chip-${tone}`}>{children}</span>;
+  className = '',
+}: PropsWithChildren<{ tone?: 'neutral' | 'positive' | 'warning' | 'critical'; className?: string }>) {
+  return <span className={`mm-chip mm-chip-${tone}${className ? ` ${className}` : ''}`}>{children}</span>;
 }

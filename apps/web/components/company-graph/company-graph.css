@@ -1,0 +1,283 @@
+/* ---------------------------------------------------------------------------
+   Living Company Graph — Obsidian Command Core. Scoped with the `.cg-` prefix.
+   Pure SVG + CSS transforms. All motion collapses under reduced motion.
+   --------------------------------------------------------------------------- */
+
+.cg-wrap {
+  position: relative;
+  width: 100%;
+}
+.cg-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Orbital drift: the node ring rotates slowly while each node counter-rotates
+   around its own center so glyphs and labels stay upright. */
+.cg-orbit {
+  animation: cg-spin 120s linear infinite;
+}
+.cg-counter {
+  animation: cg-spin-rev 120s linear infinite;
+}
+.cg-breathe {
+  animation: cg-breathe 3.8s ease-in-out infinite;
+}
+.cg-satellites {
+  animation: cg-spin 9s linear infinite;
+}
+@keyframes cg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cg-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes cg-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.055);
+  }
+}
+
+/* Nodes — state is shape + color, never color alone. */
+.cg-node {
+  cursor: pointer;
+}
+.cg-node:focus,
+.cg-node:focus-visible {
+  outline: none;
+}
+.cg-node-ring {
+  fill: none;
+  stroke: var(--muted);
+  stroke-opacity: 0.45;
+  stroke-width: 1;
+  transition: stroke-opacity 0.2s ease;
+}
+.cg-node-core {
+  fill: var(--panel);
+}
+.cg-node-active .cg-node-ring {
+  stroke: var(--teal);
+  stroke-opacity: 0.9;
+}
+.cg-node-approval .cg-node-ring {
+  stroke: var(--gold);
+  stroke-opacity: 0.9;
+}
+.cg-node-blocked .cg-node-ring {
+  stroke: var(--red);
+  stroke-opacity: 0.8;
+}
+.cg-node-idle .cg-node-ring {
+  stroke: var(--muted);
+  stroke-opacity: 0.35;
+}
+.cg-node:hover .cg-node-ring,
+.cg-node:focus-visible .cg-node-ring {
+  stroke-opacity: 1;
+}
+.cg-node-selected .cg-node-ring {
+  stroke: var(--gold-luminous);
+  stroke-opacity: 1;
+}
+.cg-glyph {
+  fill: var(--gold);
+  font-family: var(--font-display);
+  font-size: 17px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.cg-node-idle .cg-glyph {
+  fill: var(--muted);
+}
+.cg-name {
+  fill: var(--ivory);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.cg-node-idle .cg-name {
+  fill: var(--muted);
+}
+.cg-focus-ring {
+  fill: none;
+  stroke: var(--gold-luminous);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+  opacity: 0;
+}
+.cg-node:focus-visible .cg-focus-ring {
+  opacity: 0.9;
+}
+.cg-marker-blocked {
+  fill: var(--red);
+}
+.cg-marker-approval {
+  fill: var(--gold);
+}
+.cg-satellite {
+  fill: var(--teal);
+  fill-opacity: 0.85;
+}
+
+/* Connections */
+.cg-link-dormant {
+  fill: none;
+  stroke: var(--muted);
+  stroke-opacity: 0.14;
+  stroke-width: 1;
+}
+.cg-link-emph .mo-signal-path {
+  stroke-opacity: 0.85;
+}
+
+/* Mission core */
+.cg-core-ring {
+  fill: none;
+  stroke: var(--gold);
+  stroke-opacity: 0.7;
+}
+.cg-core-fill {
+  fill: rgba(214, 173, 85, 0.06);
+}
+.cg-core-halo {
+  fill: none;
+  stroke: var(--line-metal);
+  stroke-opacity: 0.5;
+}
+.cg-core-progress {
+  fill: none;
+  stroke: var(--gold-luminous);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cg-core-label {
+  fill: var(--ivory);
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  text-anchor: middle;
+}
+.cg-core-status {
+  fill: var(--muted);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-anchor: middle;
+}
+.cg-core-dormant-ring {
+  stroke: var(--muted);
+  stroke-dasharray: 3 5;
+  stroke-opacity: 0.5;
+}
+.cg-core-dormant .cg-core-label {
+  fill: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+}
+
+/* Inspector */
+.cg-inspector {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  min-width: 220px;
+  max-width: 280px;
+  border: 1px solid var(--line-metal);
+  background: rgba(11, 13, 14, 0.92);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-raised);
+}
+.cg-inspector-hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.cg-inspector-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cg-inspector-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.cg-inspector-glyph {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+.cg-inspector-head strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.cg-inspector-stats {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+}
+.cg-inspector-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cg-inspector-stats dt {
+  color: var(--muted);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+.cg-inspector-stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  color: var(--ivory);
+}
+
+.cg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .cg-inspector {
+    position: static;
+    margin-top: 12px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-orbit,
+  .cg-counter,
+  .cg-breathe,
+  .cg-satellites {
+    animation: none !important;
+  }
+}
