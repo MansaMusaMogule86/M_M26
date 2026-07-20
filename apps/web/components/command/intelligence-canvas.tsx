@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   Bot,
@@ -27,15 +28,7 @@ interface IntelligenceCanvasProps {
   projects: Project[] | null;
   activeMission: Mission | null;
   events: MissionEvent[] | null;
-  onSendIntent: (
-    intent: string,
-    options: {
-      projectId?: string;
-      moguls: string[];
-      mode: string;
-      budget: number;
-    },
-  ) => void;
+  defaultCompanyId: string;
   isStreaming?: boolean;
 }
 
@@ -51,17 +44,19 @@ export function IntelligenceCanvas({
   projects,
   activeMission,
   events,
-  onSendIntent,
+  defaultCompanyId,
   isStreaming = false,
 }: IntelligenceCanvasProps) {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<Message[]>([]);
-  const [selectedProject, setSelectedProject] = useState<string>('');
+  const [selectedProject, setSelectedProject] = useState('');
   const [selectedMoguls, setSelectedMoguls] = useState<string[]>([]);
   const [executionMode, setExecutionMode] = useState('shadow');
   const [budget, setBudget] = useState(10);
   const [showOptions, setShowOptions] = useState(false);
+  const [phase, setPhase] = useState<'idle' | 'submitting' | 'error'>('idle');
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
   // Auto-scroll to bottom
   useEffect(() => {
@@ -86,23 +81,75 @@ export function IntelligenceCanvas({
     }
   }, [events]);
 
-  const handleSend = () => {
-    if (!input.trim()) return;
+  const handleSend = async () => {
+    const trimmed = input.trim();
+    if (!trimmed || phase === 'submitting') return;
 
     const userMessage: Message = {
       id: `user-${Date.now()}`,
       role: 'user',
-      content: input,
+      content: trimmed,
     };
-
     setMessages((prev) => [...prev, userMessage]);
-    onSendIntent(input, {
-      projectId: selectedProject,
-      moguls: selectedMoguls,
-      mode: executionMode,
-      budget,
-    });
     setInput('');
+    setPhase('submitting');
+
+    // Map the canvas UI label to a server-accepted execution mode.
+    const executionModeValue =
+      executionMode === 'controlled' ? 'approval_required' : executionMode;
+
+    const body: Record<string, unknown> = {
+      companyId: defaultCompanyId,
+      intent: trimmed,
+      executionMode: executionModeValue,
+      requestedMoguls: selectedMoguls,
+      maxCostUsd: typeof budget === 'number' && budget >= 0 ? budget : 10,
+    };
+    if (selectedProject) body.projectId = selectedProject;
+
+    try {
+      const response = await fetch('/api/missions', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      });
+      const result: unknown = await response.json().catch(() => null);
+      if (!response.ok) {
+        const message =
+          typeof result === 'object' && result !== null && 'error' in result
+            ? String((result as { error: unknown }).error)
+            : `Mission creation failed (HTTP ${response.status})`;
+        throw new Error(message);
+      }
+      const id =
+        typeof result === 'object' && result !== null && 'id' in result
+          ? String((result as { id: unknown }).id)
+          : null;
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `system-${Date.now()}`,
+          role: 'assistant',
+          content: id
+            ? `Mission accepted — entered planning (${id}). Watch it in the execution rail.`
+            : 'Mission accepted — entered planning.',
+          type: 'text',
+        },
+      ]);
+      setPhase('idle');
+      router.refresh();
+    } catch (error) {
+      setPhase('error');
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `system-${Date.now()}`,
+          role: 'assistant',
+          content: error instanceof Error ? error.message : 'Mission creation failed.',
+          type: 'text',
+        },
+      ]);
+    }
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {

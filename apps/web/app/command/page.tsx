@@ -158,10 +158,7 @@ export default async function MissionControlPage({
           projects={projects ?? null}
           activeMission={activeMission}
           events={activeMissionEvents}
-          onSendIntent={(intent, options) => {
-            // This will be handled by client-side navigation to trigger the composer
-            console.log('Intent:', intent, options);
-          }}
+          defaultCompanyId={DEFAULT_COMPANY_ID}
         />
 
         {/* Right Rail: Live Execution */}
