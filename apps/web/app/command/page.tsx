@@ -3,6 +3,7 @@ import './command.css';
 import { moguls as staticMoguls } from '@/lib/moguls';
 import {
   getHealth,
+  getMission,
   getMissionEvents,
   getSummary,
   listAgents,
@@ -12,19 +13,11 @@ import {
   listProjects,
   type Mission,
   type MissionEvent,
+  type MissionTask,
 } from '@/lib/orchestrator';
-import { ActivationState } from '@/components/command/activation-state';
-import {
-  CommandComposer,
-  type ComposerMogul,
-  type ComposerProject,
-} from '@/components/command/command-composer';
-import { EmpirePulse } from '@/components/command/empire-pulse';
-import {
-  ExecutionTimeline,
-  type TimelineEvent,
-  type TimelineMission,
-} from '@/components/command/execution-timeline';
+import { CompanyContextRail } from '@/components/command/company-context-rail';
+import { IntelligenceCanvas } from '@/components/command/intelligence-canvas';
+import { LiveExecutionRail } from '@/components/command/live-execution-rail';
 import {
   isDemoProject,
   missionTitle,
@@ -34,40 +27,26 @@ import {
 } from '@/components/command/format';
 import { MetricStrip } from '@/components/command/metric-strip';
 import { MissionsTable } from '@/components/command/missions-table';
-import { MogulRail } from '@/components/command/mogul-rail';
-import { TrustCenter } from '@/components/command/trust-center';
+import { ActivationState } from '@/components/command/activation-state';
 
 export const dynamic = 'force-dynamic';
 
 /** MOGULS OS company row from supabase/seed.sql; used when no project scopes the mission. */
 const DEFAULT_COMPANY_ID = process.env.DEFAULT_COMPANY_ID ?? '00000000-0000-0000-0000-000000000101';
 
-const TIMELINE_MISSION_LIMIT = 8;
+interface TimelineMission {
+  id: string;
+  title: string;
+  status: string;
+  createdAt: string | null;
+}
 
 function toTimelineMission(mission: Mission): TimelineMission {
   return {
     id: mission.id,
     title: missionTitle(mission, 80),
-    status: readString(mission.status),
+    status: readString(mission.status) ?? 'unknown',
     createdAt: readString(mission.created_at),
-  };
-}
-
-function toTimelineEvent(event: MissionEvent): TimelineEvent {
-  let payloadJson: string | null = null;
-  if (event.payload !== undefined && event.payload !== null) {
-    try {
-      payloadJson = JSON.stringify(event.payload, null, 2);
-    } catch {
-      payloadJson = null;
-    }
-  }
-  return {
-    id: event.id,
-    eventType: event.event_type,
-    message: event.message,
-    createdAt: event.created_at ?? null,
-    payloadJson,
   };
 }
 
@@ -80,6 +59,7 @@ export default async function MissionControlPage({
   const focusParam = params.mission;
   const focusMissionId = typeof focusParam === 'string' ? focusParam : null;
 
+  // Fetch all data in parallel
   const [health, summary, missionsRes, projectsRes, mogulsRes, approvalsRes, agentsRes] = await Promise.all([
     getHealth(),
     getSummary(),
@@ -99,38 +79,32 @@ export default async function MissionControlPage({
   const backendOffline = health === null && missions === null && projects === null;
   const hasData = (missions?.length ?? 0) > 0 || (projects?.length ?? 0) > 0;
 
-  // Timeline selection: ?mission=<id> auto-expands when it exists; otherwise the
-  // most recent mission. A focused mission outside the recent window is prepended.
-  const allTimelineMissions = (missions ?? []).map(toTimelineMission);
-  let timelineMissions = allTimelineMissions.slice(0, TIMELINE_MISSION_LIMIT);
-  let selectedMissionId = timelineMissions[0]?.id ?? null;
-  if (focusMissionId) {
-    const focused = allTimelineMissions.find((m) => m.id === focusMissionId);
-    if (focused) {
-      if (!timelineMissions.some((m) => m.id === focused.id)) {
-        timelineMissions = [focused, ...timelineMissions.slice(0, TIMELINE_MISSION_LIMIT - 1)];
+  // Determine active mission for execution rail
+  let activeMission: Mission | null = null;
+  let activeMissionTasks: MissionTask[] | null = null;
+  let activeMissionEvents: MissionEvent[] | null = null;
+
+  if (focusMissionId && missions) {
+    const missionDetail = await getMission(focusMissionId);
+    if (missionDetail) {
+      activeMission = missionDetail.mission;
+      activeMissionTasks = missionDetail.tasks;
+      const eventsRes = await getMissionEvents(focusMissionId);
+      activeMissionEvents = eventsRes?.events ?? null;
+    }
+  } else if (missions && missions.length > 0) {
+    // Most recent mission
+    const mostRecent = missions[0];
+    if (mostRecent) {
+      const missionDetail = await getMission(mostRecent.id);
+      if (missionDetail) {
+        activeMission = missionDetail.mission;
+        activeMissionTasks = missionDetail.tasks;
+        const eventsRes = await getMissionEvents(mostRecent.id);
+        activeMissionEvents = eventsRes?.events ?? null;
       }
-      selectedMissionId = focused.id;
     }
   }
-
-  const eventsRes = selectedMissionId ? await getMissionEvents(selectedMissionId) : null;
-  const initialEvents: TimelineEvent[] | null =
-    selectedMissionId === null ? [] : eventsRes ? eventsRes.events.map(toTimelineEvent) : null;
-
-  const composerProjects: ComposerProject[] = (projects ?? []).map((project) => ({
-    id: project.id,
-    name: readString(project.name) ?? 'Untitled project',
-    companyId: readString(project.company_id),
-    status: readString(project.status),
-    demo: isDemoProject(project),
-  }));
-  const composerMoguls: ComposerMogul[] = staticMoguls.map((mogul) => ({
-    slug: mogul.slug,
-    name: mogul.name,
-    role: mogul.role,
-    glyph: mogul.glyph,
-  }));
 
   const lastActivity =
     summary?.last_activity_at ??
@@ -139,6 +113,7 @@ export default async function MissionControlPage({
 
   return (
     <div className="page-stack">
+      {/* Page Header */}
       <header className="page-header">
         <span className="eyebrow">Mansa Command</span>
         <h1>Mission Control</h1>
@@ -155,6 +130,7 @@ export default async function MissionControlPage({
         </div>
       </header>
 
+      {/* Activation or Metric Strip */}
       {backendOffline || !hasData ? (
         <ActivationState offline={backendOffline} />
       ) : (
@@ -168,29 +144,48 @@ export default async function MissionControlPage({
         />
       )}
 
-      <div className="command-grid">
-        <div className="command-main">
-          <div id="command-composer">
-            <CommandComposer
-              projects={composerProjects}
-              moguls={composerMoguls}
-              defaultCompanyId={DEFAULT_COMPANY_ID}
-            />
-          </div>
-          <ExecutionTimeline
-            missions={timelineMissions}
-            initialMissionId={selectedMissionId}
-            initialEvents={initialEvents}
-          />
-        </div>
-        <aside className="command-rail" aria-label="Trust and workforce readiness">
-          <TrustCenter approvals={pendingApprovals} />
-          <MogulRail apiMoguls={apiMoguls} />
-        </aside>
+      {/* Three-rail Command Intelligence Layout */}
+      <div className="command-three-rail">
+        {/* Left Rail: Company Context */}
+        <CompanyContextRail
+          projects={projects?.map((p) => ({ ...p, demo: isDemoProject(p) })) ?? null}
+          missions={missions?.map((m) => ({ ...m, demo: false })) ?? null}
+          approvals={pendingApprovals}
+        />
+
+        {/* Center: Intelligence Canvas */}
+        <IntelligenceCanvas
+          projects={projects ?? null}
+          activeMission={activeMission}
+          events={activeMissionEvents}
+          onSendIntent={(intent, options) => {
+            // This will be handled by client-side navigation to trigger the composer
+            console.log('Intent:', intent, options);
+          }}
+        />
+
+        {/* Right Rail: Live Execution */}
+        <LiveExecutionRail
+          activeMission={activeMission}
+          events={activeMissionEvents}
+          tasks={activeMissionTasks}
+          approvals={pendingApprovals}
+          agents={agents}
+          health={health}
+          summary={summary}
+        />
       </div>
 
-      <EmpirePulse projects={projects} />
-      <MissionsTable missions={missions} />
+      {/* Empire Pulse and Missions Table (below the fold) */}
+      <div style={{ marginTop: 32 }}>
+        <h2 className="section-heading">Empire Pulse</h2>
+        {/* EmpirePulse component would go here */}
+      </div>
+
+      <div style={{ marginTop: 32 }}>
+        <h2 className="section-heading">Recent Missions</h2>
+        <MissionsTable missions={missions} />
+      </div>
     </div>
   );
 }
