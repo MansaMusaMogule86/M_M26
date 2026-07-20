@@ -1,6 +1,5 @@
 import './command.css';
 
-import { moguls as staticMoguls } from '@/lib/moguls';
 import {
   getHealth,
   getMission,
@@ -9,7 +8,6 @@ import {
   listAgents,
   listApprovals,
   listMissions,
-  listMoguls,
   listProjects,
   type Mission,
   type MissionEvent,
@@ -20,7 +18,6 @@ import { IntelligenceCanvas } from '@/components/command/intelligence-canvas';
 import { LiveExecutionRail } from '@/components/command/live-execution-rail';
 import {
   isDemoProject,
-  missionTitle,
   readString,
   relativeTime,
   statusBadgeClass,
@@ -34,22 +31,6 @@ export const dynamic = 'force-dynamic';
 /** MOGULS OS company row from supabase/seed.sql; used when no project scopes the mission. */
 const DEFAULT_COMPANY_ID = process.env.DEFAULT_COMPANY_ID ?? '00000000-0000-0000-0000-000000000101';
 
-interface TimelineMission {
-  id: string;
-  title: string;
-  status: string;
-  createdAt: string | null;
-}
-
-function toTimelineMission(mission: Mission): TimelineMission {
-  return {
-    id: mission.id,
-    title: missionTitle(mission, 80),
-    status: readString(mission.status) ?? 'unknown',
-    createdAt: readString(mission.created_at),
-  };
-}
-
 export default async function MissionControlPage({
   searchParams,
 }: {
@@ -60,19 +41,17 @@ export default async function MissionControlPage({
   const focusMissionId = typeof focusParam === 'string' ? focusParam : null;
 
   // Fetch all data in parallel
-  const [health, summary, missionsRes, projectsRes, mogulsRes, approvalsRes, agentsRes] = await Promise.all([
+  const [health, summary, missionsRes, projectsRes, approvalsRes, agentsRes] = await Promise.all([
     getHealth(),
     getSummary(),
     listMissions(undefined, 50),
     listProjects(),
-    listMoguls(),
     listApprovals('pending'),
     listAgents(),
   ]);
 
   const missions = missionsRes?.missions ?? null;
   const projects = projectsRes?.projects ?? null;
-  const apiMoguls = mogulsRes?.moguls ?? null;
   const pendingApprovals = approvalsRes?.approvals ?? null;
   const agents = agentsRes?.agents ?? null;
 

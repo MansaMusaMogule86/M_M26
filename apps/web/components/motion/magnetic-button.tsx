@@ -29,11 +29,12 @@ export function MagneticButton({
   ariaLabel,
 }: MagneticButtonProps) {
   const reduce = useReducedMotion();
-  const [finePointer, setFinePointer] = useState(false);
+  const getInitialFinePointer = () =>
+    typeof window !== 'undefined' && window.matchMedia('(pointer: fine)').matches;
+  const [finePointer, setFinePointer] = useState(getInitialFinePointer);
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: fine)');
-    setFinePointer(mq.matches);
     const onChange = (event: MediaQueryListEvent) => setFinePointer(event.matches);
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);

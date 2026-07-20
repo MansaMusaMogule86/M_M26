@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
@@ -17,7 +16,6 @@ import {
   Sparkles,
   StopCircle,
   User,
-  X,
 } from 'lucide-react';
 import { CompanyGraph } from '@/components/company-graph';
 import { moguls } from '@/lib/moguls';
