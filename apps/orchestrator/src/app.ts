@@ -197,7 +197,8 @@ export async function buildApp() {
     }
   });
   // Phase 4: governed mission state controls.
-  const stateAction = (next: string, eventType: string) =>
+  const stateAction =
+    (next: string, eventType: string) =>
     async (req: import('fastify').FastifyRequest, reply: import('fastify').FastifyReply) => {
       try {
         const ctx = context(req.headers as Record<string, unknown>);

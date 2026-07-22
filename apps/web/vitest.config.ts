@@ -1,2 +1,9 @@
 import { defineConfig } from 'vitest/config';
-export default defineConfig({ test: { environment: 'node', passWithNoTests: true } });
+
+export default defineConfig({
+  test: {
+    environment: 'node',
+    passWithNoTests: true,
+    exclude: ['**/node_modules/**', '**/.next/**', '**/dist/**', '**/build/**'],
+  },
+});

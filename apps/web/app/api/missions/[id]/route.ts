@@ -37,7 +37,9 @@ export async function GET(request: NextRequest, ctx: { params: Promise<{ id: str
     const { id } = await ctx.params;
     const url = new URL(request.url);
     if (url.pathname.endsWith('/usage')) {
-      const response = await fetch(`${BASE}/v1/missions/${encodeURIComponent(id)}/usage`, { headers: headers() });
+      const response = await fetch(`${BASE}/v1/missions/${encodeURIComponent(id)}/usage`, {
+        headers: headers(),
+      });
       const text = await response.text();
       return new Response(text, { status: response.status, headers: { 'content-type': 'application/json' } });
     }

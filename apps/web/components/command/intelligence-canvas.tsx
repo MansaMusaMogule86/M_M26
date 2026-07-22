@@ -109,8 +109,7 @@ export function IntelligenceCanvas({
     setRecommendations(recommendMoguls(trimmed));
 
     // Map the canvas UI label to a server-accepted execution mode.
-    const executionModeValue =
-      executionMode === 'controlled' ? 'approval_required' : executionMode;
+    const executionModeValue = executionMode === 'controlled' ? 'approval_required' : executionMode;
 
     const body: Record<string, unknown> = {
       companyId: defaultCompanyId,
@@ -185,7 +184,13 @@ export function IntelligenceCanvas({
       const response = await fetch(`/api/approvals/${activeApproval.id}/decision`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ decision, reason: decision === 'approved' ? 'Approved from Command Intelligence' : 'Rejected from Command Intelligence' }),
+        body: JSON.stringify({
+          decision,
+          reason:
+            decision === 'approved'
+              ? 'Approved from Command Intelligence'
+              : 'Rejected from Command Intelligence',
+        }),
       });
       const result: unknown = await response.json().catch(() => null);
       if (!response.ok) {
@@ -498,7 +503,10 @@ export function IntelligenceCanvas({
             </div>
 
             <div className="intel-toolbar-right">
-              {activeMission && ['planning', 'awaiting_approval', 'approved', 'queued', 'running'].includes(activeMission.status ?? '') ? (
+              {activeMission &&
+              ['planning', 'awaiting_approval', 'approved', 'queued', 'running'].includes(
+                activeMission.status ?? '',
+              ) ? (
                 <button
                   className="intel-send intel-send-stop"
                   onClick={handleCancel}

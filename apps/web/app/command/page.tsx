@@ -17,12 +17,7 @@ import {
 import { CompanyContextRail } from '@/components/command/company-context-rail';
 import { IntelligenceCanvas } from '@/components/command/intelligence-canvas';
 import { LiveExecutionRail } from '@/components/command/live-execution-rail';
-import {
-  isDemoProject,
-  readString,
-  relativeTime,
-  statusBadgeClass,
-} from '@/components/command/format';
+import { isDemoProject, readString, relativeTime, statusBadgeClass } from '@/components/command/format';
 import { MetricStrip } from '@/components/command/metric-strip';
 import { MissionsTable } from '@/components/command/missions-table';
 import { ActivationState } from '@/components/command/activation-state';

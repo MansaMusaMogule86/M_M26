@@ -45,10 +45,9 @@ export async function executeMission(
     message: 'Mission execution started.',
   });
 
-  const tasks = await client.query(
-    'select * from mission_tasks where mission_id=$1 order by created_at',
-    [missionId],
-  );
+  const tasks = await client.query('select * from mission_tasks where mission_id=$1 order by created_at', [
+    missionId,
+  ]);
 
   let completed = 0;
   for (const task of tasks.rows) {
@@ -56,11 +55,21 @@ export async function executeMission(
     const snap = await client.query('select status from missions where id=$1', [missionId]);
     const status = snap.rows[0]?.status;
     if (status === 'cancelled') {
-      await insertMissionEvent(client, { organizationId, missionId, eventType: 'mission.cancelled', message: 'Execution cancelled by operator.' });
+      await insertMissionEvent(client, {
+        organizationId,
+        missionId,
+        eventType: 'mission.cancelled',
+        message: 'Execution cancelled by operator.',
+      });
       return { executed: false, reason: 'cancelled' };
     }
     if (status === 'paused') {
-      await insertMissionEvent(client, { organizationId, missionId, eventType: 'mission.paused', message: 'Execution paused.' });
+      await insertMissionEvent(client, {
+        organizationId,
+        missionId,
+        eventType: 'mission.paused',
+        message: 'Execution paused.',
+      });
       return { executed: false, reason: 'paused' };
     }
 
@@ -116,7 +125,10 @@ export async function executeMission(
 
   await reconcileMissionCost(client, missionId);
   const cost = await client.query('select actual_cost_usd from missions where id=$1', [missionId]);
-  await verifyMission(client, missionId, { tasksCompleted: completed, costUsd: cost.rows[0]?.actual_cost_usd });
+  await verifyMission(client, missionId, {
+    tasksCompleted: completed,
+    costUsd: cost.rows[0]?.actual_cost_usd,
+  });
   await transitionMission(client, missionId, 'completed');
   await insertMissionEvent(client, {
     organizationId,

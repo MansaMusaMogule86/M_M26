@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { listMissions, listProjects, type Mission } from '@/lib/orchestrator';
+import { listMissions, listProjects, getMission, type Mission } from '@/lib/orchestrator';
 import { asString, formatDate, formatMoney, normalizeProject } from '@/components/empire/data';
 import { DefinitionList, DemoBadge, Notice, OfflineState, StatusBadge } from '@/components/empire/ui';
 
@@ -28,6 +28,19 @@ export default async function ProjectWorkspacePage({ params }: { params: Promise
 
   const project = normalizeProject(raw);
   const missions = (missionsResult?.missions ?? []).filter((mission) => mission.project_id === project.id);
+
+  // Phase 3: progress derived from the real completion of mission tasks.
+  const progress = await (async () => {
+    if (missions.length === 0) return { pct: 0, done: 0, total: 0 };
+    const taskSets = await Promise.all(
+      missions.map((mission) => getMission(mission.id).then((res) => res?.tasks ?? [])),
+    );
+    const all = taskSets.flat();
+    const total = all.length;
+    const done = all.filter((task) => asString(task.status) === 'completed').length;
+    const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+    return { pct, done, total };
+  })();
 
   return (
     <div className="page-stack">
@@ -73,7 +86,16 @@ export default async function ProjectWorkspacePage({ params }: { params: Promise
                 },
                 {
                   term: 'Progress',
-                  value: <span className="ep-muted">— · progress tracking not yet wired</span>,
+                  value: (
+                    <span className="ep-progress">
+                      <span className="ep-progress-track">
+                        <span className="ep-progress-fill" style={{ width: `${progress.pct}%` }} />
+                      </span>
+                      <span className="ep-progress-note">
+                        {progress.pct}% · {progress.done}/{progress.total} tasks complete
+                      </span>
+                    </span>
+                  ),
                 },
                 {
                   term: 'Assigned moguls',

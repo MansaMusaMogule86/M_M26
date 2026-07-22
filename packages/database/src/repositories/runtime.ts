@@ -67,12 +67,7 @@ export async function claimTask(
   return result.rows.length > 0;
 }
 
-export async function completeTask(
-  client: PoolClient,
-  taskId: string,
-  output: unknown,
-  costUsd: number,
-) {
+export async function completeTask(client: PoolClient, taskId: string, output: unknown, costUsd: number) {
   await client.query(
     `update mission_tasks
        set status='completed', completed_at=now(), heartbeat_at=now(), output=$2, actual_cost_usd=$3
@@ -82,10 +77,10 @@ export async function completeTask(
 }
 
 export async function failTask(client: PoolClient, taskId: string, error: unknown) {
-  await client.query(
-    `update mission_tasks set status='failed', completed_at=now(), error=$2 where id=$1`,
-    [taskId, error ?? {}],
-  );
+  await client.query(`update mission_tasks set status='failed', completed_at=now(), error=$2 where id=$1`, [
+    taskId,
+    error ?? {},
+  ]);
 }
 
 /** Append a usage event (cost record). Reconciles with provider usage when available. */
@@ -121,16 +116,19 @@ export async function recordUsage(
   );
 }
 
-export async function createArtifact(client: PoolClient, args: {
-  organizationId: string;
-  missionId: string;
-  taskId?: string | null;
-  ownerMogulId?: string | null;
-  title: string;
-  summary?: string;
-  body?: string;
-  kind?: string;
-}) {
+export async function createArtifact(
+  client: PoolClient,
+  args: {
+    organizationId: string;
+    missionId: string;
+    taskId?: string | null;
+    ownerMogulId?: string | null;
+    title: string;
+    summary?: string;
+    body?: string;
+    kind?: string;
+  },
+) {
   const result = await client.query(
     `insert into artifacts(organization_id, mission_id, task_id, owner_mogul_id, kind, title, summary, body, status)
      values ($1,$2,$3,$4,$5,$6,$7,$8,'generated') returning *`,
@@ -160,11 +158,7 @@ export async function reconcileMissionCost(client: PoolClient, missionId: string
   ]);
 }
 
-export async function verifyMission(
-  client: PoolClient,
-  missionId: string,
-  evidence: unknown,
-) {
+export async function verifyMission(client: PoolClient, missionId: string, evidence: unknown) {
   await client.query(
     `update missions set verification_status='passed', verification_evidence=$2 where id=$1`,
     [missionId, evidence ?? {}],
