@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { getSession } from './auth';
 
 /**
  * Server-side data client for the MOGULS OS orchestrator API.
@@ -10,33 +11,37 @@ import { z } from 'zod';
  *   mismatch). Callers must handle `null` as the honest "backend offline" state.
  * - Schemas are loose: unknown keys from the backend are passed through, so
  *   additive backend changes do not break parsing.
+ * - Organization and user identity come from server-side session, never from env vars.
  */
-
-const FALLBACK_ORGANIZATION_ID = '00000000-0000-0000-0000-000000000001';
-const FALLBACK_USER_ID = '00000000-0000-0000-0000-000000000001';
 
 function baseUrl(): string {
   return process.env.MOGULS_API_URL ?? 'http://localhost:4000';
 }
 
-function identityHeaders(): Record<string, string> {
+async function identityHeaders(): Promise<Record<string, string>> {
+  const session = await getSession();
+  if (!session.user || !session.organization) {
+    throw new Error('Not authenticated: cannot call orchestrator API');
+  }
   return {
-    'x-organization-id': process.env.DEFAULT_ORGANIZATION_ID ?? FALLBACK_ORGANIZATION_ID,
-    'x-user-id': process.env.DEFAULT_USER_ID ?? FALLBACK_USER_ID,
+    'x-organization-id': session.organization.id,
+    'x-user-id': session.user.id,
   };
 }
 
 async function get<T>(path: string, schema: z.ZodType<T>): Promise<T | null> {
   try {
+    const headers = await identityHeaders();
     const response = await fetch(`${baseUrl()}${path}`, {
-      headers: identityHeaders(),
+      headers,
       cache: 'no-store',
     });
     if (!response.ok) return null;
     const json: unknown = await response.json();
     const parsed = schema.safeParse(json);
     return parsed.success ? parsed.data : null;
-  } catch {
+  } catch (error) {
+    console.error('[Orchestrator] API call failed:', error);
     return null;
   }
 }

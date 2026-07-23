@@ -61,7 +61,7 @@ export const missionTaskSchema = z.object({
 });
 
 export type ExecutionMode = z.infer<typeof executionModeSchema>;
-export type MissionStatus = z.infer<typeof missionStatusSchema>;
+export type PlanningMissionStatus = z.infer<typeof missionStatusSchema>;
 export type CreateMissionInput = z.infer<typeof createMissionSchema>;
 export type Mission = z.infer<typeof missionSchema>;
 export type MissionTask = z.infer<typeof missionTaskSchema>;

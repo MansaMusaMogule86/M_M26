@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@moguls/shared-types": "workspace:*",
+    "@moguls/model-fabric": "workspace:*",
     "yaml": "2.9.0"
   },
   "main": "./dist/index.js",

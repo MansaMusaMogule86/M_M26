@@ -1,0 +1,137 @@
+[
+  {
+    "id": "agent_research",
+    "name": "Research Agent",
+    "version": "1.0.0",
+    "description": "Conducts research on topics, analyzes data, and compiles findings",
+    "capabilities": ["research", "data_analysis"],
+    "permissions_required": ["tool_data_query", "tool_api_call"],
+    "model_preference": {
+      "primary": "gpt-4-turbo",
+      "fallback": ["gpt-4", "claude-3-5-sonnet"],
+      "requires_reasoning": true,
+      "preferred_provider": "openai"
+    },
+    "constraints": {
+      "max_tools_per_execution": 10,
+      "max_tool_calls_per_minute": 30,
+      "max_cost_per_execution_usd": 10.0,
+      "max_context_tokens": 128000,
+      "allowed_organizations": [],
+      "blocked_organizations": [],
+      "requires_approval_for": [],
+      "sandbox_enabled": true
+    },
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-07-23T00:00:00Z",
+    "is_active": true
+  },
+  {
+    "id": "agent_code_builder",
+    "name": "Code Builder Agent",
+    "version": "1.0.0",
+    "description": "Writes, refactors, and debugs code",
+    "capabilities": ["code_execution", "data_analysis"],
+    "permissions_required": ["tool_code_exec", "tool_file_read", "tool_file_write"],
+    "model_preference": {
+      "primary": "claude-3-5-sonnet",
+      "fallback": ["gpt-4-turbo", "gpt-4"],
+      "requires_reasoning": false,
+      "preferred_provider": "anthropic"
+    },
+    "constraints": {
+      "max_tools_per_execution": 15,
+      "max_tool_calls_per_minute": 50,
+      "max_cost_per_execution_usd": 5.0,
+      "max_context_tokens": 200000,
+      "allowed_organizations": [],
+      "blocked_organizations": [],
+      "requires_approval_for": ["tool_file_write", "tool_system_exec"],
+      "sandbox_enabled": true
+    },
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-07-23T00:00:00Z",
+    "is_active": true
+  },
+  {
+    "id": "agent_financial",
+    "name": "Financial Analyst Agent",
+    "version": "1.0.0",
+    "description": "Analyzes financial data, creates reports, and provides insights",
+    "capabilities": ["financial", "data_analysis", "planning"],
+    "permissions_required": ["tool_data_query", "tool_api_call"],
+    "model_preference": {
+      "primary": "gpt-4-turbo",
+      "fallback": ["claude-3-5-sonnet", "gpt-4"],
+      "requires_reasoning": true,
+      "preferred_provider": "openai"
+    },
+    "constraints": {
+      "max_tools_per_execution": 12,
+      "max_tool_calls_per_minute": 40,
+      "max_cost_per_execution_usd": 8.0,
+      "max_context_tokens": 128000,
+      "allowed_organizations": [],
+      "blocked_organizations": [],
+      "requires_approval_for": [],
+      "sandbox_enabled": true
+    },
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-07-23T00:00:00Z",
+    "is_active": true
+  },
+  {
+    "id": "agent_monitor",
+    "name": "System Monitor Agent",
+    "version": "1.0.0",
+    "description": "Monitors system health, logs, and sends alerts",
+    "capabilities": ["monitoring", "integration"],
+    "permissions_required": ["tool_api_call", "tool_webhook"],
+    "model_preference": {
+      "primary": "gpt-3.5-turbo",
+      "fallback": ["claude-3-5-sonnet"],
+      "requires_reasoning": false,
+      "preferred_provider": "openai"
+    },
+    "constraints": {
+      "max_tools_per_execution": 8,
+      "max_tool_calls_per_minute": 100,
+      "max_cost_per_execution_usd": 2.0,
+      "max_context_tokens": 4096,
+      "allowed_organizations": [],
+      "blocked_organizations": [],
+      "requires_approval_for": [],
+      "sandbox_enabled": false
+    },
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-07-23T00:00:00Z",
+    "is_active": true
+  },
+  {
+    "id": "agent_planner",
+    "name": "Strategic Planner Agent",
+    "version": "1.0.0",
+    "description": "Creates strategic plans, roadmaps, and goals",
+    "capabilities": ["planning", "data_analysis", "research"],
+    "permissions_required": ["tool_data_query", "tool_api_call"],
+    "model_preference": {
+      "primary": "gpt-4-turbo",
+      "fallback": ["claude-3-5-sonnet", "gpt-4"],
+      "requires_reasoning": true,
+      "preferred_provider": "openai"
+    },
+    "constraints": {
+      "max_tools_per_execution": 10,
+      "max_tool_calls_per_minute": 25,
+      "max_cost_per_execution_usd": 12.0,
+      "max_context_tokens": 128000,
+      "allowed_organizations": [],
+      "blocked_organizations": [],
+      "requires_approval_for": [],
+      "sandbox_enabled": true
+    },
+    "created_at": "2026-01-01T00:00:00Z",
+    "updated_at": "2026-07-23T00:00:00Z",
+    "is_active": true
+  }
+]

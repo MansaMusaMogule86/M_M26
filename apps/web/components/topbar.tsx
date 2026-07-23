@@ -1,12 +1,38 @@
 import Link from 'next/link';
-import { Bell, Search } from 'lucide-react';
+import { Bell, Search, LogOut, User } from 'lucide-react';
+import type { SessionUser } from '@/lib/auth';
 
-export function Topbar({ pendingApprovals }: { pendingApprovals: number }) {
+export interface TopbarProps {
+  pendingApprovals: number;
+  user?: SessionUser | null;
+  organization?: {
+    id: string;
+    name: string;
+    role: string;
+  } | null;
+}
+
+export function Topbar({ pendingApprovals, user, organization }: TopbarProps) {
+  const initials = user
+    ? user.displayName
+        .split(' ')
+        .map((n) => n[0])
+        .join('')
+        .toUpperCase()
+    : 'MM';
+
+  const orgName = organization?.name || 'Mansa Moguls';
+
   return (
     <header className="topbar">
       <div>
-        <span className="eyebrow">Mansa Moguls</span>
+        <span className="eyebrow">{orgName}</span>
         <strong>Command Network</strong>
+        {organization && (
+          <span style={{ marginLeft: '1rem', fontSize: '0.875rem', color: '#8b8d98' }}>
+            {organization.role}
+          </span>
+        )}
       </div>
       <div className="topbar-actions">
         <form className="topbar-search" action="/memory/search" method="get" role="search">
@@ -26,8 +52,25 @@ export function Topbar({ pendingApprovals }: { pendingApprovals: number }) {
         <Link href="/governance" className="status-pill">
           Controlled mode
         </Link>
-        <div className="avatar" aria-hidden>
-          MM
+
+        {/* User Menu */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <div
+            className="avatar"
+            title={user?.email || 'User'}
+            style={{ cursor: 'pointer' }}
+            aria-label="User menu"
+          >
+            {initials}
+          </div>
+          <Link
+            href="/api/auth/logout"
+            className="topbar-icon-btn"
+            title="Log out"
+            aria-label="Log out"
+          >
+            <LogOut size={16} strokeWidth={1.75} aria-hidden />
+          </Link>
         </div>
       </div>
     </header>

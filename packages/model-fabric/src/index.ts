@@ -1,6 +1,8 @@
 export * from './types.js';
 export * from './router.js';
 export * from './defaults.js';
+export { ProviderRouter as LLMProviderRouter } from './providers/router.js';
+export type { CompletionRequest, CompletionResponse, StreamingCompletionResponse } from './providers/types.js';
 export * from './providers/openai.js';
 export * from './providers/anthropic.js';
 export * from './providers/gemini.js';

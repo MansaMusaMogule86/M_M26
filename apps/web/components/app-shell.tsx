@@ -1,10 +1,15 @@
 import type { PropsWithChildren } from 'react';
 import { getHealth, listApprovals } from '@/lib/orchestrator';
+import { getSession } from '@/lib/auth';
 import { Sidebar, type SystemHealth } from './sidebar';
 import { Topbar } from './topbar';
 
 export async function AppShell({ children }: PropsWithChildren) {
-  const [health, approvals] = await Promise.all([getHealth(), listApprovals('pending')]);
+  const [health, approvals, session] = await Promise.all([
+    getHealth(),
+    listApprovals('pending'),
+    getSession(),
+  ]);
 
   const systemHealth: SystemHealth = health
     ? { status: 'online', label: 'Operational', detail: health.service }
@@ -15,7 +20,11 @@ export async function AppShell({ children }: PropsWithChildren) {
     <div className="app-shell">
       <Sidebar health={systemHealth} />
       <div className="workspace">
-        <Topbar pendingApprovals={pendingApprovals} />
+        <Topbar
+          pendingApprovals={pendingApprovals}
+          user={session.user}
+          organization={session.organization}
+        />
         <main>{children}</main>
       </div>
     </div>

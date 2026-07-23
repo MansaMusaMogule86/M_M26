@@ -193,6 +193,9 @@ importers:
 
   packages/agent-runtime:
     dependencies:
+      '@moguls/model-fabric':
+        specifier: workspace:*
+        version: link:../model-fabric
       '@moguls/shared-types':
         specifier: workspace:*
         version: link:../shared-types

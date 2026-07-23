@@ -1,0 +1,210 @@
+[
+  {
+    "id": "tool_code_exec",
+    "name": "Code Execution",
+    "description": "Execute JavaScript/TypeScript code in a sandboxed environment",
+    "category": "code",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "JavaScript/TypeScript code to execute"
+        },
+        "language": {
+          "type": "string",
+          "description": "Programming language (js, ts)"
+        },
+        "timeout_ms": {
+          "type": "number",
+          "description": "Execution timeout in milliseconds"
+        }
+      },
+      "required": ["code", "language"]
+    },
+    "permission_level": "admin",
+    "approval_required": true,
+    "cost_per_call_usd": 0.01,
+    "rate_limit": {
+      "calls_per_minute": 10,
+      "calls_per_hour": 100
+    },
+    "is_active": true
+  },
+  {
+    "id": "tool_data_query",
+    "name": "Data Query",
+    "description": "Query organization database with SQL",
+    "category": "data",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "description": "SQL SELECT query"
+        },
+        "limit": {
+          "type": "number",
+          "description": "Result limit"
+        }
+      },
+      "required": ["query"]
+    },
+    "permission_level": "member",
+    "approval_required": false,
+    "cost_per_call_usd": 0.001,
+    "rate_limit": {
+      "calls_per_minute": 30,
+      "calls_per_hour": 500
+    },
+    "is_active": true
+  },
+  {
+    "id": "tool_api_call",
+    "name": "HTTP API Call",
+    "description": "Make HTTP requests to external APIs",
+    "category": "api",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "string",
+          "description": "HTTP method (GET, POST, PUT, DELETE)"
+        },
+        "url": {
+          "type": "string",
+          "description": "API endpoint URL"
+        },
+        "headers": {
+          "type": "object",
+          "description": "Request headers"
+        },
+        "body": {
+          "type": "object",
+          "description": "Request body"
+        }
+      },
+      "required": ["method", "url"]
+    },
+    "permission_level": "member",
+    "approval_required": false,
+    "cost_per_call_usd": 0.005,
+    "rate_limit": {
+      "calls_per_minute": 20,
+      "calls_per_hour": 200
+    },
+    "is_active": true
+  },
+  {
+    "id": "tool_file_read",
+    "name": "File Read",
+    "description": "Read files from workspace",
+    "category": "file",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "File path relative to workspace"
+        }
+      },
+      "required": ["path"]
+    },
+    "permission_level": "member",
+    "approval_required": false,
+    "cost_per_call_usd": 0.0001,
+    "rate_limit": {
+      "calls_per_minute": 60,
+      "calls_per_hour": 1000
+    },
+    "is_active": true
+  },
+  {
+    "id": "tool_file_write",
+    "name": "File Write",
+    "description": "Write files to workspace",
+    "category": "file",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "File path relative to workspace"
+        },
+        "content": {
+          "type": "string",
+          "description": "File content"
+        }
+      },
+      "required": ["path", "content"]
+    },
+    "permission_level": "operator",
+    "approval_required": true,
+    "cost_per_call_usd": 0.0005,
+    "rate_limit": {
+      "calls_per_minute": 10,
+      "calls_per_hour": 100
+    },
+    "is_active": true
+  },
+  {
+    "id": "tool_system_exec",
+    "name": "System Command",
+    "description": "Execute system commands in sandbox",
+    "category": "system",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Shell command to execute"
+        },
+        "timeout_ms": {
+          "type": "number",
+          "description": "Execution timeout in milliseconds"
+        }
+      },
+      "required": ["command"]
+    },
+    "permission_level": "admin",
+    "approval_required": true,
+    "cost_per_call_usd": 0.02,
+    "rate_limit": {
+      "calls_per_minute": 5,
+      "calls_per_hour": 50
+    },
+    "is_active": true
+  },
+  {
+    "id": "tool_webhook",
+    "name": "Webhook Integration",
+    "description": "Trigger webhooks and receive event notifications",
+    "category": "integration",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "webhook_id": {
+          "type": "string",
+          "description": "Registered webhook ID"
+        },
+        "event_type": {
+          "type": "string",
+          "description": "Event type to trigger"
+        },
+        "payload": {
+          "type": "object",
+          "description": "Event payload"
+        }
+      },
+      "required": ["webhook_id"]
+    },
+    "permission_level": "member",
+    "approval_required": false,
+    "cost_per_call_usd": 0.002,
+    "rate_limit": {
+      "calls_per_minute": 50,
+      "calls_per_hour": 500
+    },
+    "is_active": true
+  }
+]

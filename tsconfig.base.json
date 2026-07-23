@@ -11,6 +11,13 @@
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "forceConsistentCasingInFileNames": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@moguls/agent-runtime": ["packages/agent-runtime/src/index.ts"],
+      "@moguls/model-fabric": ["packages/model-fabric/src/index.ts"],
+      "@moguls/shared-types": ["packages/shared-types/src/index.ts"],
+      "@moguls/*": ["packages/*/src", "services/*/src"]
+    }
   }
 }
